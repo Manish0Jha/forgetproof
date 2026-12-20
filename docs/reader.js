@@ -82,3 +82,20 @@
   window.addEventListener("scroll", track, {passive:true});
   track();
 })();
+
+(() => {
+  const copy = document.querySelector(".find-copy");
+  if (!copy) return;
+  copy.hidden = false;
+  copy.onclick = async () => {
+    const source = document.querySelector("#bibtex");
+    const status = document.querySelector("#copy-status");
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      status.textContent = "Citation copied.";
+    } catch {
+      window.getSelection().selectAllChildren(source);
+      status.textContent = "Citation selected. Use your device’s Copy command.";
+    }
+  };
+})();

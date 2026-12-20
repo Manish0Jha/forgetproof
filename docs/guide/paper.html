@@ -11,6 +11,8 @@
 <meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/paper.html">
 <meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="citation_title" content="ForgetProof: preserving purchase decisions after discarding event history">
+<meta name="citation_pdf_url" content="https://manish0jha.github.io/forgetproof/forgetproof.pdf">
+<meta name="citation_publication_date" content="2026/12">
 <meta name="citation_author" content="Manish_o">
 <meta name="citation_abstract_html_url" content="https://manish0jha.github.io/forgetproof/guide/paper.html#abstract">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "ForgetProof: preserving purchase decisions after discarding event history", "url": "https://manish0jha.github.io/forgetproof/guide/paper.html", "description": "Which facts must an AI purchasing agent remember? Read the complete study of revocation, bounded decision equivalence and 8,192 synthetic purchase decisions.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/", "author": {"@type": "Person", "name": "Manish_o", "url": "https://github.com/Manish0Jha"}}</script>
@@ -66,7 +68,7 @@
 <a href="pages.html">Website guide</a></aside>
 <main id="main">
 <div class="crumb"><a href="index.html">Docs</a> / Research &amp; evidence · 10 min read</div>
-<details class="outline"><summary>On this page</summary><a class="h2" href="#abstract">Abstract</a><a class="h2" href="#question-and-setting">Question and setting</a><a class="h2" href="#model-and-claim">Model and claim</a><a class="h3" href="#what-is-observable-before-exhaustion">What is observable before exhaustion?</a><a class="h2" href="#evaluation">Evaluation</a><a class="h2" href="#delegation-and-recovery">Delegation and recovery</a><a class="h2" href="#evidence-boundaries-and-next-experiments">Evidence boundaries and next experiments</a><a class="h3" href="#supplementary-disclosure-validation">Supplementary disclosure validation</a><a class="h2" href="#additional-matched-experiments">Additional matched experiments</a><a class="h2" href="#shared-state">Shared state</a><a class="h2" href="#relationship-to-prior-work">Relationship to prior work</a><a class="h2" href="#reproducibility-and-review">Reproducibility and review</a><a class="h2" href="#closing-study">Closing study</a></details>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#abstract">Abstract</a><a class="h2" href="#question-and-setting">Question and setting</a><a class="h2" href="#model-and-claim">Model and claim</a><a class="h3" href="#what-is-observable-before-exhaustion">What is observable before exhaustion?</a><a class="h2" href="#evaluation">Evaluation</a><a class="h2" href="#delegation-and-recovery">Delegation and recovery</a><a class="h2" href="#evidence-boundaries-and-next-experiments">Evidence boundaries and next experiments</a><a class="h3" href="#supplementary-disclosure-validation">Supplementary disclosure validation</a><a class="h2" href="#additional-matched-experiments">Additional matched experiments</a><a class="h2" href="#shared-state">Shared state</a><a class="h2" href="#relationship-to-prior-work">Relationship to prior work</a><a class="h2" href="#reproducibility-and-review">Reproducibility and review</a><a class="h2" href="#closing-study">Closing study</a><a class="h2" href="#cite">Cite the working draft</a></details>
 <article><h1>ForgetProof: preserving purchase decisions after discarding event history</h1><div class="paper-tools">
 <strong>Manish_o</strong> · Independent research · Working draft
 <details><summary>New to formal verification? Start here</summary>
@@ -74,6 +76,7 @@
 <p><b>Observer</b> means what we compare, here the future approval and denial sequence. <b>Cursor</b> means the last event number. <b>Horizon</b> means how many more events fit before that number runs out. A <b>witness</b> is a sequence that produces different answers.</p>
 <p>For the experiments, jump to the closing study. For the mathematical argument, start with the model. The executable has its own contract and trusted assumptions.</p>
 </details>
+<a href="../forgetproof.pdf" download>Download PDF</a><a href="#cite">BibTeX</a><a href="../reproduce.txt" download>Reproduction guide</a><br>
 <a href="#model-and-claim">Model</a><a href="#closing-study">Closing study</a><a href="proof-map.html">Proof scope</a><a href="https://github.com/Manish0Jha/forgetproof/blob/main/CITATION.cff">Cite software ↗</a>
 </div>
 <p>Research working draft, December 2026. Results apply to synthetic inputs. Stage 0 and the proof-enabled binary reproduced the same experimental results.</p>
@@ -185,10 +188,23 @@
 <p>The <a href="validation.html">protocol</a> fixes the first 80 seeds for model evaluation. Prefix length cycles across four sizes. The future cap depends on the reference spend and control requests depend on earlier outcomes. This construction balances decisions while introducing correlations. It cannot estimate deployment error rates.</p>
 <p>At 512 bytes recent history made 268 errors and a balance with permission made 1,193. Complete compressed replay fit and tied exact checkpoints. In a held-out subset of 80 histories the Qwen summaries led to 131 errors in 640 decisions and GPT-OSS to 166 in 632 with one malformed summary. The latter produced just four distinct strings under a direct-final prompt. Both lost the exact state on every valid trial. Every observed error at this budget fell in the first four probes. The balanced control requests therefore halved the measured disagreement rate compared with the probes alone. These are comparisons of specific summary procedures on a constructed distribution. They cannot rank general model capabilities.</p>
 <p>The <a href="workflow.html">second policy</a> requires ordered approval by separate roles and permits terminal cancellation. Its AnTT proof relates full replay to continuation from a stage. A separate transition table agreed with the Rattle executable on 1,792 state-command pairs and 627 restart cuts. An unauthenticated ready checkpoint can skip approval. F1 also loses the distinction between two revocations and a grant followed by revocation. These <a href="review.html">counterexamples</a> show why a fixed observer and trustworthy recovery are essential.</p>
-</article>
+<h2 id="cite">Cite the working draft</h2>
+<pre><code id="bibtex">@misc{forgetproof2026,
+  author = {{Manish\_o}},
+  title = {{ForgetProof}: Preserving Purchase Decisions After Discarding Event History},
+  year = {2026},
+  month = dec,
+  howpublished = {Independent research working draft, version 0.2.0},
+  url = {https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/PAPER.md},
+  note = {Include the evaluated Git revision and compiler mode when reporting results}
+}
+</code></pre>
+<button class="find-copy" type="button" hidden>Copy BibTeX</button>
+<span id="copy-status" role="status"></span>
+<a href="../forgetproof.bib" download>Download .bib</a></article>
 <div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/PAPER.md">Markdown on GitHub ↗</a><a href="lab.html">Next · Researcher’s guide →</a></div>
 </main>
-<aside class="contents"><b>On this page</b><a class="h2" href="#abstract">Abstract</a><a class="h2" href="#question-and-setting">Question and setting</a><a class="h2" href="#model-and-claim">Model and claim</a><a class="h3" href="#what-is-observable-before-exhaustion">What is observable before exhaustion?</a><a class="h2" href="#evaluation">Evaluation</a><a class="h2" href="#delegation-and-recovery">Delegation and recovery</a><a class="h2" href="#evidence-boundaries-and-next-experiments">Evidence boundaries and next experiments</a><a class="h3" href="#supplementary-disclosure-validation">Supplementary disclosure validation</a><a class="h2" href="#additional-matched-experiments">Additional matched experiments</a><a class="h2" href="#shared-state">Shared state</a><a class="h2" href="#relationship-to-prior-work">Relationship to prior work</a><a class="h2" href="#reproducibility-and-review">Reproducibility and review</a><a class="h2" href="#closing-study">Closing study</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+<aside class="contents"><b>On this page</b><a class="h2" href="#abstract">Abstract</a><a class="h2" href="#question-and-setting">Question and setting</a><a class="h2" href="#model-and-claim">Model and claim</a><a class="h3" href="#what-is-observable-before-exhaustion">What is observable before exhaustion?</a><a class="h2" href="#evaluation">Evaluation</a><a class="h2" href="#delegation-and-recovery">Delegation and recovery</a><a class="h2" href="#evidence-boundaries-and-next-experiments">Evidence boundaries and next experiments</a><a class="h3" href="#supplementary-disclosure-validation">Supplementary disclosure validation</a><a class="h2" href="#additional-matched-experiments">Additional matched experiments</a><a class="h2" href="#shared-state">Shared state</a><a class="h2" href="#relationship-to-prior-work">Relationship to prior work</a><a class="h2" href="#reproducibility-and-review">Reproducibility and review</a><a class="h2" href="#closing-study">Closing study</a><a class="h2" href="#cite">Cite the working draft</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
 </div>
 <footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
 </body></html>

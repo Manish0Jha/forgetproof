@@ -22,3 +22,18 @@ The host must provide current authenticated state and discard failed batches. Th
 ## Local artifacts
 
 Run `python3 tools/source_package.py` on Linux from a reviewed clean Git checkout. It creates a ZIP under the root .build directory, includes REVISION and SHA256SUMS, extracts it and runs public validation. Compare the external archive hash before extraction and run `sha256sum -c SHA256SUMS` inside. Run `python3 quickstart.py` or open docs/index.html. Use a Git checkout of REVISION for native builds because the wrapper checks Git provenance. The [evaluation kit](applications/forgetproof/OPERATIONS.md) separately binds a local executable hash and tests extraction with that executable supplied privately. Neither package redistributes binaries.
+
+## Standalone validation record
+
+On 20 December 2026 the standalone website and application at [baedf884a97b](https://github.com/Manish0Jha/forgetproof/commit/baedf884a97b7712d3fc3935063ba1216fd2780f) passed a fresh clone on Ubuntu 24.04 WSL2 x86-64. The earlier 31-step result in the historical record describes an earlier suite. This run completed **32 of 32 steps**, including the recovery demo. Later documentation edits have their own revision-specific evidence alongside the local release archives.
+
+| Check | Observed result |
+|---|---|
+| Offline walkthrough and validation | Eight unit tests, 1,024 histories, 8,192 decisions and 40,008 rank checks passed |
+| Isolated setup | Fresh dependencies, caches, SDK and Chromium. Reused the validated compiler after pinned source, stage and digest comparisons |
+| Native and formal | Rebuilt AnTT, reference and proof-enabled programs and ordered workflow. Both executable/verdict pairs matched. Six negative controls were rejected |
+| Replay | 4,316 synthetic sessions per native mode matched independent replay |
+| Website | Chromium passed six widths each offline and under a local project path. All 37 HTML pages and local links checked at two widths |
+| Packaging | Both source archives matched a second build byte for byte and passed extraction checks |
+
+The suite rescored existing synthetic journals. It did not regenerate the model answers or establish independent reproduction. See the [reproduction guide](docs/reproduce.txt) and [historical artifact identities](applications/forgetproof/PROGRESS.md#original-artifact-identities). For any new evaluation, record the exact commit separately from the version number.

@@ -6,7 +6,7 @@
 
 An AI purchasing agent spends $3,000 of a $5,000 budget. The owner revokes permission. After a restart the agent still has $2,000 left. **Should it be allowed to spend $1?**
 
-ForgetProof denies the purchase. It carries the revocation forward in a small checkpoint and can explain exactly which future decisions would change if a fact were lost.
+ForgetProof denies the purchase. It keeps the revocation in a compact checkpoint. Given two valid purchasing checkpoints at the same event position, ForgetProof can construct a sequence of up to three events that exposes a difference in future decisions, or report that no legal continuation can distinguish them.
 
 [Browser simulation](docs/index.html) · [HTML documentation](docs/guide/index.html) · [Quick start](#try-it-in-one-minute) · [Build with Rattle](BUILD.md) · [Paper](applications/forgetproof/research/PAPER.md) · [Experiments](applications/forgetproof/research/FINAL_RESULTS.md) · [Proof map](applications/forgetproof/PROOF_MAP.md) · [Coding agents](AGENTS.md)
 
@@ -83,3 +83,7 @@ Independent research built with Rattle and AnTT. No affiliation with or endorsem
 ## Contribute and cite
 
 See [contribution checks](CONTRIBUTING.md), [security reports](SECURITY.md), [dependencies](DEPENDENCIES.md) and the [release checklist](RELEASE_READINESS.md). Cite [the software](CITATION.cff) with the commit, compiler mode and experiment you evaluated.
+
+[Download the working paper](docs/forgetproof.pdf) · [BibTeX](docs/forgetproof.bib) · [Reproduction guide](docs/reproduce.txt) · [Standalone validation record](RELEASE_READINESS.md#standalone-validation-record)
+
+Independent replications and counterexamples are welcome. Try a different machine or find two histories that challenge a stated equivalence. Include the observer, smallest synthetic input and exact revision in a [reproduction report](.github/ISSUE_TEMPLATE/reproduction.md).

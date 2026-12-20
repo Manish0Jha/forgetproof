@@ -1,0 +1,43 @@
+ForgetProof 0.2.0  /  Independent reproduction guide
+====================================================
+
+Use synthetic data only. Record the operating system, Python version,
+commit and compiler mode before comparing results.
+
+1. Clone and identify the source
+
+   git clone https://github.com/Manish0Jha/forgetproof.git
+   cd forgetproof
+   git rev-parse HEAD
+   python3 --version
+
+2. Check the restart model (Python 3.11+, standard library)
+
+   python3 quickstart.py
+   python3 tools/validate.py --public
+
+   Expect F1 5 500000 300000 0 followed by DENY 6, DENY 8, ALLOW 10
+   and DENY 11. Check for a zero exit from both commands. The second
+   checks 1,024 synthetic histories and 8,192 decisions. Model counters
+   are recorded. These commands do not verify machine code.
+
+3. Challenge the example
+
+   Open docs/index.html locally. Save, restart and request $1.
+   Compare the exact checkpoint with a balance that lost permission.
+   Switch to Past spending and try $500 and $501 after restart.
+   The benchmark's balance method retains permission but drops spend.
+
+4. Check native verification separately
+
+   Read BUILD.md before installing anything. On supported Ubuntu x86-64
+   follow the native build and regression matrix in order. Record the
+   pinned compiler, both modes, verdict comparisons and negative controls.
+   Read applications/forgetproof/PROOF_MAP.md for the assumptions.
+   Model generation is optional and requires separate local resources.
+
+5. Share a reproducible result
+
+   See CONTRIBUTING.md. Include the revision, commands, expected and
+   observed results and the smallest synthetic input. Identify any
+   untested steps. Follow SECURITY.md for sensitive reports.

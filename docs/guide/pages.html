@@ -63,8 +63,8 @@
 <a href="changes.html">Change history</a>
 <a href="pages.html" aria-current="page">Website guide</a></aside>
 <main id="main">
-<div class="crumb"><a href="index.html">Docs</a> / Reproduction &amp; project · 2 min read</div>
-<details class="outline"><summary>On this page</summary><a class="h2" href="#local-preview">Local preview</a><a class="h2" href="#github-pages">GitHub Pages</a><a class="h2" href="#browser-regression">Browser regression</a><a class="h2" href="#research-library">Research library</a></details>
+<div class="crumb"><a href="index.html">Docs</a> / Reproduction &amp; project · 3 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#local-preview">Local preview</a><a class="h2" href="#github-pages">GitHub Pages</a><a class="h2" href="#browser-regression">Browser regression</a><a class="h2" href="#research-library">Research library</a><a class="h2" href="#reader-downloads-and-publication-checks">Reader downloads and publication checks</a></details>
 <article><h1>Preview and publish the site</h1>
 <p>The frontend is plain HTML, CSS, SVG and JavaScript. All assets are local. The interactive purchase example uses a small deterministic browser model. The research links point to this repository.</p>
 <h2 id="local-preview">Local preview</h2>
@@ -100,10 +100,21 @@ LD_LIBRARY_PATH=&quot;$b/runtime/usr/lib/x86_64-linux-gnu&quot; PLAYWRIGHT_BROWS
 .venv/bin/python tools/build_guide.py --check
 </code></pre>
 <p>Review the generated diff, then run the browser regression. Add new guides to the chapter list in the generator. Keep private notes outside the published source folders. The canonical URLs, structured data, social preview and <a href="../sitemap.xml">sitemap</a> target the future GitHub Pages project path. Update them if hosting changes. Local preview does not submit URLs for indexing.</p>
+<h2 id="reader-downloads-and-publication-checks">Reader downloads and publication checks</h2>
+<p>The paper page offers the <a href="../forgetproof.pdf">draft PDF</a>, <a href="../forgetproof.bib">BibTeX</a> and <a href="../reproduce.txt">reproduction guide</a>. After changing the paper, regenerate the HTML and run the following in the browser environment above. Review the PDF pagination and links before committing. PDF generation uses the installed Playwright Chromium and system fonts.</p>
+<pre><code class="language-bash">export LD_LIBRARY_PATH=&quot;$b/runtime/usr/lib/x86_64-linux-gnu&quot;
+export PLAYWRIGHT_BROWSERS_PATH=&quot;$b/binaries&quot;
+&quot;$b/bin/python&quot; tools/print_paper.py
+&quot;$b/bin/python&quot; tools/site_check.py --native
+&quot;$b/bin/python&quot; -m playwright install firefox
+&quot;$b/bin/python&quot; tools/site_check.py --browser firefox
+</code></pre>
+<p>The <a href="../robots.txt">robots file</a> is a template for the host root. A GitHub project subdirectory cannot set crawler policy for the entire host. The sitemap URL is also available in the homepage metadata. No crawler setting protects private content.</p>
+<p>After publication approval, confirm the live site before setting the repository homepage. Use the existing social preview image. Check the private vulnerability reporting channel, branch rules and the links in the public site. The offline validator is suitable for a future automated check. Running it locally requires no hosted runners.</p>
 </article>
 <div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/PAGES.md">Markdown on GitHub ↗</a><a href="overview.html">Next · Project overview →</a></div>
 </main>
-<aside class="contents"><b>On this page</b><a class="h2" href="#local-preview">Local preview</a><a class="h2" href="#github-pages">GitHub Pages</a><a class="h2" href="#browser-regression">Browser regression</a><a class="h2" href="#research-library">Research library</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+<aside class="contents"><b>On this page</b><a class="h2" href="#local-preview">Local preview</a><a class="h2" href="#github-pages">GitHub Pages</a><a class="h2" href="#browser-regression">Browser regression</a><a class="h2" href="#research-library">Research library</a><a class="h2" href="#reader-downloads-and-publication-checks">Reader downloads and publication checks</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
 </div>
 <footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
 </body></html>
