@@ -1,0 +1,24 @@
+# Open research preview review checklist
+
+The candidate is source-first. Preserve the exact revision and run evidence in a separate release record. Historical measurements are in [PROGRESS.md](applications/forgetproof/PROGRESS.md). A successful walkthrough alone covers only Python.
+
+| Evaluation | Environment and procedure |
+|---|---|
+| Public deterministic checks | Python 3.11+ standard library. Run `python3 tools/validate.py --public`. The walkthrough was exercised on Ubuntu WSL2 Python 3.12 and Windows Python 3.13. macOS compatibility remains untested. |
+| Browser simulation | Open [the site](docs/index.html) locally. [Chromium regression](PAGES.md#browser-regression) covers six sizes from 375 to 1920 pixels, file and project paths. JavaScript simulates policy transitions. |
+| Proof-enabled application | Ubuntu 24.04 x86-64 with AVX2, at least 32 GiB RAM and hours for bootstrap. Follow [the build](BUILD.md#native-build) and [native regression matrix](BUILD.md#native-regression-matrix) sequentially. Original testing used WSL2. |
+| Research | [Full study](BUILD.md#full-study) requires additional local dependencies, WSL identities and either three private journals for rescoring or compatible CPU models for generation. Preserve invalid results. |
+
+## Before publication
+
+1. Clone the exact candidate into an empty directory. Run the offline checks and compare both native modes, supported wire formats, interrupted writes, replay and workflow. Record any compiler reuse.
+2. Confirm theorems, both byte comparisons and six intended semantic failures. Review the [proof map](applications/forgetproof/PROOF_MAP.md). Partial correctness assumes the modeled environment. The [129-bit count](applications/forgetproof/research/MINIMALITY.md) is separately derived.
+3. Check the [paired evidence](applications/forgetproof/research/FINAL_RESULTS.md) including abstentions, exact baselines and malformed output. Repeat browser checks with native parity. Review mobile and desktop screenshots.
+4. Inspect history, contributor identities, assets and [notices](DEPENDENCIES.md). Keep binaries, journals, caches and logs private. Extract the source package in an empty directory and check its manifest and public validation.
+5. Review the actual merge tree and branch protections. Repeat smoke tests on merged main. Visibility, Pages and publication are separate owner decisions.
+
+The host must provide current authenticated state and discard failed batches. There is no atomic external effect, physical erasure or production assurance. The study uses synthetic cases on one workstation. Independent hardware reproduction, external proof review and robustness to alternate model prompts remain open.
+
+## Local artifacts
+
+Run `python3 tools/source_package.py` on Linux from a reviewed clean Git checkout. It creates a ZIP under the root .build directory, includes REVISION and SHA256SUMS, extracts it and runs public validation. Compare the external archive hash before extraction and run `sha256sum -c SHA256SUMS` inside. Run `python3 quickstart.py` or open docs/index.html. Use a Git checkout of REVISION for native builds because the wrapper checks Git provenance. The [evaluation kit](applications/forgetproof/OPERATIONS.md) separately binds a local executable hash and tests extraction with that executable supplied privately. Neither package redistributes binaries.

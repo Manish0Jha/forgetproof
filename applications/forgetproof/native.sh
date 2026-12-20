@@ -88,6 +88,9 @@ verified() {
     (
         cd "$here"
         "${BAZEL:-bazel}" build --jobs="$jobs" //formal:policy //native:forgetproof
+        test -s bazel-bin/native/forgetproof.theorem
+        test -s bazel-bin/native/forgetproof.verdict
+        cmp bazel-bin/native/forgetproof bazel-bin/native/forgetproof.verdict
         cp bazel-bin/native/forgetproof "$tmp/program"
     )
 }

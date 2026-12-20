@@ -22,3 +22,18 @@ The owner controls publication. A private repository may still expose a publishe
 4. Wait for the GitHub deployment and follow the published link. The expected address is https://manish0jha.github.io/forgetproof/ if the owner and repository name stay unchanged. Check the mobile layout, experiment and external links at that address.
 
 No custom workflow or external build service is required. Relative asset URLs support a project subdirectory. The `.nojekyll` file keeps the static assets intact. Use the repository's Pages settings to unpublish if needed.
+
+## Browser regression
+
+With Python Playwright 1.56 and its Chromium headless shell installed, run `python3 tools/site_check.py`. The test serves only the site on loopback under /forgetproof/ and also opens the file directly. Screenshots stay in the ignored application build tree. For the optional WSL environment, set the approved host locally as in [BUILD.md](BUILD.md#full-study) and run the following from the root.
+
+```bash
+a=applications/forgetproof
+"$a/desktop/sdk-env.sh"
+"$a/desktop/browser-env.sh"
+b="$PWD/$a/.build/browser"
+LD_LIBRARY_PATH="$b/runtime/usr/lib/x86_64-linux-gnu" PLAYWRIGHT_BROWSERS_PATH="$b/binaries" \
+  "$b/bin/python" -B tools/site_check.py
+```
+
+Append `--native` after building both proof-enabled programs to compare purchase boundaries and workflow transitions against verdict-matched executables. Review keyboard focus, reduced motion, viewport screenshots and the [social preview](docs/preview.png) manually. The owner can upload that PNG under repository social preview settings when publishing. Published Open Graph URLs assume the project address above.

@@ -26,3 +26,9 @@ python -B applications/forgetproof/research/sdk_check.py
 ```
 
 The replay consumes recorded calls with no inference. The SDK command uses mcp 1.30.0. Neither is a live model run. Checks reject extra scope and consent fields before each valid request. Tool result and durable cursor, cap and use must match the scenario. No actual records are released.
+
+## Withdrawal across recovery
+
+After native verification, run `python3 -B -m applications.forgetproof.research.recovery_demo` from the root. A scripted client uses the MCP tool dispatcher in its ready phase. A scope override fails. The trusted host grants consent, delegation and 100 units of quota. After an approval for 40 it withdraws consent and reopens the protected D1 head. A stale token fails, retrying the earlier operation yields only a historical receipt, and one more unit is denied. Disconnecting the adapter produces an error without advancing the cursor.
+
+This single-client test adapter calls the authority in process with a fixed client identity. It does not implement network authentication, automatic MCP retry deduplication or an external effect. The host retries the same authority envelope explicitly. The SDK handshake, recorded agent calls and separate Unix peer identity tests remain distinct experiments.

@@ -1,4 +1,7 @@
 """Run the offline ForgetProof walkthrough and checks with Python 3.11+."""
+import argparse
+import platform
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -14,7 +17,21 @@ def run(*args, **kwargs):
 def main():
     if sys.version_info < (3, 11):
         raise SystemExit("Please use Python 3.11 or newer.")
-    print("1/3  A purchase after revocation", flush=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--doctor", action="store_true", help="report local prerequisites and exit")
+    if parser.parse_args().doctor:
+        print("Python", platform.python_version(), platform.system(), platform.machine())
+        for name in ("revoked.fp", "continuation.fp", "history.json"):
+            if not (APP / "fixtures" / name).is_file():
+                raise SystemExit(f"Missing fixture {name}. Restore the checkout.")
+        print("Walkthrough prerequisites found. Native tools are optional.")
+        for name in ("git", "bash", "curl"):
+            print(name, "available" if shutil.which(name) else "missing")
+        print("For native requirements see BUILD.md and run the wrapper check after fetch.")
+        return
+    print("1/3  A purchase after revocation (Python model)")
+    print("The owner grants permission. The agent spends $3,000 of $5,000.")
+    print("The owner revokes permission with $2,000 left. Can the agent spend $1?", flush=True)
     run("-m", "applications.forgetproof", "demo")
     print("\n2/3  Replay the same request after a clean restart", flush=True)
     def decode(raw):
@@ -31,7 +48,9 @@ def main():
             or decode(start + rest) != b"ALLOW 4\n" + resumed):
         raise SystemExit("Restart and full replay disagree.")
     print("Saved", saved.decode().strip())
+    print("Only position, cap, spent cents and permission cross the restart. The event list stays behind.")
     print("After restart:", resumed.decode().strip().replace("\n", "  /  "))
+    print("The cap increase leaves permission off. Regrant allows $3,000. One more cent exceeds the cap.")
     print("\n3/3  Run the Python tests", flush=True)
     run("-m", "unittest", "discover", "-s", "applications/forgetproof/tests", "-p", "test_*.py")
     print("\nPASS  Python replay matches across restart. See BUILD.md for native verification.")

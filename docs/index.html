@@ -8,6 +8,11 @@
 <meta name="theme-color" content="#f7f7f0">
 <meta property="og:title" content="ForgetProof · What can an AI agent safely forget?">
 <meta property="og:description" content="An interactive experiment in preserving policy decisions after discarding transaction history.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta property="og:image:alt" content="ForgetProof keeps the revoked permission and denies a dollar after restart.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./style.css">
 <script defer src="./experiment.js"></script>
@@ -22,8 +27,9 @@
 <section class="wrap hero">
 <div><span class="label signal">Research preview &nbsp; / &nbsp; v0.2.0</span>
 <h1>What can an<br>AI agent <em>safely<br>forget?</em></h1>
-<p class="lead">An agent has $2,000 left to spend. Its owner just revoked permission. After a restart, should a $1 purchase go through?</p>
+<p class="lead">An agent spends $3,000 of a $5,000 budget. The owner revokes permission. After restart, the agent remembers it has $2,000 left. Should it spend $1?</p>
 <div class="actions"><a class="button" href="#experiment">Try the experiment <span aria-hidden="true">↓</span></a><a class="link" href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/PAPER.md">Read the paper ↗</a></div>
+<div class="jump"><a href="#architecture">Architecture</a> · <a href="#workflow">Approvals</a> · <a href="#proof">Limits</a> · <a href="#start">Installation</a></div>
 </div>
 <figure><img class="diagram" src="./trace.svg" width="604" height="486" alt="Five events become a checkpoint holding the position, cap, spending and revoked permission. A new process denies a one-dollar purchase."><figcaption>Figure 01 &nbsp;·&nbsp; Only the checkpoint crosses the restart.</figcaption></figure>
 </section>
@@ -38,13 +44,16 @@
 <label class="choice"><input type="radio" name="case" value="permission" checked><span><b>Permission</b><small>The owner revokes spending.</small></span></label>
 <label class="choice"><input type="radio" name="case" value="spent"><span><b>Past spending</b><small>The owner changes the cap.</small></span></label>
 </fieldset>
+<details><summary>Inspect the five events</summary>
+<ol><li>Grant spending permission</li><li>Set cap to $10,000</li><li>Lower cap to $5,000</li><li>Spend $3,000</li><li>Revoke permission</li></ol></details>
 <p id="story"></p>
+<button id="permission" type="button" class="plain">Regrant permission</button>
 <div class="entry"><label for="amount">Purchase in whole dollars</label><div class="dollars"><span>$</span><input id="amount" type="number" min="1" max="10000" step="1" value="1" inputmode="numeric" aria-describedby="hint"></div></div>
 <small id="hint">Enter $1 to $10,000.</small>
-<div class="controls"><button type="button" id="restart" class="button">Restart from checkpoint <span aria-hidden="true">↻</span></button><button type="button" class="plain" id="reset">Reset</button></div>
+<div class="controls"><button type="button" id="save" class="button">Save checkpoint</button><button type="button" id="restart" class="button" disabled>Restart from checkpoint <span aria-hidden="true">↻</span></button><button type="button" class="plain" id="reset">Reset</button></div>
 </div>
 <div class="output" aria-live="polite" aria-atomic="true">
-<div class="state"><span class="label" id="phase">Before restart</span><code id="wire"></code></div>
+<small id="saved"></small><div class="state"><span class="label" id="phase">Before restart</span><code id="wire"></code></div>
 <div class="row"><div><h3>ForgetProof</h3><p id="whyExact"></p></div><strong id="exact"></strong></div>
 <div class="row"><div><h3 id="lossyName">Balance only</h3><p id="whyLossy"></p></div><strong id="lossy"></strong></div>
 <p id="explain"></p>
@@ -52,11 +61,26 @@
 </div>
 <p class="fine">This JavaScript illustration runs locally with synthetic data. The <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/DEMO.md">native viewer</a> runs the proof-enabled Rattle program. <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/PROTOCOL.md">Read the wire format ↗</a></p>
 </div></section>
-<section class="wrap section" id="results">
+<section class="wrap section" id="workflow" hidden>
+<div class="eyebrow"><span class="label">Ordered approvals</span><span class="tag">Browser simulation</span></div>
+<h2>Who can act next?</h2>
+<p class="intro">Submit a request and try approving it before review. A high-risk request needs a separate reviewer. The host authenticates each role. Restart keeps just the current stage byte.</p>
+<div class="rail" id="stages" aria-label="Workflow stages" role="list"></div>
+<p id="status" role="status"></p>
+<div class="controls" id="commandsFlow">
+<button data-op="1">Submit low</button><button data-op="2">Submit high</button><button data-op="19">Review</button><button data-op="35">Approve</button><button data-op="52">Execute</button><button data-op="5">Cancel</button>
+<button id="resume">Save &amp; restart</button><button id="new">Reset workflow</button></div>
+</section>
+<section class="band"><div class="wrap section" id="results">
 <span class="label">02 &nbsp; / &nbsp; Recorded evidence</span>
 <h2>Same history. Different decisions.</h2>
 <p class="intro">In the original study, 1,024 synthetic histories were followed by eight purchase requests each. The native checkpoint matched every decision from full replay under a 32-byte ceiling.</p>
 <div class="metrics"><div><b>8,192</b><span>future purchase decisions</span></div><div><b>0</b><span>native disagreements at 32 bytes</span></div><div><b>15.29 <i>B</i></b><span>mean native checkpoint size</span></div></div>
+<div id="budgets" hidden>
+<h3>How many histories fit?</h3>
+<label for="budget">Storage ceiling in bytes</label> <select id="budget"></select>
+<p class="fine">For each method, the bar shows coverage out of 1,024. The counts show histories with eight correct decisions / histories covered. The rest abstained. The balance method here keeps permission but drops spending.</p>
+<div id="coverage" aria-live="polite"></div></div>
 <div class="columns">
 <div><h3>What if a model writes the summary?</h3>
 <p>On an 80-history subset, two local models summarized the past. The same policy evaluated every valid summary. Each approach had a 512-byte allowance.</p>
@@ -72,12 +96,26 @@
 <div class="axis"><span>0%</span><span>15%</span><span>30%</span></div>
 </div></div>
 <p class="note"><b>A simpler encoding tied.</b> Variable-length integers preserved all 8,192 decisions at 16 bytes and averaged 5.09 bytes on these small amounts. The research question is which distinctions a correct summary must preserve. These measurements exclude credentials, receipts and recovery storage. They describe specific prompts and synthetic histories.</p>
+</div></section>
+<section id="architecture" class="wrap section">
+<span class="label">Enterprise evaluation</span>
+<h2>Keep authority with the host.</h2>
+<p class="intro">A synthetic disclosure agent asks for 40 records out of 100. The owner withdraws consent. After restart, even one record is denied. A stale local copy cannot override the protected head. An unavailable authority stops the request.</p>
+<ol class="rail"><li>Agent<br><small>Proposes a count</small></li><li>MCP interface<br><small>Checks arguments</small></li><li>Trusted host<br><small>Binds scope and latest head</small></li><li>Rattle policy<br><small>Decides and advances</small></li><li>Trusted host<br><small>Commits or rejects</small></li></ol>
+<div class="columns"><div><h3>Two paths to the same answer</h3>
+<div class="rail"><span>Replay all events</span><span>Buy $1</span><b>DENY</b></div>
+<div class="rail"><span>Restore F1</span><span>Buy $1</span><b>DENY</b></div>
+<p>Policy memory answers future requests. Authentication tells the host who may ask. Separate audit evidence explains who withdrew consent and when.</p></div>
+<div><h3>Try a controlled evaluation</h3><p>Replay fictional procurement requests, expire access to a shared department budget or test the review order for a proposed refund. These separate experiments simulate decisions. They move no funds and disclose no records.</p>
+<a class="link" href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/ENTERPRISE.md">Enterprise guide ↗</a></div></div>
 </section>
 <section id="proof" class="dark"><div class="wrap section">
 <span class="label">03 &nbsp; / &nbsp; The guarantee</span>
 <h2>When are two histories<br><em>interchangeable?</em></h2>
 <div class="columns"><div><p>Take two accounts at the same event position. If every legal sequence of future requests and edits gives the same purchase decisions, the histories are equivalent for this policy.</p><p>One remaining event can test available capacity. With two, a regrant can expose unused room. With three, a regrant and a cap change can reveal past spending.</p></div>
 <div><p>Rattle and AnTT connect modeled execution to a precise contract. The bounded purchase model has a checked criterion in both directions. The 129-bit worst-case bound for three or more remaining events comes from a separate counting argument.</p><p>The host must supply authentic, current state. Preserving future decisions cannot recover a complete audit trail or prove deletion from backups.</p></div></div>
+<p class="fine">Derived minimum fixed width for bounded F1 accounts at a common known cursor, observing only future decisions. Reachability of every class requires enough prior events.</p>
+<div class="rail"><span>0 events · 0 bits</span><span>1 event · 64 bits</span><span>2 events · 128 bits</span><span>3+ events · 129 bits</span></div>
 <div class="actions"><a class="button" href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/PROOF_MAP.md">Explore the proofs ↗</a><a class="link" href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/REVIEW.md">See counterexamples ↗</a></div>
 </div></section>
 <section class="wrap section" id="start"><span class="label">04 &nbsp; / &nbsp; Reproduce it</span><h2>Start with a clean checkout.</h2><p class="intro">Python 3.11 or later is enough for the model, restart comparison and unit tests. Use the build guide for native verification.</p>

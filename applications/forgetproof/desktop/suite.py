@@ -73,13 +73,7 @@ def main():
     run("workflow", PY+["-m", MODULE+"research.workflow_check"])
     run("minimality", PY+["-m", MODULE+"research.quotient"])
     run("counterexamples", PY+["-m", MODULE+"research.falsify"])
-    run("assumptions", ["bash", "-ec", """
-        cd applications/forgetproof
-        for f in bazel-bin/workflow/*.axioms bazel-bin/native/*.axioms bazel-bin/formal/*.axioms bazel-bin/native/channel/*.axioms; do
-            test ! -s "$f" || { cat "$f"; exit 1; }
-        done
-        if grep -rEn --include='*.rt' --include='*.antt' 'unconfined|Prim[.]Axiom|#\\[unproved|^axiom ' formal workflow native/src native/channel native/specs native/proofs research/theory; then exit 1; else test $? = 1; fi
-    """])
+    run("assumptions", PY+[APP/"desktop/assumptions.py"])
     run("digests", ["sha256sum", REFERENCE, VERIFIED, APP/"bazel-bin/native/forgetproof.theorem",
                     ROOT/"rattle/build/rattle"])
     run("controls", PY+[APP/"research/verdict_control.py"], 1200)
@@ -89,6 +83,7 @@ def main():
     run("authority", PY+["-m", "unittest", MODULE+"research.authority_check",
                          MODULE+"research.group_check"], env={"TMPDIR":"/tmp"})
     run("sdk", [BUILD/"sdk-env/bin/python", "-B", APP/"research/sdk_check.py"])
+    run("recovery-demo", PY+["-m", MODULE+"research.recovery_demo"])
     run("agent-replay", PY+["-m", MODULE+"research.agent", "--replay", APP/"research/agent_trace.json"])
     if args.live:
         if not os.environ.get("FP_GGUF") or not Path(os.environ["FP_GGUF"]).is_file():
