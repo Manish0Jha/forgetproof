@@ -207,3 +207,20 @@
   draw();
   el("budgets").hidden = false;
 })();
+
+// A fixed pair of revoked accounts with equal room and different past spending.
+(() => {
+  const choices = [...document.querySelectorAll(".choices button")];
+  const witness = document.getElementById("witness");
+  const cases = [
+    ["No more events", "The sequence counter is exhausted. Neither account can produce another purchase decision."],
+    ["Request $1 → both deny", "Both permissions are off. A single event can test current purchasing power, but it cannot restore permission and also request a purchase."],
+    ["Grant → request $501 → both allow", "After a grant both have $2,000 available. Changing the cap instead would leave both permissions off. No two-event sequence separates this pair."],
+    [witness.querySelector("b").textContent, witness.querySelector("p").textContent]
+  ];
+  choices.forEach((button, i) => button.addEventListener("click", () => {
+    choices.forEach(other => other.setAttribute("aria-pressed", String(other === button)));
+    witness.querySelector("b").textContent = cases[i][0];
+    witness.querySelector("p").textContent = cases[i][1];
+  }));
+})();

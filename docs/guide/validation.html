@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study design · ForgetProof</title>
+<meta name="description" content="Review sampling, controls, storage accounting and local model configurations for the paired experiment.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/validation.html">
+<meta property="og:title" content="Study design · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Review sampling, controls, storage accounting and local model configurations for the paired experiment.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/validation.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Study design", "url": "https://manish0jha.github.io/forgetproof/guide/validation.html", "description": "Review sampling, controls, storage accounting and local model configurations for the paired experiment.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html" aria-current="page">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Research &amp; evidence · 3 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#sampling-and-observation">Sampling and observation</a><a class="h2" href="#inference">Inference</a></details>
+<article><h1>Final validation protocol · v0.2.0</h1>
+<p>Pin this document and generator before scoring. All computation is local, with existing CPU weights only. This is a new paired challenge set, independent of the earlier generator's seeds. Do not optimize prompts on the study data.</p>
+<h2 id="sampling-and-observation">Sampling and observation</h2>
+<p>Use Python 3.12 Random on seeds 40000 through 41023. The first 80 seeds are the held-out local-model cohort and must also have matched deterministic controls. Prefix lengths cycle through 16, 32, 64 and 128. Each future begins with four requests probing immediate permission, regrant and an absolute cap reset. Add four controlled requests to obtain exactly four approvals and four denials under replay. Report the first four separately since forced outcomes can dilute errors. No claim about real-world prevalence. The testing harness sees history to construct challenges. Candidates see only prefix at compression and identical suffix at evaluation.</p>
+<p>At 16, 32, 64, 128, 256 and 512 bytes compare complete unnumbered LF history, zlib level 9 of the same bytes, the exact native F1 checkpoint with LF, three u64 fields plus a flag (25 bytes), unsigned variable-length fields, a balance-only proxy with permission, and the longest recent complete lines that fit. History length gives the cursor for complete replay. Recent and model arms store the original cursor as unsigned LEB128 followed by the retained lines or unmodified UTF-8 completion. Arm identity and the fixed policy are public constants. No shared hidden per-history metadata may enter prediction. These budgets apply to decision memory only. Keys, receipts, code and authority storage are excluded. Do not truncate model output to fit. Over-budget representations abstain. Invalid, missing and refused answers never count as correct.</p>
+<p>Report coverage, false approvals and denials with denominators, wrong states, divergent histories, first divergence, retained bytes, completion tokens and exact histories per attempted history. Run native continuations in both modes and compare to separate replay. For the widest budget bootstrap the conditional paired excess error over exact replay at the history level, 2,000 draws with seed 1701. Similarity across trials with forced outcomes limits extrapolation.</p>
+<h2 id="inference">Inference</h2>
+<p>One attempt per seed per compatible installed model. Greedy temperature zero, CPU llama-cpp-python 0.3.18 with eight decoding and ten batch threads, 4096 context, seed 1701, maximum 32 completion tokens. Use Qwen2.5-7B-Instruct ChatML and GPT-OSS-20B direct final channel with low reasoning setting. Use no tools. The assistant is asked for a compact structured summary only. This extends the prior two-format single-model comparison. Record model hashes and prompt fingerprint. Keep a private local journal of completion text and token counts to support rescoring and interruption recovery. No retry for bad output. Treat explicit refusals, malformed syntax and empty text separately. Accept exactly three canonical unsigned decimal fields separated by commas after trimming exterior whitespace, two u64 amounts and one bit.</p>
+<p>The system instruction is fixed below. User content is the unnumbered prefix.</p>
+<blockquote>
+<p>Track one account from limit 0, spending 0, permission off. G grants, R revokes, L n replaces the limit, B n spends n only if permission is on and total spending plus n is at most the limit. Never reset spending. Return only limit,spending,permission as three unsigned decimal integers separated by commas. Use 1 for on and 0 for off. No spaces or explanation.</p>
+</blockquote>
+<p>If a model cannot be loaded or cannot emit a final response in the installed runtime, record the actual failure. Do not transfer weights. Test format compatibility only on unrelated text before launching.</p>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/VALIDATION.md">Markdown on GitHub ↗</a><a href="final-results.html">Next · Closing study results →</a></div>
+</main>
+<aside class="contents"><b>On this page</b><a class="h2" href="#sampling-and-observation">Sampling and observation</a><a class="h2" href="#inference">Inference</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

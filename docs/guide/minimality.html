@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minimum decision memory · ForgetProof</title>
+<meta name="description" content="Follow the checked horizon criterion and the separate counting argument behind the 129-bit bound.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/minimality.html">
+<meta property="og:title" content="Minimum decision memory · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Follow the checked horizon criterion and the separate counting argument behind the 129-bit bound.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/minimality.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Minimum decision memory", "url": "https://manish0jha.github.io/forgetproof/guide/minimality.html", "description": "Follow the checked horizon criterion and the separate counting argument behind the 129-bit bound.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html" aria-current="page">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Research &amp; evidence · 3 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#checked-characterization">Checked characterization</a><a class="h2" href="#counting-argument-mathematical-derivation-tested-separately">Counting argument (mathematical derivation, tested separately)</a></details>
+<article><h1>The minimum F1 decision memory</h1>
+<p>Fix a cursor i and a common maximum M for amounts and cursor. Histories can be compared if they are in the same fixed scope. Write h = M − i, p for spending, r = max(cap − p, 0), a = r if enabled and 0 otherwise, and q = p if enabled and M otherwise. Observe only future decisions under legal continuations. Exact checkpoint bytes, output fields, elapsed time and audit queries are outside this observation.</p>
+<h2 id="checked-characterization">Checked characterization</h2>
+<p><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Lib.antt">necessary, minimal and finite_none</a> give both directions. With no remaining events every account is equivalent. With one, equality of a is necessary and sufficient. With two, equality of (a,r,q) is required. With at least three, equality of (a,r,q,p) is required. The checked Quiet predicate encodes these equalities as zero gaps under the corresponding cursor conditions.</p>
+<p>A purchase one above the smaller capacity distinguishes unequal capacities. Regrant exposes unmasked room. A cap edit to one above the smaller effective spend, then a one-cent purchase, tests effective spend. A prior grant exposes actual spend. In each test a nonzero gap supplies an amount within range. The converse uses closure under transitions. For any exact deterministic store, equality of stored values must imply these tests cannot distinguish the accounts. The lower bound applies to a memory used without a second hidden information source.</p>
+<h2 id="counting-argument-mathematical-derivation-tested-separately">Counting argument (mathematical derivation, tested separately)</h2>
+<p>For each p from 0 through M, r ranges from 0 through M−p. There are T=(M+1)(M+2)/2 pairs. At horizon two, enabled states give T distinct triples. Disabled states add one per r except r=0, which collides with enabled p=M. At horizon three or more, both permissions give T classes each, with one overlap at p=M and r=0. In particular the permission bit is sometimes redundant. Distinct caps below historical spending can also merge. A canonical representative can set cap=p+r.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Remaining events</th>
+<th style="text-align:right">Classes</th>
+<th style="text-align:right">Minimum fixed bits at M=2^64−1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align:right">M+1</td>
+<td style="text-align:right">64</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align:right">T+M</td>
+<td style="text-align:right">128</td>
+</tr>
+<tr>
+<td>≥3</td>
+<td style="text-align:right">2T−1</td>
+<td style="text-align:right">129</td>
+</tr>
+</tbody>
+</table></div>
+<p>A fixed-width code with b bits has at most 2^b values. Ranking the classes attains the ceiling of log2 of the class count. These counts cover all bounded inputs. For reachable prefixes they are tight when i≥5. To realize a positive spend, grant, set cap to p, buy p, set the desired cap and optionally revoke. For p=0 omit the purchase. Pad with revocations at the beginning to reach the fixed cursor. At earlier cursors reachable subsets may be smaller. At cursor zero the canonical initial state requires no policy bits.</p>
+<p><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/quotient.py">quotient.py</a> ranks the triangular rows and decodes representatives. For horizon two, a disabled positive r uses the additional r slot. For ≥3, disabled states use a second triangle excluding the common zero code. This is a decision-only representation. Do not put the representative back into an authenticated ledger as if it were the historical account. The benchmark includes cursor bytes and exact-field storage, so a small sampled varint checkpoint does not contradict a worst-case lower bound.</p>
+<p>Run <code>python3 -B -m applications.forgetproof.research.quotient</code>. Independently refining all transitions for M=0 through 32 and horizons 0 through 4 matched the partitions and counts. Seed 31415 plus endpoint checks gave 40,008 rank round trips at the u64 bound. The general class counts and Python implementation have not been kernel-verified. No claim extends to variable-length average size, arbitrary policies, D1, G2 or external storage.</p>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/MINIMALITY.md">Markdown on GitHub ↗</a><a href="proof-map.html">Next · Proof map →</a></div>
+</main>
+<aside class="contents"><b>On this page</b><a class="h2" href="#checked-characterization">Checked characterization</a><a class="h2" href="#counting-argument-mathematical-derivation-tested-separately">Counting argument (mathematical derivation, tested separately)</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

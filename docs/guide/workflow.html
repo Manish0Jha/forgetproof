@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ordered approvals · ForgetProof</title>
+<meta name="description" content="Inspect the seven workflow states and the roles required for approval, cancellation and execution.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/workflow.html">
+<meta property="og:title" content="Ordered approvals · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Inspect the seven workflow states and the roles required for approval, cancellation and execution.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/workflow.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Ordered approvals", "url": "https://manish0jha.github.io/forgetproof/guide/workflow.html", "description": "Inspect the seven workflow states and the roles required for approval, cancellation and execution.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html" aria-current="page">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Policy &amp; integration · 2 min read</div>
+
+<article><h1>Ordered approval experiment</h1>
+<p>This separate Rattle executable has no monetary balance or clock. It simulates a single application whose owner selects a risk class. A trusted host maps four distinct principals to owner (0), reviewer (1), approver (2), executor (3). A command byte is 16 × role + action. Do not give the model raw input access. The simulator assumes the host has authenticated the command and checkpoint and serialized the stream. There is no connection to an external effect.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Current checkpoint</th>
+<th>Authorized command</th>
+<th>Next checkpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 new</td>
+<td>1 low or 2 high submission by owner</td>
+<td>1 low or 2 high</td>
+</tr>
+<tr>
+<td>2 high</td>
+<td>19 review by reviewer</td>
+<td>3 reviewed</td>
+</tr>
+<tr>
+<td>1 low or 3 reviewed</td>
+<td>35 approve by approver</td>
+<td>4 ready</td>
+</tr>
+<tr>
+<td>4 ready</td>
+<td>52 finalize by executor</td>
+<td>5 complete</td>
+</tr>
+<tr>
+<td>Any 0 through 4</td>
+<td>5 withdraw by owner</td>
+<td>6 cancelled</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first input byte is a checkpoint from 0 through 6. Each following byte gets one response. Its low nibble is the next checkpoint, bit 4 indicates an accepted transition. Every unlisted action is denied and retains state. Both terminal states reject everything. EOF after a checkpoint succeeds. Missing or malformed checkpoint returns 2. A transport failure returns 1. Discard every output on failure.</p>
+<p><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/workflow/specs/Lib.antt">AnTT specification</a> gives replay by induction over the continuation. The review, approve and execute lemmas characterize the required predecessor and role for each stage. The terminal lemma extends to every continuation. <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/workflow/proofs/Guarantee.antt">The entry contract</a> pins the trace relation including short or failed transfers in the modeled OS. This one-byte output reveals stage as well as permission. F1's lower bound does not apply to this observer.</p>
+<p>After desktop verification run from the repository root:</p>
+<pre><code class="language-bash">(cd applications/forgetproof &amp;&amp; .build/desktop/fp-bazel build --jobs=2 //workflow:workflow)
+python3 -B -m applications.forgetproof.research.workflow_check
+</code></pre>
+<p>The independent role table checks 1,792 single transitions, 250 malformed starts and 627 restart cuts across 83 paths. For example, a high submission followed immediately by approval and execution produces two denials. Only after reviewer, approver and executor act in order can that item complete. An attacker who can forge a checkpoint of 4 could skip the prior approvals. This is a trust-boundary example, so the simulator must remain behind an authenticated host.</p>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/workflow/README.md">Markdown on GitHub ↗</a><a href="agent-demo.html">Next · MCP tool integration →</a></div>
+</main>
+<aside class="contents"><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

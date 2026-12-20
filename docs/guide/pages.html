@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website guide · ForgetProof</title>
+<meta name="description" content="Preview the website, regenerate the documentation and test the browser simulations.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/pages.html">
+<meta property="og:title" content="Website guide · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Preview the website, regenerate the documentation and test the browser simulations.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/pages.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Website guide", "url": "https://manish0jha.github.io/forgetproof/guide/pages.html", "description": "Preview the website, regenerate the documentation and test the browser simulations.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html" aria-current="page">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Reproduction &amp; project · 2 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#local-preview">Local preview</a><a class="h2" href="#github-pages">GitHub Pages</a><a class="h2" href="#browser-regression">Browser regression</a><a class="h2" href="#research-library">Research library</a></details>
+<article><h1>Preview and publish the site</h1>
+<p>The frontend is plain HTML, CSS, SVG and JavaScript. All assets are local. The interactive purchase example uses a small deterministic browser model. The research links point to this repository.</p>
+<h2 id="local-preview">Local preview</h2>
+<p>Open <code>docs/index.html</code> directly or use this command from the repository root.</p>
+<pre><code class="language-bash">python3 -m http.server 8080 --bind 127.0.0.1 --directory docs
+</code></pre>
+<p>Open http://127.0.0.1:8080/ and stop with Ctrl+C. Check the page at 375 px and 1280 px, try the examples with the keyboard and inspect the study links. The native Rattle viewer has its own <a href="demo.html">walkthrough</a>.</p>
+<h2 id="github-pages">GitHub Pages</h2>
+<p>The owner controls publication. A private repository may still expose a published Pages site to the internet. Keep Pages disabled until publication is intentional.</p>
+<ol>
+<li>Review the release scope, repository history, research qualifications, licensing and <a href="build.html">build instructions</a>. Confirm the Python walkthrough on a fresh clone.</li>
+<li>When ready for public release, the repository owner can change repository visibility and open <strong>Settings → Pages</strong>.</li>
+<li>Under <strong>Build and deployment</strong>, choose <strong>Deploy from a branch</strong>, select <strong>main</strong> and <strong>/docs</strong>, then <strong>Save</strong>.</li>
+<li>Wait for the GitHub deployment and follow the published link. The expected address is https://manish0jha.github.io/forgetproof/ if the owner and repository name stay unchanged. Check the mobile layout, experiment and external links at that address.</li>
+</ol>
+<p>No custom workflow or external build service is required. Relative asset URLs support a project subdirectory. The <code>.nojekyll</code> file keeps the static assets intact. Use the repository's Pages settings to unpublish if needed.</p>
+<h2 id="browser-regression">Browser regression</h2>
+<p>With Python Playwright 1.56 and its Chromium headless shell installed, run <code>python3 tools/site_check.py</code>. The test serves only the site on loopback under /forgetproof/ and also opens the file directly. Screenshots stay in the ignored application build tree. For the optional WSL environment, set the approved host locally as in <a href="build.html#full-study">BUILD.md</a> and run the following from the root.</p>
+<pre><code class="language-bash">a=applications/forgetproof
+&quot;$a/desktop/sdk-env.sh&quot;
+&quot;$a/desktop/browser-env.sh&quot;
+b=&quot;$PWD/$a/.build/browser&quot;
+LD_LIBRARY_PATH=&quot;$b/runtime/usr/lib/x86_64-linux-gnu&quot; PLAYWRIGHT_BROWSERS_PATH=&quot;$b/binaries&quot; \
+  &quot;$b/bin/python&quot; -B tools/site_check.py
+</code></pre>
+<p>Append <code>--native</code> after building both proof-enabled programs to compare purchase boundaries and workflow transitions against verdict-matched executables. Review keyboard focus, reduced motion, viewport screenshots and the <a href="../preview.png">social preview</a> manually. The owner can upload that PNG under repository social preview settings when publishing. Published Open Graph URLs assume the project address above.</p>
+<h2 id="research-library">Research library</h2>
+<p>Open <a href="../guide/paper.html">the full paper</a> or <a href="../guide/index.html">the HTML documentation</a> directly. Press / to search the library, Enter to follow the first match and Escape to close. The site loads its local search index on demand. Search terms stay in the browser. Use the browser print menu to save a PDF.</p>
+<p>The Markdown files are the source of the reading pages. After editing them, regenerate the checked-in HTML, local index and sitemap from the repository root. The generator uses Python 3.11+ and markdown-it-py 3.0.0. Visitors and the public validation command need no Python packages for the site.</p>
+<pre><code class="language-bash">python3 -m venv .venv
+.venv/bin/python -m pip install markdown-it-py==3.0.0
+.venv/bin/python tools/build_guide.py
+.venv/bin/python tools/build_guide.py --check
+</code></pre>
+<p>Review the generated diff, then run the browser regression. Add new guides to the chapter list in the generator. Keep private notes outside the published source folders. The canonical URLs, structured data, social preview and <a href="../sitemap.xml">sitemap</a> target the future GitHub Pages project path. Update them if hosting changes. Local preview does not submit URLs for indexing.</p>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/PAGES.md">Markdown on GitHub ↗</a><a href="overview.html">Next · Project overview →</a></div>
+</main>
+<aside class="contents"><b>On this page</b><a class="h2" href="#local-preview">Local preview</a><a class="h2" href="#github-pages">GitHub Pages</a><a class="h2" href="#browser-regression">Browser regression</a><a class="h2" href="#research-library">Research library</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

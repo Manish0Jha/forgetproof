@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Isolated reproduction · ForgetProof</title>
+<meta name="description" content="Repeat the study in a separate checkout with isolated dependencies on the same host.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/reproduction.html">
+<meta property="og:title" content="Isolated reproduction · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Repeat the study in a separate checkout with isolated dependencies on the same host.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/reproduction.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Isolated reproduction", "url": "https://manish0jha.github.io/forgetproof/guide/reproduction.html", "description": "Repeat the study in a separate checkout with isolated dependencies on the same host.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html" aria-current="page">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Reproduction &amp; project · 2 min read</div>
+
+<article><h1>Same-host isolated reproduction</h1>
+<p>Run <code>applications/forgetproof/desktop/isolate.sh</code> with a full pinned commit from the repository root. The first run creates a new clone under the ignored application build directory with Git's local copy optimization disabled. Only committed Git objects enter the checkout. The final evaluation also uses the local generation journal as fixed, private test input. Install the primary binaries and complete both local studies and build the workflow per <a href="workflow.html">its guide</a> first. The wrapper uses a separate home, temp directory, Rustup, Cargo, Bazel, AnTT and Python environments. No other memory-intensive build may run concurrently. Allow several hours. Use the same command with an additional resume argument for another revision of the same toolchain. The desktop verifier checks the compiler hash and source identity. Do not reuse an unrelated toolchain.</p>
+<pre><code class="language-bash">applications/forgetproof/desktop/isolate.sh &quot;$(git rev-parse HEAD)&quot;
+applications/forgetproof/desktop/isolate.sh &quot;$(git rev-parse HEAD)&quot; resume
+</code></pre>
+<p>The following run used an intermediate version of the application. The isolated setup fetched its dependencies, then bootstrapped from source. Rustup noted the deliberate home override. The build completed with ordinary user permissions. During the run one-minute guest samples showed at least 33,330 MiB available and no swap use. Stages 4 and 5 compared equal, the cat smoke test passed and the compiler SHA-256 matched the original.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>SHA-256, identical across builds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toolchain source identity</td>
+<td>26714e60ec36d293313168bbd0eb48dbaf67f7147762a81d00396f30463e40a7</td>
+</tr>
+<tr>
+<td>Compiler</td>
+<td>f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0</td>
+</tr>
+<tr>
+<td>Stage 0 executable</td>
+<td>2c0a8d92300320d86158770dbf28c1599ccf62c1d3932bb56413c36e02ca5ffc</td>
+</tr>
+<tr>
+<td>Proof-enabled executable</td>
+<td>f902617ee791e40684e09e5b2cd83956ab71ca4e938fcaeb21e8f13f0048a225</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 87,912-byte executable equaled its verdict and no additional axioms were reported. Each build passed 31 tests. Both kernels accepted 38 policy declarations, 75 research declarations and 43 translated obligations. All three compiler mutations failed for the expected return goals. The D1 replay and seed 24019 wire results matched. The authority socket test failed under a private TMPDIR because the client could not traverse its parents. Rerunning that test under /tmp passed, including denied access to the protected database. The harness now explicitly selects /tmp for this test. The SDK handshake and recorded agent replay passed. Original benchmark families, all expanded trial results and long-stream bytes matched. Timings were collected separately. Live inference was performed in the original environment. This evidence concerns a pinned intermediate revision. It does not demonstrate hardware independence or external review.</p>
+<p>The original v0.2.0 harness ran 31 checks in the isolated checkout, installed a dedicated Playwright runtime and compared compiler, reference, verified and verdict bytes plus native theorem and workflow artifacts. The three private journals are copied as fixed measurement inputs, analogous to replaying the sanitized agent transcript. They are never committed or packaged. Rescoring does not count as independent regeneration. The <a href="progress.html">validation record</a> summarizes the historical run. Re-run the steps for any new checkout.</p>
+<p>The standalone suite also checks a <a href="agent-demo.html#withdrawal-across-recovery">combined recovery scenario</a>. Record the actual steps from report.json for each run.</p>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/REPRODUCTION.md">Markdown on GitHub ↗</a><a href="results.html">Next · Historical results →</a></div>
+</main>
+<aside class="contents"><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

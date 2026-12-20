@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counterexamples · ForgetProof</title>
+<meta name="description" content="Explore failed generalizations, including forged checkpoints and queries about past consent.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/review.html">
+<meta property="og:title" content="Counterexamples · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Explore failed generalizations, including forged checkpoints and queries about past consent.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/review.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Counterexamples", "url": "https://manish0jha.github.io/forgetproof/guide/review.html", "description": "Explore failed generalizations, including forged checkpoints and queries about past consent.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html" aria-current="page">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Research &amp; evidence · 2 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#final-internal-challenge">Final internal challenge</a></details>
+<article><h1>Review protocol and self-review</h1>
+<p>Third-party review and independent physical validation are pending. No external reviewer has been contacted.</p>
+<ol>
+<li>Pin the revision, compiler identity and tool versions. Inspect the source diff and verdict before trusting binaries.</li>
+<li>Derive the legal event language independently. Challenge zero and maximum values, reduced caps, late failures, exhausted cursors and the meaning of NONE.</li>
+<li>Trace each theorem to its hypotheses and the generated contract. Try a wrong literal output byte as well as the required negative controls.</li>
+<li>Attempt replay after withdrawal, repeated IDs across accounts, a stopped authority, restored authority state and racing edits.</li>
+<li>Recompute denominators by seed including malformed outputs. Compare the exact-fields method. Reproduce without the original caches.</li>
+<li>Record severity, revision, reproduction command, expected and actual behavior, resolution, retest and reviewer identity in a private review record.</li>
+</ol>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Self-review observation</th>
+<th>Response</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draft described the entry as unconfined after channel contracts landed</td>
+<td>Updated the claim and linked the generated guarantee</td>
+<td>Corrected</td>
+</tr>
+<tr>
+<td>A matching decision can hide a wrong state</td>
+<td>Reported both outcomes and the exact-fields tie</td>
+<td>Corrected</td>
+</tr>
+<tr>
+<td>Private temporary directory prevented traversal by the distinct test client</td>
+<td>Use a dedicated directory below /tmp for that test and repeat</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>One client could otherwise replay the other member's request ID</td>
+<td>Bind the effective tag and ordered UID pair, test cross-client reuse</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>A different literal byte could preserve Step</td>
+<td>Pin Session, check the complete record writers and change ALLOW to ALLOX in a compiler control</td>
+<td>Rejected by word obligation</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="final-internal-challenge">Final internal challenge</h2>
+<p>Run <code>python3 -B -m applications.forgetproof.research.falsify</code> from the root after building both modes and the workflow. The following attempts to extend the claim have concrete answers.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Attempt</th>
+<th>Observation and disposition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Save fewer distinctions at the last legal events</td>
+<td>Both binaries distinguished the one-, two- and three-event witness pairs at the u64 endpoint. Each pair collides when one fewer event remains. Keep the horizon qualification.</td>
+</tr>
+<tr>
+<td>Recover every input field from decisions</td>
+<td>Caps below spending and permission after maximum spend can be indistinguishable. Keep exact fields for ledgers.</td>
+</tr>
+<tr>
+<td>Ask whether consent was ever granted</td>
+<td>Grant followed by revoke has the same F1 checkpoint as revoke twice. This query requires additional evidence. Changing policy after forgetting can be irreversible.</td>
+</tr>
+<tr>
+<td>Treat the workflow as an authentication service</td>
+<td>Command 52 fails from new and succeeds from a fabricated ready byte. Never expose the raw simulator as an authorization endpoint.</td>
+</tr>
+<tr>
+<td>Accept plausible but invalid summaries</td>
+<td>Empty, refusal, leading zero, invalid flag and overflow cases are rejected. Varint boundary round trips were checked separately. These experimental codecs have trusted producers.</td>
+</tr>
+</tbody>
+</table></div>
+<p>We also narrowed the premise of the minimal-store theorem to require exact behavior only on bounded accounts. Both kernels accepted the stronger result. The general counting argument is separate. This review shares the implementation team and hardware. It cannot rule out a common misunderstanding of the intended policy.</p>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/REVIEW.md">Markdown on GitHub ↗</a><a href="questions.html">Next · Open questions →</a></div>
+</main>
+<aside class="contents"><b>On this page</b><a class="h2" href="#final-internal-challenge">Final internal challenge</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

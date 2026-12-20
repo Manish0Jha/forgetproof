@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows &amp; WSL2 · ForgetProof</title>
+<meta name="description" content="Set up the Linux build on Windows and interpret each wrapper command.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/windows.html">
+<meta property="og:title" content="Windows &amp; WSL2 · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Set up the Linux build on Windows and interpret each wrapper command.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/windows.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Windows & WSL2", "url": "https://manish0jha.github.io/forgetproof/guide/windows.html", "description": "Set up the Linux build on Windows and interpret each wrapper command.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html" aria-current="page">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Getting started · 1 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h3" href="#current-evidence">Current evidence</a></details>
+<article><h1>Build on Windows with Ubuntu WSL2</h1>
+<p>Use <a href="build.html">the standalone build guide</a> to set up your checkout and fetch the pinned public toolchain. The <a href="operations.html">operations guide</a> covers optional inference, browser automation and the evaluation kit.</p>
+<p>Start in PowerShell with <code>wsl.exe -d Ubuntu --cd ~</code>. Work in the Linux filesystem as a regular user. Run each step separately and check the exit status.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Success criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>check</code></td>
+<td>x86-64 Linux with AVX2, memory for bootstrap, readable source tree and intact symlinks. Also check Windows free space and Ubuntu's Python version.</td>
+</tr>
+<tr>
+<td><code>setup</code></td>
+<td>Installs missing Ubuntu packages, checks Python 3.11+, verifies the Rustup and Bazel downloads and resolves all three Bazel targets. Rust nightly 2026-08-15 with the musl target and Bazel 9.3.1 live under <code>~/rattle-home/tools</code>. Network access is required.</td>
+</tr>
+<tr>
+<td><code>reference</code></td>
+<td>Both AnTT kernels, MIR checks, negative controls, Python and native tests, host checks and demo pass. This uses the execution-only Stage 0 path.</td>
+</tr>
+<tr>
+<td><code>build</code></td>
+<td>Upstream bootstrap compares stages 4 and 5, installs <code>rattle/build/rattle</code> and runs the upstream cat example. Keep Windows awake and the terminal open. Allow several hours. One quiet hour can be normal.</td>
+</tr>
+<tr>
+<td><code>verify</code></td>
+<td>Checks the saved compiler hash and source identity, then runs <code>native.sh verified</code> with the same application tests. There is no fallback to Stage 0.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a long build, keep the process alive and inspect its log before retrying. Logs, compiler checksum and source identifier stay under <code>applications/forgetproof/.build/desktop/</code>. A completed compiler can be reused across edits to the application. A new bootstrap restarts the upstream stages. Preserve any existing compiler of unknown provenance and use a fresh trusted checkout when needed. The wrapper refuses changes to the three toolchain source trees. The Python demo does not require the toolchain.</p>
+<h3 id="current-evidence">Current evidence</h3>
+<p>The trusted compiler and proof-enabled checks have been run in the original study. See <a href="proof-map.html">current coverage</a>, <a href="operations.html">suite and cleanup</a> and <a href="reproduction.html">same-host replication</a>. Preserve compiler receipts and use an isolated cache for separate validation. Do not use remote execution or inference.</p>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/desktop/README.md">Markdown on GitHub ↗</a><a href="agents.html">Next · Coding agents →</a></div>
+</main>
+<aside class="contents"><b>On this page</b><a class="h3" href="#current-evidence">Current evidence</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

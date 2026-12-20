@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benchmark methods · ForgetProof</title>
+<meta name="description" content="Reproduce the native workloads, differential session comparisons and streaming benchmark.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/benchmarks.html">
+<meta property="og:title" content="Benchmark methods · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Reproduce the native workloads, differential session comparisons and streaming benchmark.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/benchmarks.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Benchmark methods", "url": "https://manish0jha.github.io/forgetproof/guide/benchmarks.html", "description": "Reproduce the native workloads, differential session comparisons and streaming benchmark.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html" aria-current="page">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Research &amp; evidence · 5 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#desktop-reference-experiment">Desktop reference experiment</a><a class="h2" href="#proof-enabled-replication">Proof-enabled replication</a><a class="h2" href="#expanded-experiment">Expanded experiment</a><a class="h3" href="#shared-budget-regression">Shared budget regression</a><a class="h2" href="#whole-session-differential-check">Whole-session differential check</a><a class="h2" href="#final-balanced-challenge">Final balanced challenge</a></details>
+<article><h1>Benchmarks</h1>
+<p>The <a href="results.html">prior measurements</a> cover the earlier cloud runs. The 41,909-byte history and 104-byte snapshot used JSON and repeated denials. The 9,899-byte stream and 24-byte checkpoint used F1 framing. Neither comparison includes audit storage.</p>
+<p>For desktop replication, report compiler mode, seed, event and decision counts, encoded bytes, mismatches against independent replay and timing conditions. Compare representations on the same prefixes and suffixes. Keep timing separate from deterministic output.</p>
+<h2 id="desktop-reference-experiment">Desktop reference experiment</h2>
+<p>From the repository root run</p>
+<pre><code class="language-bash">python3 -B -m applications.forgetproof.experiment benchmark applications/forgetproof/.build/forgetproof-reference
+</code></pre>
+<p>Two CPython 3.12.3 runs yielded identical JSON on the Stage 0 binary identified in RESULTS.md. Each family uses seeds 0 through 63 inclusive. Each trial draws 128 prefix events followed by 32 future events. Edits samples grant, revoke, limit and purchase uniformly. Requests uses respective weights 1, 1, 1, 16. Limits are uniform from 0 through 1,000 cents. Purchases are uniform from 1 through 100 cents. These are synthetic distributions.</p>
+<p>The comparator recomputes approved spending from a list of past purchases. Each candidate resumes in a fresh native process from its own F1 state and processes the same suffix. Errors include cascading effects of earlier mistakes. A false approval can consume funds and produce a later false denial.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Family</th>
+<th style="text-align:right">Prefix bytes</th>
+<th style="text-align:right">Future requests</th>
+<th style="text-align:right">Replay approvals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Edits</td>
+<td style="text-align:right">56,012</td>
+<td style="text-align:right">515</td>
+<td style="text-align:right">83</td>
+</tr>
+<tr>
+<td>Requests</td>
+<td style="text-align:right">64,301</td>
+<td style="text-align:right">1,753</td>
+<td style="text-align:right">144</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Memory</th>
+<th style="text-align:right">F1 bytes</th>
+<th style="text-align:right">False approvals</th>
+<th style="text-align:right">False denials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Edits</td>
+<td>ForgetProof</td>
+<td style="text-align:right">1,072</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Edits</td>
+<td>Assume grant</td>
+<td style="text-align:right">1,072</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>Edits</td>
+<td>Headroom</td>
+<td style="text-align:right">863</td>
+<td style="text-align:right">96</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Edits</td>
+<td>Recent 8</td>
+<td style="text-align:right">955</td>
+<td style="text-align:right">109</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Requests</td>
+<td>ForgetProof</td>
+<td style="text-align:right">1,081</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Requests</td>
+<td>Assume grant</td>
+<td style="text-align:right">1,081</td>
+<td style="text-align:right">28</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td>Requests</td>
+<td>Headroom</td>
+<td style="text-align:right">857</td>
+<td style="text-align:right">199</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Requests</td>
+<td>Recent 8</td>
+<td style="text-align:right">872</td>
+<td style="text-align:right">254</td>
+<td style="text-align:right">27</td>
+</tr>
+</tbody>
+</table></div>
+<p>Assume grant forces permission on. Headroom keeps permission and sets the cap to nonnegative remaining funds with zero prior spend. Recent 8 replays the last eight events from an empty account, then restores the original cursor. Every method uses the same F1 wire format including LF. Prefix bytes include NEW and LF framing. Totals exclude emitted decisions, keys, host storage, and any history needed to construct the baseline. The benchmark checks final state equality for ForgetProof as well as decisions. It measures representation size and fidelity, with no inference about latency, language model behavior or population error rates.</p>
+<h2 id="proof-enabled-replication">Proof-enabled replication</h2>
+<p>After adding the native contracts, reran the command with each of .build/forgetproof-reference and .build/forgetproof-verified. Both reproduced every table entry. The only JSON difference was the executable SHA-256. See <a href="results.html#strengthened-contracts-and-final-replication">the final hashes</a>. This is a same-host cross-build check using the independent replay implementation. No external replication has been performed.</p>
+<h2 id="expanded-experiment">Expanded experiment</h2>
+<p>Run <code>python3 -B -m applications.forgetproof.research.benchmark</code> with both executables installed. <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/benchmark_results.json">Raw aggregate metrics</a> contain SHA-256, per-cut first mismatch positions and intervals. The validation workstation used a Xeon W-2255 with 20 logical CPUs, Ubuntu 24.04.4 WSL2, kernel 6.6.87.1, CPython 3.12.3 and 47 GiB RAM. See RESULTS.md for the compiler. The independent signed-credit oracle agreed with slow replay on all 32 small histories.</p>
+<p>Seeds 0–31 choose prefixes 16, 128 or 512 and suffixes 8, 32 or 64. Cut at half the prefix and at the prefix. Four edit distributions include consecutive revocations and amounts adjacent to common caps. Both cuts contribute requests, so requests overlap. Two thousand paired bootstrap draws with seed 1701 resample the 32 independent seed groups, keeping both cuts together. Intervals are empirical error differences from ForgetProof and exclude uncertainty about other distributions.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align:right">False approvals / 2,192</th>
+<th style="text-align:right">False denials / 375</th>
+<th style="text-align:right">Cuts differing / 64</th>
+<th style="text-align:right">Final states wrong / 64</th>
+<th style="text-align:right">Checkpoint bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ForgetProof</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">989</td>
+</tr>
+<tr>
+<td>Exact fields</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">989</td>
+</tr>
+<tr>
+<td>Assume grant</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">989</td>
+</tr>
+<tr>
+<td>Headroom</td>
+<td style="text-align:right">58</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">56</td>
+<td style="text-align:right">850</td>
+</tr>
+<tr>
+<td>Recent 2</td>
+<td style="text-align:right">67</td>
+<td style="text-align:right">31</td>
+<td style="text-align:right">39</td>
+<td style="text-align:right">57</td>
+<td style="text-align:right">819</td>
+</tr>
+<tr>
+<td>Recent 8</td>
+<td style="text-align:right">63</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">26</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">886</td>
+</tr>
+<tr>
+<td>Recent 32</td>
+<td style="text-align:right">39</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">939</td>
+</tr>
+</tbody>
+</table></div>
+<p>All 448 candidate runs had valid responses. Both binaries produced identical deterministic results. Seed 712 yielded 982,202 input bytes across 100,000 events, 35,183 requests, 100 approvals and a 19-byte checkpoint. The low approval rate limits extrapolation. The separately timed whole pipe includes process startup and output capture but excludes generation and oracle computation.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th style="text-align:right">Events/s</th>
+<th style="text-align:right">Fresh process p50/p95/p99 µs</th>
+<th style="text-align:right">Warm pipe p50/p95/p99 µs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reference</td>
+<td style="text-align:right">172,231</td>
+<td style="text-align:right">910 / 1198 / 1308</td>
+<td style="text-align:right">92 / 192 / 269</td>
+</tr>
+<tr>
+<td>Verified</td>
+<td style="text-align:right">235,149</td>
+<td style="text-align:right">832 / 1093 / 1248</td>
+<td style="text-align:right">62 / 130 / 209</td>
+</tr>
+</tbody>
+</table></div>
+<p>One throughput run per binary. Fresh means 100 process launches including empty state round trip, with normal filesystem caches. The warm measurement uses 1,000 single purchase exchanges after 100 warm-ups in one process. The child RSS high-water marks were 43,040 then 46,480 KiB. These cumulative OS child maxima can include fork overhead and earlier children. They do not isolate native working set. Separately, the D1 authority after 1,003 commits occupied 147,456 file bytes plus a 93-byte JSON client head. This includes the key, predecessor and retry store after journals closed. It excludes filesystem allocation overhead and operator backups. Retry storage grows even when the policy checkpoint does not.</p>
+<h3 id="shared-budget-regression">Shared budget regression</h3>
+<p>Run <code>python3 -B -m applications.forgetproof.research.group_check</code> from the repository root. Seed 8471 generates eight interleaved histories plus one fixed u64 boundary case. Each mode matched an invoice-summing independent oracle for all 364 cuts (8 × 44 + 12). This checks decisions and final state after restart. A separate verified-mode transaction test races the last cent and a withdrawal, checks retry after reopening, rejects stale and cross-account requests and checks migration and expiry. These are synthetic correctness checks, without timing or population estimates.</p>
+<h2 id="whole-session-differential-check">Whole-session differential check</h2>
+<p>After the preview merge, a separate <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/session_oracle.py">line-oriented Python decoder</a> was implemented from the protocol. It imports no application parser, policy or proof definitions. It searches the ordered W1 experiment shapes at the cent breakpoints induced by the two balances and spends. The implementation was written with knowledge of the original system, so this is internal cross-checking.</p>
+<p>Run <code>python3 -B -m applications.forgetproof.research.session_check</code> from the repository root with both binaries installed. To inspect one synthetic case, pipe its bytes into <code>python3 -B -m applications.forgetproof.research.session_oracle</code>. A nonzero exit invalidates every output byte.</p>
+<p>Seed 40813 covers complete streams, LF truncation, invalid bytes, sequence errors and overflow. The W1 generator exhausts the ordered pairs of 18 small field combinations at horizons 0–3, then adds u64 boundary and malformed cases. A set removes duplicate inputs. Seven hand-written examples check the oracle first. Each mode matched status, stdout and empty stderr for all 4,316 cases.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th style="text-align:right">Distinct sessions per mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accepted NEW / F1 / D1 / G2</td>
+<td style="text-align:right">6 / 113 / 117 / 114</td>
+</tr>
+<tr>
+<td>W1 witness / NONE</td>
+<td style="text-align:right">720 / 723</td>
+</tr>
+<tr>
+<td>Invalid with no output</td>
+<td style="text-align:right">1,515</td>
+</tr>
+<tr>
+<td>Invalid after emitting a decision prefix</td>
+<td style="text-align:right">1,008</td>
+</tr>
+</tbody>
+</table></div>
+<p>The test pins SHA-256 <code>5394433bf1a47ac70be33aaadb006fe6abbbc07f6aa3e1cbf2ba311b4c9082a7</code> over inputs in ascending length and byte order. For each input it hashes the input, one-byte exit code and stdout, each preceded by a four-byte big-endian length. The comparison covers normal finite pipes. It cannot observe the exact number of reads before rejection, prove general equivalence, simulate a blocked operation or replace the partial-write controls.</p>
+<h2 id="final-balanced-challenge">Final balanced challenge</h2>
+<p>See the <a href="final-results.html">six byte budgets, coverage, errors and uncertainty</a> and <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/validation_results.json">aggregate counters</a>. The <a href="validation.html">protocol</a> fixes inputs and inference parameters. This is a distinct synthetic workload. Do not pool its denominators with earlier experiments.</p>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/BENCHMARKS.md">Markdown on GitHub ↗</a><a href="study.html">Next · Earlier study design →</a></div>
+</main>
+<aside class="contents"><b>On this page</b><a class="h2" href="#desktop-reference-experiment">Desktop reference experiment</a><a class="h2" href="#proof-enabled-replication">Proof-enabled replication</a><a class="h2" href="#expanded-experiment">Expanded experiment</a><a class="h3" href="#shared-budget-regression">Shared budget regression</a><a class="h2" href="#whole-session-differential-check">Whole-session differential check</a><a class="h2" href="#final-balanced-challenge">Final balanced challenge</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

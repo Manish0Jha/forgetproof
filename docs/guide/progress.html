@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Validation record · ForgetProof</title>
+<meta name="description" content="Look up original compiler, executable and theorem identities and the recorded evidence.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/progress.html">
+<meta property="og:title" content="Validation record · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Look up original compiler, executable and theorem identities and the recorded evidence.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/progress.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Validation record", "url": "https://manish0jha.github.io/forgetproof/guide/progress.html", "description": "Look up original compiler, executable and theorem identities and the recorded evidence.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html" aria-current="page">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Reproduction &amp; project · 1 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#original-artifact-identities">Original artifact identities</a></details>
+<article><h1>Validation record · v0.2.0</h1>
+<p>The original study tested a reference build and a proof-enabled build on one x86-64 workstation. This repository contains the application sources, proofs, test harnesses and aggregate measurements. These results describe that study. The standalone setup, browser explainer and quick start are subsequent additions.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Recorded result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="proof-map.html">Native behavior</a></td>
+<td>F1, W1, D1 and G2 session contracts. Six deliberate semantic changes rejected.</td>
+</tr>
+<tr>
+<td><a href="authority.html">Recovery</a></td>
+<td>Separate service identity, rejection of stale updates, retry and recovery checks. Restoring the authority itself remains a risk.</td>
+</tr>
+<tr>
+<td><a href="protocol.html">Protocol</a></td>
+<td>4,316 differential sessions per native mode. Functional codecs and operational I/O have separate proofs.</td>
+</tr>
+<tr>
+<td><a href="agent-demo.html">Tool use</a></td>
+<td>Eight live tool selections in the earlier study, subsequently replayed. Sixteen override attempts refused.</td>
+</tr>
+<tr>
+<td><a href="final-results.html">Summaries</a></td>
+<td>80 held-out histories, two local models. One malformed completion.</td>
+</tr>
+<tr>
+<td><a href="benchmarks.html">Benchmarks</a></td>
+<td>A 100,000-event stream and 1,024 balanced histories in separate experiments.</td>
+</tr>
+<tr>
+<td><a href="reproduction.html">Reproduction</a></td>
+<td>Same-host isolated bootstrap. Both modes passed 31 regression tests each. The isolated suite completed 31 steps.</td>
+</tr>
+<tr>
+<td><a href="demo.html">Demonstration</a></td>
+<td>Local viewer checked at widths 375 and 1280. Source kit extracted and tested.</td>
+</tr>
+<tr>
+<td><a href="workflow.html">Shared policy</a></td>
+<td>G2 shared-budget replay and a separate seven-stage workflow. All 1,792 workflow state-command pairs checked.</td>
+</tr>
+<tr>
+<td><a href="review.html">Review</a></td>
+<td>Two kernels checked 116 research declarations. Internal review only.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="original-artifact-identities">Original artifact identities</h2>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>SHA-256</th>
+<th>Artifact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0</code></td>
+<td>Rattle compiler</td>
+</tr>
+<tr>
+<td><code>31a7993cc149cd1d91c547451953c301a1d1dc727b04761b34c2b14c4e63c4e4</code></td>
+<td>Reference executable</td>
+</tr>
+<tr>
+<td><code>83ce66ef7d7d68840407d7537874434e5a442600683f87b858865c54f242a1ce</code></td>
+<td>Verified executable and verdict</td>
+</tr>
+<tr>
+<td><code>c86a2445adb3a06eeaa625cbb515520bba03c46fe7abe5a23cea71648a3f1615</code></td>
+<td>Native theorem</td>
+</tr>
+<tr>
+<td><code>f04b20f70600dc2ab0771b2f6b0e6f3746a08cacd36088ac2d56e353c3205503</code></td>
+<td>Ordered workflow and verdict</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="results.html">historical log</a> includes intermediate versions. Different earlier hashes identify earlier programs. To check your own build, start with <a href="build.html">BUILD.md</a>.</p>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/PROGRESS.md">Markdown on GitHub ↗</a><a href="reproduction.html">Next · Isolated reproduction →</a></div>
+</main>
+<aside class="contents"><b>On this page</b><a class="h2" href="#original-artifact-identities">Original artifact identities</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

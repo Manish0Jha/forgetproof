@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wire formats · ForgetProof</title>
+<meta name="description" content="Read the input and output rules for F1 purchases, W1 witnesses, D1 disclosure and G2 budgets.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/protocol.html">
+<meta property="og:title" content="Wire formats · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Read the input and output rules for F1 purchases, W1 witnesses, D1 disclosure and G2 budgets.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/protocol.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Wire formats", "url": "https://manish0jha.github.io/forgetproof/guide/protocol.html", "description": "Read the input and output rules for F1 purchases, W1 witnesses, D1 disclosure and G2 budgets.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html" aria-current="page">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Policy &amp; integration · 3 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#g2-shared-usd-budget">G2 shared USD budget</a></details>
+<article><h1>Wire grammar for synthetic evaluation</h1>
+<p>Tokens below are ASCII strings. Each space is one byte 32. LF is byte 10. There is no CR, BOM, sign, empty field, leading zero on a multi-digit number or ignored trailer. Each nonterminal named u is 0 or a decimal starting in 1 through 9 with value at most 18446744073709551615. A bit is 0 or 1. A positive is a nonzero u.</p>
+<pre><code class="language-text">f = &quot;F1 &quot; u &quot; &quot; u &quot; &quot; u &quot; &quot; bit LF
+d = &quot;D1 &quot; u &quot; &quot; u &quot; &quot; u &quot; &quot; bit &quot; &quot; bit LF
+purchase = (&quot;NEW&quot; LF | f) ((&quot;G &quot; | &quot;R &quot;) u LF | &quot;L &quot; u &quot; &quot; u LF | &quot;B &quot; u &quot; &quot; positive LF)*
+disclosure = d ((&quot;C &quot; | &quot;D &quot;) u &quot; &quot; bit LF | &quot;L &quot; u &quot; &quot; u LF | &quot;X &quot; u &quot; &quot; positive LF)*
+witness = &quot;W1&quot; LF f f
+answer = (&quot;ALLOW &quot; | &quot;DENY &quot;) u LF
+</code></pre>
+<p>In each header the first three integers are cursor, cap and cumulative approved usage. F1 has one spending permission. D1 has consent then delegation. A zero cursor requires zero fields throughout. NEW implies the empty F1 header. Each event's first integer is the previous cursor plus one without wrap. A reduced cap can be below usage. All requests increment the cursor, including denials. F1 units are cents and D1 units are record counts. The host authenticates provenance separately.</p>
+<p>On success, purchase emits answer* then f, disclosure emits answer* then d. Each request has one answer in input order. W1 requires equal cursors and no additional input. It emits NONE and LF or one through three F1 event lines ending in a purchase. See <a href="proof-map.html">the trace specification</a> for errors, observation horizon and proof exclusions. Never accept an output prefix on failure.</p>
+<h2 id="g2-shared-usd-budget">G2 shared USD budget</h2>
+<p>Header <code>G2 cursor cap spent tick untilA untilB</code> with LF. Six canonical unsigned 64-bit numbers, separated by single ASCII spaces. Cursor zero requires all zeros. Each event is <code>tag next value</code> with LF and the exact successor, without wraparound. Only X and Y emit decisions. EOF returns the new header. Errors follow F1. W1 remains F1-only.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L</td>
+<td>Replace the shared cap in cents. Existing charges stay even below a reduced cap.</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Set logical time from the trusted host. Equal ticks are legal. Regression rejects the batch.</td>
+</tr>
+<tr>
+<td>A, B</td>
+<td>Replace the respective exclusive membership deadline. Zero withdraws immediately.</td>
+</tr>
+<tr>
+<td>X, Y</td>
+<td>A or B requests positive cents. Allow exactly when tick is below that account's deadline and cumulative spend plus this amount fits the cap. Charge once on success.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The host must advance time before processing requests at a new tick. A stopped clock cannot enforce wall-clock expiry. A withdrawal wins from its position in the serialized order until an explicit regrant. No retrospective cancellation. A concurrent stale edit must be resubmitted against the latest head. Policy fields persist through restart.</p>
+<p>Use one Authority directory per tenant/group and policy scope. The subject names the group. Supply two distinct Linux client UIDs in fixed order via application_uid and second_uid. Both clients submit X. The socket handler maps the peer identity to X or Y. Time and edits are private host operations. The Python API, direct simulator and visual editor are trusted test harnesses. Do not expose raw event submission to an agent. The D1 CLI and MCP do not enroll G2 clients. Unix identities must remain controlled and stable, including across restarts.</p>
+<p>For migration, stop F1 writers, resolve pending effects, freeze and authenticate the final F1 head, and provision once with frozen_f1. Preserve cursor, limit and spending, reset time and disable both memberships. Advance time and enroll separately. Never run both heads or reuse old tokens. This offline administrative cutover assumes exclusive control and a unique target directory. It does not provide an atomic cross-database migration. D1 counts have no automatic monetary conversion.</p>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/PROTOCOL.md">Markdown on GitHub ↗</a><a href="workflow.html">Next · Ordered approvals →</a></div>
+</main>
+<aside class="contents"><b>On this page</b><a class="h2" href="#g2-shared-usd-budget">G2 shared USD budget</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

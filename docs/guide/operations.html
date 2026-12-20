@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operations &amp; threats · ForgetProof</title>
+<meta name="description" content="Run the optional study and review retention, recovery and failure assumptions.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/operations.html">
+<meta property="og:title" content="Operations &amp; threats · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Run the optional study and review retention, recovery and failure assumptions.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/operations.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Operations & threats", "url": "https://manish0jha.github.io/forgetproof/guide/operations.html", "description": "Run the optional study and review retention, recovery and failure assumptions.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html" aria-current="page">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Policy &amp; integration · 3 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#recovery-retention-and-threats">Recovery, retention and threats</a><a class="h2" href="#preview-changes">Preview changes</a><a class="h2" href="#independent-decoder-in-the-private-kit">Independent decoder in the private kit</a><a class="h3" href="#frozen-validation-runs">Frozen validation runs</a></details>
+<article><h1>Operation and reproduction</h1>
+<p>Start at the repository root in Ubuntu WSL2 after completing the <a href="windows.html">build guide</a> and setting <code>FORGETPROOF_HOST</code>. Keep a clean checkout for packaging. Run the README installation first. Use the pinned SDK environment and a separate local browser environment with Python 3.12, Playwright 1.56.0 and Chromium. Install the Linux Chromium runtime dependencies if missing. A local extraction under browser/runtime/usr/lib/x86_64-linux-gnu is supported. Do not expose local services to the network.</p>
+<pre><code class="language-bash">a=applications/forgetproof
+&quot;$a/desktop/sdk-env.sh&quot;
+b=&quot;$a/.build/browser&quot;
+&quot;$a/desktop/browser-env.sh&quot;
+# Local inference only, with the previously installed GGUF
+python3 -m venv &quot;$a/.build/inference&quot;
+&quot;$a/.build/inference/bin/python&quot; -m pip install --no-binary llama-cpp-python llama-cpp-python==0.3.18
+# Set FP_GGUF to the installed Qwen file per AGENT_DEMO.md.
+# Set FP_GPT to the installed GPT-OSS GGUF. Check hashes in research/generations.py and local_model.py.
+python3 -B &quot;$a/desktop/suite.py&quot; --live
+# Repeat with the same journal and recorded agent calls, without new inference.
+python3 -B &quot;$a/desktop/suite.py&quot;
+</code></pre>
+<p>The suite prints the private output directory, runs builds sequentially and stops at the first failure. Exit 0 covers the selected execution checks only, 1 indicates failure, 2 incomplete prerequisites and 3 timeout. Inspect report.json and each named stdout and .err file. Subsequent steps have no passing evidence after interruption. Inspect active processes before retrying. The study journal is resumable. Use <a href="reproduction.html">same-host isolation</a> separately. Do not treat replay as new inference.</p>
+<p>For targeted checks after both builds, run the following commands.</p>
+<pre><code class="language-bash">python3 -B &quot;$a/research/verdict_control.py&quot;
+python3 -B &quot;$a/research/wire_check.py&quot; &quot;$a&quot;/.build/forgetproof-{reference,verified}
+python3 -B -m unittest applications.forgetproof.research.{authority_check,group_check}
+python3 -B -m applications.forgetproof.research.benchmark
+python3 -B &quot;$a/desktop/package.py&quot;
+</code></pre>
+<p>The archive is a private source companion. Shipping a linked toolchain payload would require further third-party rights review. Instead the package pins the separately installed verified binary and includes selected source files, root license and notice, evidence and a shell demo. Test extraction adds a copy of the designated binary to a clean directory, checks both manifests and executes the demo. Use the pinned checkout for the complete source tree and dependency notices. Never share the archive or raw logs.</p>
+<h2 id="recovery-retention-and-threats">Recovery, retention and threats</h2>
+<p>Assume the compiler front end, kernels, OS model, trusted checkout, cache owner, host policy binding and storage work as documented. Linux syscall semantics are modeled. WSL2, hardware, administrator actions, physical durability, human consent and model behavior remain outside those proofs. The <a href="authority.html">authority guide</a> explains compare-and-swap and retries. A nonzero exit, invalid response, timeout or missing authority cancels use of the whole batch. After an uncertain commit retry the identical request ID, then reacquire the current head. Never reenroll automatically. Treat authority rollback as loss of assurance. Stop and reconcile against a trusted independent record before resuming.</p>
+<p>Keep receipts, keys and databases private. Retry receipts grow with committed operations. No automatic deletion or bounded deduplication window is assumed. A checkpoint still reveals derived state. Test fixtures, synthetic scores and sanitized agent calls remain in Git. Local model responses, build logs, caches, test exports and archives remain local. To clean up, stop the viewer and remove only reviewed disposable suite directories or exported cases. Keep compiler receipts, isolated toolchain, study journal and authoritative storage. Deleting files does not guarantee erasure.</p>
+<h2 id="preview-changes">Preview changes</h2>
+<p>Since the initial F1 simulator, this branch adds D1, W1, G2, canonical model proofs, native trace contracts, local authority recovery, MCP and model evaluation, independent replay, visual comparison and a source evaluation kit. <a href="results.html">Results</a> contains historical evidence. <a href="proof-map.html">Current proof scope</a> takes precedence over historical limitations.</p>
+<h2 id="independent-decoder-in-the-private-kit">Independent decoder in the private kit</h2>
+<p>After validating the ZIP digest and installing the pinned executable as described in README.txt, run <code>bash run.sh --sessions</code> from the extracted directory with Python 3.12. It checks the manifest and binary, then compares the decoder with the installed executable on <a href="benchmarks.html#whole-session-differential-check">4,316 synthetic sessions</a>. The default <code>bash run.sh</code> still runs the quick demo. The full checkout tests both compiler modes.</p>
+<h3 id="frozen-validation-runs">Frozen validation runs</h3>
+<p>The default suite requires study.jsonl, validation-qwen.jsonl and validation-gpt.jsonl in the private .build directory. Preserve these inputs. To complete missing study rows only, use the following from the repository root after configuring the local weights and inference environment.</p>
+<pre><code class="language-bash">py=applications/forgetproof/.build/inference/bin/python
+&quot;$py&quot; -B -m applications.forgetproof.research.generations qwen
+&quot;$py&quot; -B -m applications.forgetproof.research.generations gpt
+python3 -B -m applications.forgetproof.research.validation | cmp - applications/forgetproof/research/validation_results.json
+</code></pre>
+<p>The suite checks the workflow, decision partitions, counterexamples and aggregate equality. A change in regenerated completions may change scores even with the same settings. Investigate discrepancies before accepting a new run. Keep raw responses private.</p>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/OPERATIONS.md">Markdown on GitHub ↗</a><a href="decisions.html">Next · Design decisions →</a></div>
+</main>
+<aside class="contents"><b>On this page</b><a class="h2" href="#recovery-retention-and-threats">Recovery, retention and threats</a><a class="h2" href="#preview-changes">Preview changes</a><a class="h2" href="#independent-decoder-in-the-private-kit">Independent decoder in the private kit</a><a class="h3" href="#frozen-validation-runs">Frozen validation runs</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

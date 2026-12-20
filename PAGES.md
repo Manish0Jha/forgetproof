@@ -37,3 +37,18 @@ LD_LIBRARY_PATH="$b/runtime/usr/lib/x86_64-linux-gnu" PLAYWRIGHT_BROWSERS_PATH="
 ```
 
 Append `--native` after building both proof-enabled programs to compare purchase boundaries and workflow transitions against verdict-matched executables. Review keyboard focus, reduced motion, viewport screenshots and the [social preview](docs/preview.png) manually. The owner can upload that PNG under repository social preview settings when publishing. Published Open Graph URLs assume the project address above.
+
+## Research library
+
+Open [the full paper](docs/guide/paper.html) or [the HTML documentation](docs/guide/index.html) directly. Press / to search the library, Enter to follow the first match and Escape to close. The site loads its local search index on demand. Search terms stay in the browser. Use the browser print menu to save a PDF.
+
+The Markdown files are the source of the reading pages. After editing them, regenerate the checked-in HTML, local index and sitemap from the repository root. The generator uses Python 3.11+ and markdown-it-py 3.0.0. Visitors and the public validation command need no Python packages for the site.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install markdown-it-py==3.0.0
+.venv/bin/python tools/build_guide.py
+.venv/bin/python tools/build_guide.py --check
+```
+
+Review the generated diff, then run the browser regression. Add new guides to the chapter list in the generator. Keep private notes outside the published source folders. The canonical URLs, structured data, social preview and [sitemap](docs/sitemap.xml) target the future GitHub Pages project path. Update them if hosting changes. Local preview does not submit URLs for indexing.
