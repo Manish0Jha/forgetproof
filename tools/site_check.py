@@ -38,6 +38,13 @@ def exercise(page, native):
             assert href == "https://github.com/Manish0Jha/forgetproof"
     assert page.evaluate("[...document.images].every(i=>i.naturalWidth>0)")
     assert not page.evaluate("document.documentElement.scrollWidth>innerWidth")
+    brand = loc("header .brand").bounding_box()
+    assert brand["x"] + brand["width"] + 10 <= loc("nav").bounding_box()["x"]
+    for bar, key in zip(loc(".bar").all(), ("native", "varint", "recent", "qwen", "gpt"), strict=True):
+        counts = DATA["held"]["512"][key]
+        n = counts["valid"] * 8
+        expect(bar.locator("span")).to_have_text(f"{counts['errors']} / {n}")
+        assert abs(float(bar.locator("strong").inner_text()[:-1]) - 100*counts["errors"]/n) < .0051
     press("summary")
     expect(loc("#wire")).to_have_text("F1 5 500000 300000 0")
     for case in ("permission", "spent"):
@@ -47,6 +54,12 @@ def exercise(page, native):
         expect(loc("#exact")).to_have_text("DENY")
         expect(loc("#lossy")).to_have_text("ALLOW")
         if case == "permission":
+            if native:
+                raw = (APP/"fixtures/revoked.fp").read_bytes() + b"B 6 100\n"
+                assert native_result(APP/"bazel-bin/native/forgetproof", raw).splitlines()[1] == b"DENY 6"
+            press("#permission")
+            press("#permission")
+            expect(loc("#exact")).to_have_text("DENY")
             press("#permission")
             press("#save")
             press("#restart")

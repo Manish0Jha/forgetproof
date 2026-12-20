@@ -50,7 +50,7 @@
       ? "The owner has granted permission again. Spending still counts against the cap."
       : revoked
       ? "Spent $3,000 of $5,000. The owner revoked permission. Restart to see what happens when the summary assumes permission is still on."
-      : "Spent $3,000, then permission was revoked. After restart the owner grants permission and sets a new $3,500 cap. Only $500 should remain.";
+      : "Spent $3,000, then permission was revoked. Both accounts show $2,000 left. The second treats it as a new cap with zero spent. After restart the owner regrants permission and sets a $3,500 cap. Only $500 should remain.";
     el("wire").textContent = wire(exact);
     el("phase").textContent = stage ? "History discarded · current state" : "Before restart";
     el("lossyName").textContent = stage ? (revoked ? "Balance only" : "Forgot past spending") : "Full history";
