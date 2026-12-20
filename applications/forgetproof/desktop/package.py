@@ -49,7 +49,7 @@ def main():
     if sha != digest((APP/"bazel-bin/native/forgetproof.verdict").read_bytes()):
         raise SystemExit("verdict mismatch")
     payload = {name:git("show","HEAD:applications/forgetproof/"+name) for name in FILES}
-    for name in ("LICENSE","NOTICE"):
+    for name in ("LICENSE","NOTICE","DEPENDENCIES.md"):
         payload[name] = git("show","HEAD:"+name)
     payload["REVISION"] = (revision+"\n").encode()
     payload["BINARY.sha256"] = (sha+"  forgetproof-verified\n").encode()
@@ -74,7 +74,7 @@ The original benchmark JSON omits the mode-dependent binary digest.
 Requirements: authorized local Ubuntu WSL2 x86-64 AVX2, Bash and GNU coreutils.
 No network, model, external package or database is needed by the demo.
 From the full ForgetProof repository at REVISION, follow the checkout README
-under applications/forgetproof to install and verify the pinned compiler.
+and BUILD.md to install and verify the pinned compiler.
 Run applications/forgetproof/desktop/rattle-wsl.sh verify at repository root.
 Copy applications/forgetproof/.build/forgetproof-verified here with mode 700.
 Compare the archive digest with the separately recorded digest before extraction.

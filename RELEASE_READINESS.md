@@ -18,3 +18,7 @@ The candidate is source-first. Preserve the exact revision and run evidence in a
 5. Review the actual merge tree and branch protections. Repeat smoke tests on merged main. Visibility, Pages and publication are separate owner decisions.
 
 The host must provide current authenticated state and discard failed batches. There is no atomic external effect, physical erasure or production assurance. The study uses synthetic cases on one workstation. Independent hardware reproduction, external proof review and robustness to alternate model prompts remain open.
+
+## Local artifacts
+
+Run `python3 tools/source_package.py` on Linux from a reviewed clean Git checkout. It creates a ZIP under the root .build directory, includes REVISION and SHA256SUMS, extracts it and runs public validation. Compare the external archive hash before extraction and run `sha256sum -c SHA256SUMS` inside. Run `python3 quickstart.py` or open docs/index.html. Use a Git checkout of REVISION for native builds because the wrapper checks Git provenance. The [evaluation kit](applications/forgetproof/OPERATIONS.md) separately binds a local executable hash and tests extraction with that executable supplied privately. Neither package redistributes binaries.
