@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recovery authority · ForgetProof</title>
+<meta name="description" content="Test stale updates, concurrent requests and historical receipts across restarts.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/authority.html">
+<meta property="og:title" content="Recovery authority · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Test stale updates, concurrent requests and historical receipts across restarts.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/authority.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Recovery authority", "url": "https://manish0jha.github.io/forgetproof/guide/authority.html", "description": "Test stale updates, concurrent requests and historical receipts across restarts.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html" aria-current="page">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Policy &amp; integration · 2 min read</div>
+
+<article><h1>Same-host freshness and recovery</h1>
+<p>Run the D1 authority as the trusted host. The client runs under a distinct unprivileged Linux UID. Use a dedicated UID for actual experiments. The automated test uses the existing nobody account for a short synthetic session and makes no permanent account changes. Other processes under that UID have the same access. This is a separate mode from the original two-file Ledger and the SDK demonstration.</p>
+<p>From the repository root, set ROOT to a new absolute directory whose parent is host-owned and traversable by the client. Set CLIENT_UID to the numeric application identity. Run the following commands under the trusted service identity.</p>
+<pre><code class="language-bash">auth() { python3 -B -m applications.forgetproof.authority &quot;$1&quot; &quot;$ROOT&quot; --uid &quot;$CLIENT_UID&quot; &quot;${@:2}&quot;; }
+auth provision
+auth consent
+auth delegate
+auth quota --amount 100
+auth serve
+</code></pre>
+<p>Stop with Ctrl+C. Use another host terminal with the same settings for withdraw, cancel, or rotate. After an abrupt stop, verify no service is listening before removing a stale socket. Never recreate lost state by provisioning the same scope.</p>
+<p>Only the client module is needed by the application. Call authority_client.call with the socket path, pinned numeric host UID and a current request containing just op=current. Use the returned cursor and token with op=X, amount and a fresh 32-character lowercase hex id. Persist that exact request before submission. On uncertain delivery retry the identical request. A duplicate includes a historical answer, never a fresh decision. Conflicting reuse fails. An offline or invalid response authorizes nothing. A lost request ID requires manual reconciliation. No external effect is modeled.</p>
+<p>Linux SO_PEERCRED authenticates both ends of the Unix socket. The host owns the socket directory. The separate mode-0700 directory holds the SQLite head, signing secret and request receipts. Tokens bind the scope, version, UID, key epoch, predecessor and checkpoint including cursor. BEGIN IMMEDIATE serializes head comparison, execution, deduplication and update. The service keeps one digest and answer per committed request indefinitely. This provides retry safety at a storage cost that grows with requests. A restored application fetches the current head from the service. Old local copies have no voting power. The history-free policy decision does not read the receipts except for request deduplication.</p>
+<p>Run <code>python3 -B -m applications.forgetproof.research.authority_check -v</code> on the validation workstation. It invokes the second UID with WSL directly, no login shell. Tests cover SQL abort before commit, retry after lost reply, key rotation, malformed tokens, conflicting IDs, concurrent writers, restored client files, denial after withdrawal, wrong UID and unavailable service. They do not simulate power loss or compromise of the workstation administrator. Authority rollback can restore grants and erase deduplication records. The authority, Linux kernel, Windows host, WSL interop permissions, clock and storage remain trusted. No protection is claimed against an administrator or a client with privilege escalation or Windows host access.</p>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/AUTHORITY.md">Markdown on GitHub ↗</a><a href="operations.html">Next · Operations &amp; threats →</a></div>
+</main>
+<aside class="contents"><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

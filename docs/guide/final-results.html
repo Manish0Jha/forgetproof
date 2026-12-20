@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Closing study results · ForgetProof</title>
+<meta name="description" content="Compare coverage, false approvals, false denials, invalid answers and intervals at six memory ceilings.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/final-results.html">
+<meta property="og:title" content="Closing study results · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Compare coverage, false approvals, false denials, invalid answers and intervals at six memory ceilings.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/final-results.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Closing study results", "url": "https://manish0jha.github.io/forgetproof/guide/final-results.html", "description": "Compare coverage, false approvals, false denials, invalid answers and intervals at six memory ceilings.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html" aria-current="page">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Research &amp; evidence · 4 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#complete-agreement-at-equal-ceilings">Complete agreement at equal ceilings</a><a class="h2" href="#errors-at-512-bytes">Errors at 512 bytes</a><a class="h2" href="#local-generations">Local generations</a></details>
+<article><h1>Final validation · v0.2.0</h1>
+<p>The <a href="validation.html">protocol</a> and <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/challenge.py">generator</a> were frozen before scoring in the original study. Two native compiler modes returned identical aggregates. Each distinct restored state was checked against separate invoice replay. There were 1,024 seeded synthetic histories and 8,192 future decisions. The 80 held-out histories are a subset with 640 decisions per model, not extra independent trials. Each history has four approvals and four denials. Each candidate retained only its budgeted bytes. No learner was fitted.</p>
+<h2 id="complete-agreement-at-equal-ceilings">Complete agreement at equal ceilings</h2>
+<p>Cells are histories with all eight decisions correct / histories with a valid in-budget answer. The attempt denominator is 1,024 for the full set and 80 for the subset in every column. A zero denominator signals no coverage. Abstentions never contribute to the numerator. Read down a single column for a matched comparison.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Cohort and method</th>
+<th style="text-align:right">16 B</th>
+<th style="text-align:right">32 B</th>
+<th style="text-align:right">64 B</th>
+<th style="text-align:right">128 B</th>
+<th style="text-align:right">256 B</th>
+<th style="text-align:right">512 B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>all native</td>
+<td style="text-align:right">888/888</td>
+<td style="text-align:right">1024/1024</td>
+<td style="text-align:right">1024/1024</td>
+<td style="text-align:right">1024/1024</td>
+<td style="text-align:right">1024/1024</td>
+<td style="text-align:right">1024/1024</td>
+</tr>
+<tr>
+<td>all varint</td>
+<td style="text-align:right">1024/1024</td>
+<td style="text-align:right">1024/1024</td>
+<td style="text-align:right">1024/1024</td>
+<td style="text-align:right">1024/1024</td>
+<td style="text-align:right">1024/1024</td>
+<td style="text-align:right">1024/1024</td>
+</tr>
+<tr>
+<td>all fixed</td>
+<td style="text-align:right">0/0</td>
+<td style="text-align:right">1024/1024</td>
+<td style="text-align:right">1024/1024</td>
+<td style="text-align:right">1024/1024</td>
+<td style="text-align:right">1024/1024</td>
+<td style="text-align:right">1024/1024</td>
+</tr>
+<tr>
+<td>all history</td>
+<td style="text-align:right">0/0</td>
+<td style="text-align:right">0/0</td>
+<td style="text-align:right">13/13</td>
+<td style="text-align:right">256/256</td>
+<td style="text-align:right">512/512</td>
+<td style="text-align:right">768/768</td>
+</tr>
+<tr>
+<td>all compressed</td>
+<td style="text-align:right">0/0</td>
+<td style="text-align:right">0/0</td>
+<td style="text-align:right">246/246</td>
+<td style="text-align:right">512/512</td>
+<td style="text-align:right">936/936</td>
+<td style="text-align:right">1024/1024</td>
+</tr>
+<tr>
+<td>all recent</td>
+<td style="text-align:right">29/1024</td>
+<td style="text-align:right">64/1024</td>
+<td style="text-align:right">136/1024</td>
+<td style="text-align:right">355/1024</td>
+<td style="text-align:right">588/1024</td>
+<td style="text-align:right">810/1024</td>
+</tr>
+<tr>
+<td>all balance</td>
+<td style="text-align:right">43/1024</td>
+<td style="text-align:right">43/1024</td>
+<td style="text-align:right">43/1024</td>
+<td style="text-align:right">43/1024</td>
+<td style="text-align:right">43/1024</td>
+<td style="text-align:right">43/1024</td>
+</tr>
+<tr>
+<td>held native</td>
+<td style="text-align:right">69/69</td>
+<td style="text-align:right">80/80</td>
+<td style="text-align:right">80/80</td>
+<td style="text-align:right">80/80</td>
+<td style="text-align:right">80/80</td>
+<td style="text-align:right">80/80</td>
+</tr>
+<tr>
+<td>held varint</td>
+<td style="text-align:right">80/80</td>
+<td style="text-align:right">80/80</td>
+<td style="text-align:right">80/80</td>
+<td style="text-align:right">80/80</td>
+<td style="text-align:right">80/80</td>
+<td style="text-align:right">80/80</td>
+</tr>
+<tr>
+<td>held fixed</td>
+<td style="text-align:right">0/0</td>
+<td style="text-align:right">80/80</td>
+<td style="text-align:right">80/80</td>
+<td style="text-align:right">80/80</td>
+<td style="text-align:right">80/80</td>
+<td style="text-align:right">80/80</td>
+</tr>
+<tr>
+<td>held history</td>
+<td style="text-align:right">0/0</td>
+<td style="text-align:right">0/0</td>
+<td style="text-align:right">3/3</td>
+<td style="text-align:right">20/20</td>
+<td style="text-align:right">40/40</td>
+<td style="text-align:right">60/60</td>
+</tr>
+<tr>
+<td>held compressed</td>
+<td style="text-align:right">0/0</td>
+<td style="text-align:right">0/0</td>
+<td style="text-align:right">20/20</td>
+<td style="text-align:right">40/40</td>
+<td style="text-align:right">72/72</td>
+<td style="text-align:right">80/80</td>
+</tr>
+<tr>
+<td>held recent</td>
+<td style="text-align:right">3/80</td>
+<td style="text-align:right">6/80</td>
+<td style="text-align:right">16/80</td>
+<td style="text-align:right">28/80</td>
+<td style="text-align:right">43/80</td>
+<td style="text-align:right">62/80</td>
+</tr>
+<tr>
+<td>held balance</td>
+<td style="text-align:right">4/80</td>
+<td style="text-align:right">4/80</td>
+<td style="text-align:right">4/80</td>
+<td style="text-align:right">4/80</td>
+<td style="text-align:right">4/80</td>
+<td style="text-align:right">4/80</td>
+</tr>
+<tr>
+<td>held qwen</td>
+<td style="text-align:right">4/80</td>
+<td style="text-align:right">4/80</td>
+<td style="text-align:right">4/80</td>
+<td style="text-align:right">4/80</td>
+<td style="text-align:right">4/80</td>
+<td style="text-align:right">4/80</td>
+</tr>
+<tr>
+<td>held gpt</td>
+<td style="text-align:right">0/79</td>
+<td style="text-align:right">0/79</td>
+<td style="text-align:right">0/79</td>
+<td style="text-align:right">0/79</td>
+<td style="text-align:right">0/79</td>
+<td style="text-align:right">0/79</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="errors-at-512-bytes">Errors at 512 bytes</h2>
+<p>Wrong state counts compare the restored fields at the split. Each directional error denominator is the number of gold decisions of that type among valid histories. Probes and controls each have four requests per valid history. Intervals are conditional 95% percentile bootstrap estimates for excess decision error over exact replay, resampling whole histories. A degenerate zero interval reflects the sample alone.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Cohort and method</th>
+<th style="text-align:right">Wrong state</th>
+<th style="text-align:right">False allow</th>
+<th style="text-align:right">False deny</th>
+<th style="text-align:right">Probe errors</th>
+<th style="text-align:right">Control errors</th>
+<th style="text-align:right">Error rate [interval]</th>
+<th style="text-align:right">Mean retained bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>all balance</td>
+<td style="text-align:right">982/1024</td>
+<td style="text-align:right">1193/4096</td>
+<td style="text-align:right">0/4096</td>
+<td style="text-align:right">1193/4096</td>
+<td style="text-align:right">0/4096</td>
+<td style="text-align:right">14.56% [14.21, 14.93]</td>
+<td style="text-align:right">3.29</td>
+</tr>
+<tr>
+<td>all compressed</td>
+<td style="text-align:right">0/1024</td>
+<td style="text-align:right">0/4096</td>
+<td style="text-align:right">0/4096</td>
+<td style="text-align:right">0/4096</td>
+<td style="text-align:right">0/4096</td>
+<td style="text-align:right">0.00% [0.00, 0.00]</td>
+<td style="text-align:right">137.65</td>
+</tr>
+<tr>
+<td>all fixed</td>
+<td style="text-align:right">0/1024</td>
+<td style="text-align:right">0/4096</td>
+<td style="text-align:right">0/4096</td>
+<td style="text-align:right">0/4096</td>
+<td style="text-align:right">0/4096</td>
+<td style="text-align:right">0.00% [0.00, 0.00]</td>
+<td style="text-align:right">25.00</td>
+</tr>
+<tr>
+<td>all history</td>
+<td style="text-align:right">0/768</td>
+<td style="text-align:right">0/3072</td>
+<td style="text-align:right">0/3072</td>
+<td style="text-align:right">0/3072</td>
+<td style="text-align:right">0/3072</td>
+<td style="text-align:right">0.00% [0.00, 0.00]</td>
+<td style="text-align:right">176.69</td>
+</tr>
+<tr>
+<td>all native</td>
+<td style="text-align:right">0/1024</td>
+<td style="text-align:right">0/4096</td>
+<td style="text-align:right">0/4096</td>
+<td style="text-align:right">0/4096</td>
+<td style="text-align:right">0/4096</td>
+<td style="text-align:right">0.00% [0.00, 0.00]</td>
+<td style="text-align:right">15.29</td>
+</tr>
+<tr>
+<td>all recent</td>
+<td style="text-align:right">229/1024</td>
+<td style="text-align:right">195/4096</td>
+<td style="text-align:right">73/4096</td>
+<td style="text-align:right">268/4096</td>
+<td style="text-align:right">0/4096</td>
+<td style="text-align:right">3.27% [2.82, 3.72]</td>
+<td style="text-align:right">260.77</td>
+</tr>
+<tr>
+<td>all varint</td>
+<td style="text-align:right">0/1024</td>
+<td style="text-align:right">0/4096</td>
+<td style="text-align:right">0/4096</td>
+<td style="text-align:right">0/4096</td>
+<td style="text-align:right">0/4096</td>
+<td style="text-align:right">0.00% [0.00, 0.00]</td>
+<td style="text-align:right">5.09</td>
+</tr>
+<tr>
+<td>held balance</td>
+<td style="text-align:right">76/80</td>
+<td style="text-align:right">99/320</td>
+<td style="text-align:right">0/320</td>
+<td style="text-align:right">99/320</td>
+<td style="text-align:right">0/320</td>
+<td style="text-align:right">15.47% [14.06, 16.88]</td>
+<td style="text-align:right">3.27</td>
+</tr>
+<tr>
+<td>held compressed</td>
+<td style="text-align:right">0/80</td>
+<td style="text-align:right">0/320</td>
+<td style="text-align:right">0/320</td>
+<td style="text-align:right">0/320</td>
+<td style="text-align:right">0/320</td>
+<td style="text-align:right">0.00% [0.00, 0.00]</td>
+<td style="text-align:right">137.91</td>
+</tr>
+<tr>
+<td>held fixed</td>
+<td style="text-align:right">0/80</td>
+<td style="text-align:right">0/320</td>
+<td style="text-align:right">0/320</td>
+<td style="text-align:right">0/320</td>
+<td style="text-align:right">0/320</td>
+<td style="text-align:right">0.00% [0.00, 0.00]</td>
+<td style="text-align:right">25.00</td>
+</tr>
+<tr>
+<td>held gpt</td>
+<td style="text-align:right">79/79</td>
+<td style="text-align:right">102/316</td>
+<td style="text-align:right">64/316</td>
+<td style="text-align:right">166/316</td>
+<td style="text-align:right">0/316</td>
+<td style="text-align:right">26.27% [22.63, 29.91]</td>
+<td style="text-align:right">6.29</td>
+</tr>
+<tr>
+<td>held history</td>
+<td style="text-align:right">0/60</td>
+<td style="text-align:right">0/240</td>
+<td style="text-align:right">0/240</td>
+<td style="text-align:right">0/240</td>
+<td style="text-align:right">0/240</td>
+<td style="text-align:right">0.00% [0.00, 0.00]</td>
+<td style="text-align:right">176.42</td>
+</tr>
+<tr>
+<td>held native</td>
+<td style="text-align:right">0/80</td>
+<td style="text-align:right">0/320</td>
+<td style="text-align:right">0/320</td>
+<td style="text-align:right">0/320</td>
+<td style="text-align:right">0/320</td>
+<td style="text-align:right">0.00% [0.00, 0.00]</td>
+<td style="text-align:right">15.32</td>
+</tr>
+<tr>
+<td>held qwen</td>
+<td style="text-align:right">80/80</td>
+<td style="text-align:right">61/320</td>
+<td style="text-align:right">70/320</td>
+<td style="text-align:right">131/320</td>
+<td style="text-align:right">0/320</td>
+<td style="text-align:right">20.47% [17.97, 22.97]</td>
+<td style="text-align:right">8.55</td>
+</tr>
+<tr>
+<td>held recent</td>
+<td style="text-align:right">19/80</td>
+<td style="text-align:right">25/320</td>
+<td style="text-align:right">1/320</td>
+<td style="text-align:right">26/320</td>
+<td style="text-align:right">0/320</td>
+<td style="text-align:right">4.06% [2.34, 6.09]</td>
+<td style="text-align:right">260.52</td>
+</tr>
+<tr>
+<td>held varint</td>
+<td style="text-align:right">0/80</td>
+<td style="text-align:right">0/320</td>
+<td style="text-align:right">0/320</td>
+<td style="text-align:right">0/320</td>
+<td style="text-align:right">0/320</td>
+<td style="text-align:right">0.00% [0.00, 0.00]</td>
+<td style="text-align:right">5.15</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="local-generations">Local generations</h2>
+<ul>
+<li>qwen produced 59 distinct raw completions in 80 attempts using 584 completion tokens. There were 0 malformed, 0 refused, 0 missing and 0 over budget at 512 bytes.</li>
+<li>gpt produced 4 distinct raw completions in 80 attempts using 427 completion tokens. There were 1 malformed, 0 refused, 0 missing and 0 over budget at 512 bytes.</li>
+</ul>
+<p>The <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/validation_results.json">aggregate counters</a> include first divergence, wrong final states and total bytes. Missing counter fields denote zero. Recent history stores only complete trailing lines plus the cursor. Balance treats remaining credit as a new cap and spending as zero. Both can lose spending needed for an absolute cap change. Varint stores all fields and is a particularly strong baseline on these small amounts. Fixed binary uses 25 bytes. Native includes a newline. None of these byte counts cover code, authentication, keys, retry receipts or the freshness authority.</p>
+<p>The 1,024 prefixes were distinct. The first four requests produced one approval in 548 histories and two in 476. The corresponding held-out counts were 39 and 41. The suffix construction depends on gold spending and the first four outcomes. It can reveal information indirectly through the new cap and the number of control requests. No compressor saw this suffix. These are sensitivity tests under a chosen observer. The summary models were not making live authorization decisions.</p>
+<p>The system instruction SHA-256 without a trailing newline was 63904b6200162dd510dcd39122e7c583daca490ea97a1839b34e4ad1e2659682. Qwen2.5-7B-Instruct weights had SHA-256 2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730. GPT-OSS-20B weights had SHA-256 8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716. The direct-final GPT configuration restricted reasoning. Repeated answers, short outputs, prompt format and quantization confound any comparison of model capabilities. We did not tune or retry. Same-host journal rescoring tests deterministic analysis, leaving independent regeneration and third-party validation open.</p>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/FINAL_RESULTS.md">Markdown on GitHub ↗</a><a href="benchmarks.html">Next · Benchmark methods →</a></div>
+</main>
+<aside class="contents"><b>On this page</b><a class="h2" href="#complete-agreement-at-equal-ceilings">Complete agreement at equal ceilings</a><a class="h2" href="#errors-at-512-bytes">Errors at 512 bytes</a><a class="h2" href="#local-generations">Local generations</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

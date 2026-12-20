@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Installation &amp; verification · ForgetProof</title>
+<meta name="description" content="Install the pinned Rattle toolchain, build both native modes and compare executable bytes with the verified verdict.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/build.html">
+<meta property="og:title" content="Installation &amp; verification · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Install the pinned Rattle toolchain, build both native modes and compare executable bytes with the verified verdict.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/build.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Installation & verification", "url": "https://manish0jha.github.io/forgetproof/guide/build.html", "description": "Install the pinned Rattle toolchain, build both native modes and compare executable bytes with the verified verdict.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html" aria-current="page">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Getting started · 7 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#python-walkthrough">Python walkthrough</a><a class="h2" href="#native-build">Native build</a><a class="h3" href="#compare-bytes-and-run-a-real-restart">Compare bytes and run a real restart</a><a class="h3" href="#local-viewer-and-additional-checks">Local viewer and additional checks</a><a class="h2" href="#full-study">Full study</a><a class="h2" href="#troubleshooting">Troubleshooting</a><a class="h2" href="#offline-public-validation">Offline public validation</a><a class="h2" href="#native-regression-matrix">Native regression matrix</a><a class="h3" href="#reusing-an-isolated-bootstrap">Reusing an isolated bootstrap</a></details>
+<article><h1>From a clean checkout to a verified run</h1>
+<p>Choose the smallest experiment that answers your question. Commands assume the repository root and an ordinary user account. No credentials or model weights are needed for the first three paths.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Requirements</th>
+<th>Start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explore a $1 purchase</td>
+<td>Modern browser</td>
+<td>Open <a href="../index.html">docs/index.html</a> from the downloaded checkout</td>
+</tr>
+<tr>
+<td>Reproduce the restart example and unit tests</td>
+<td>Python 3.11 or 3.12, standard library</td>
+<td><code>python3 quickstart.py</code></td>
+</tr>
+<tr>
+<td>Check an existing original executable</td>
+<td>Trusted v0.2.0 binary, Ubuntu x86-64, AVX2</td>
+<td><code>./tools/demo-verified.sh /absolute/path/to/forgetproof-verified</code></td>
+</tr>
+<tr>
+<td>Build native code and check contracts</td>
+<td>Ubuntu 24.04 x86-64, AVX2, Git, Bash, network and RAM</td>
+<td><a href="#native-build">Native build</a></td>
+</tr>
+<tr>
+<td>Reproduce the entire study</td>
+<td>Ubuntu WSL2 with Windows interop, Python 3.12, local model weights</td>
+<td><a href="#full-study">Full study</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="python-walkthrough">Python walkthrough</h2>
+<p>On Windows, use <code>py -3.12 quickstart.py</code>. On macOS or Linux, use <code>python3 quickstart.py</code>. No package installation is needed. The first example compares a saved permission with a deliberately broken summary. The independent decoder then starts a second process using only the serialized checkpoint and future events. It compares the result to full replay and runs the unit tests.</p>
+<pre><code class="language-text">Saved F1 5 500000 300000 0
+After restart: DENY 6  /  DENY 8  /  ALLOW 10  /  DENY 11  /  F1 11 600000 600000 1
+</code></pre>
+<p>Fields after F1 are event position, cap in cents, spent cents and permission. A limit change alone cannot restore permission. The third purchase follows an explicit grant. The last cent exceeds the cap.</p>
+<p>Run individual checks or request machine-readable output with these commands.</p>
+<pre><code class="language-bash">python3 -B -m applications.forgetproof demo --json
+python3 -B -m unittest discover -s applications/forgetproof/tests -p 'test_*.py' -v
+python3 -B -m applications.forgetproof.research.quotient
+</code></pre>
+<p>The Python checks illustrate the semantics. Only the native path builds the Rattle verdict. The <a href="protocol.html">protocol</a> defines valid records and failure handling.</p>
+<h2 id="native-build">Native build</h2>
+<p>The original build used Ubuntu 24.04 under WSL2 with 47 GiB of RAM visible to Linux, 12 GiB of swap and 20 logical CPUs. Budget several hours for the first bootstrap. The preflight checks architecture and available memory. A 32 GiB machine can be tight. Check both guest disk and Windows backing drive space. Work in the Linux filesystem, such as <code>~/forgetproof</code>, with no spaces in the path. On Windows enter <code>wsl.exe -d Ubuntu --cd ~</code> from PowerShell before cloning. Do not use a Windows-extracted ZIP for a Linux build.</p>
+<p>The standalone checkout keeps the module path <code>applications/forgetproof</code> so that proof imports, fixtures and program sources match the original study. A helper fetches <a href="https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56">anthropics/rattle at the pinned commit</a> into the ignored <code>.rattle-upstream</code> directory and links its <code>rattle</code>, <code>antt</code> and <code>x86-model</code> trees. Inspect <a href="https://github.com/Manish0Jha/forgetproof/blob/main/tools/fetch-rattle.sh">the helper</a> and <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/desktop/rattle-wsl.sh">setup</a> first. Setup can use sudo to install missing Ubuntu packages. It checks the downloaded Rustup and Bazel digests, uses Rust nightly 2026-08-15 and Bazel 9.3.1, and installs tools under <code>~/rattle-home/tools</code>.</p>
+<p>Run one command at a time. Stop on failure and preserve the logs.</p>
+<pre><code class="language-bash">./tools/fetch-rattle.sh
+a=applications/forgetproof
+fp=&quot;$a/desktop/rattle-wsl.sh&quot;
+&quot;$fp&quot; check
+&quot;$fp&quot; setup
+&quot;$fp&quot; reference
+&quot;$fp&quot; build
+&quot;$fp&quot; verify
+</code></pre>
+<ul>
+<li><code>reference</code> builds the execution-only program and checks the mathematical models with both AnTT kernels. This path has no native verdict.</li>
+<li><code>build</code> bootstraps the compiler from source and runs the upstream smoke test. Leave the shell open and the workstation awake. Avoid concurrent compilers.</li>
+<li><code>verify</code> checks the compiler receipt and builds the proof-enabled native program. Reuse a recorded compiler only with the matching source checkout.</li>
+</ul>
+<h3 id="compare-bytes-and-run-a-real-restart">Compare bytes and run a real restart</h3>
+<pre><code class="language-bash">a=applications/forgetproof
+cmp &quot;$a/.build/forgetproof-verified&quot; &quot;$a/bazel-bin/native/forgetproof.verdict&quot; &amp;&amp;
+  test -s &quot;$a/bazel-bin/native/forgetproof.theorem&quot; &amp;&amp;
+  &quot;$a/demo.sh&quot; &quot;$a/.build/forgetproof-verified&quot;
+</code></pre>
+<p>Expect the same four decisions shown above. Use <a href="proof-map.html">the proof map</a> to inspect what the theorem assumes. The <a href="progress.html">study record</a> includes the original binary hashes. The optional <code>tools/demo-verified.sh</code> checks an existing trusted binary against that specific historical digest before execution. Never execute an unknown download based on a checksum alone.</p>
+<h3 id="local-viewer-and-additional-checks">Local viewer and additional checks</h3>
+<pre><code class="language-bash">python3 -B -m applications.forgetproof.visual.server
+</code></pre>
+<p>Open http://127.0.0.1:8765 in your browser and follow <a href="demo.html">the walkthrough</a>. Stop with Ctrl+C. This viewer invokes the native program. The static explainer in <code>docs/</code> runs a separate browser simulation.</p>
+<p>After reference and verify, run <code>python3 -B -m applications.forgetproof.research.session_check</code> to compare both binaries on 4,316 synthetic sessions each. See <a href="workflow.html">ordered approvals</a> for the second Rattle executable.</p>
+<h2 id="full-study">Full study</h2>
+<p>The original research harness uses Windows interop to check workstation identity and exercise a second Linux UID. These checks require Ubuntu WSL2, its default distribution name <code>Ubuntu</code> and <code>hostname.exe</code> available in PATH. A dedicated workstation is recommended. Use synthetic data only. The Windows user must be authorized to start the WSL test client under the existing <code>nobody</code> account.</p>
+<ol>
+<li>On the authorized workstation, inspect <code>hostname.exe</code> from WSL. Set <code>export FORGETPROOF_HOST='your-approved-computer-name'</code> to the intended computer name. The check guards against accidental use of a different host. It provides no authentication. Keep the setting local.</li>
+<li>Complete both native builds and use <a href="operations.html">OPERATIONS.md</a> to install the SDK, optional browser tooling and CPU inference runtime. Set <code>FP_GGUF</code> and <code>FP_GPT</code> to your own local model files. Check the required SHA-256 values in <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/local_model.py">local_model.py</a> and <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/generations.py">generations.py</a>. Model files are excluded.</li>
+<li>Use <code>python3 -B applications/forgetproof/desktop/suite.py --live</code> to generate missing inputs and run the study. The default mode requires three existing local journals. A fresh clone has none. Do not infer a pass if any prerequisite is missing. Keep local completions and credentials out of Git.</li>
+<li>The suite compares deterministic aggregates with the original data. Different model runtime output may change results. Preserve unexpected outcomes and report the difference. <a href="reproduction.html">Isolation</a> reuses frozen journals on the same host.</li>
+</ol>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python cannot import applications</td>
+<td>Open the checkout root containing <code>quickstart.py</code>. Use Python 3.11+ and avoid running package files directly.</td>
+</tr>
+<tr>
+<td>Permission denied or shell reports carriage returns</td>
+<td>Clone from inside Linux with Git. Confirm executable bits and LF line endings.</td>
+</tr>
+<tr>
+<td>Toolchain missing or source ID mismatch</td>
+<td>Run <code>./tools/fetch-rattle.sh --check</code>. Inspect local changes and checkout identity before continuing. Preserve existing toolchains.</td>
+</tr>
+<tr>
+<td>A process appears idle</td>
+<td>Inspect <code>applications/forgetproof/.build/desktop/</code>, available memory, swap and disk. A second bootstrap can exhaust memory.</td>
+</tr>
+<tr>
+<td>A model, journal or WSL dependency is unavailable</td>
+<td>Use the Python, native or browser walkthrough independently. Full study coverage stays incomplete.</td>
+</tr>
+<tr>
+<td>A verdict comparison fails or an I/O error occurs</td>
+<td>Stop. Discard the whole batch, including any apparent approval, and inspect <a href="authority.html">recovery assumptions</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="offline-public-validation">Offline public validation</h2>
+<p>From the checkout root, run <code>python3 quickstart.py --doctor</code> then <code>python3 tools/validate.py --public</code> (in PowerShell substitute <code>py -3.13</code> for <code>python3</code>). The command checks restart fixtures, unit tests, finite partitions, local Markdown links and six storage ceilings. It uses the Python line decoder in place of the executable and compares transitions to invoice replay, regenerating the deterministic study arms. The recorded model counters receive arithmetic checks only. Python 3.12 on Ubuntu is the original experiment environment. Different zlib implementations can affect compressed byte counts. Investigate mismatches without overwriting evidence.</p>
+<h2 id="native-regression-matrix">Native regression matrix</h2>
+<p>After both builds, run these steps from the root. The semantic controls build temporary targets and succeed only on the expected compiler diagnostics.</p>
+<pre><code class="language-bash">a=applications/forgetproof
+(cd &quot;$a&quot; &amp;&amp; .build/desktop/fp-bazel build --jobs=2 //workflow:workflow)
+python3 -B &quot;$a/desktop/assumptions.py&quot;
+python3 -B &quot;$a/research/verdict_control.py&quot;
+python3 -B &quot;$a/research/wire_check.py&quot; &quot;$a&quot;/.build/forgetproof-{reference,verified}
+python3 -B -m applications.forgetproof.research.session_check
+python3 -B -m applications.forgetproof.research.workflow_check
+python3 -B -m applications.forgetproof.research.falsify
+python3 -B -m applications.forgetproof.research.disclosure_check &quot;$a/.build/forgetproof-verified&quot;
+python3 -B -m applications.forgetproof.research.recovery_demo
+python3 -B -m applications.forgetproof.research.benchmark
+</code></pre>
+<p>The pinned <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/bazel/rules.bzl">Bazel rules</a> declare a verdict axiom report for conditional foreign binaries or an ordinary binary with explicit logic axioms. Neither applies here. The application libraries produce theorems without verdict reports. Check four nonempty theorems, both verdicts, target configuration and source annotations. Unexpected reports require review even if empty. These checks supplement the successful build. They cannot establish soundness of the toolchain.</p>
+<h3 id="reusing-an-isolated-bootstrap">Reusing an isolated bootstrap</h3>
+<p>For a second application checkout on the same trusted workstation, use fresh upstream sources and setup first. A previously validated isolated bootstrap can supply the compiler. Compare its recorded source identity with the wrapper check, confirm the stage comparison and cat test in the original build log, then compare both stage executables and the installed compiler with the <a href="progress.html">recorded digest</a>. Never trust an unverified executable or a receipt from a different source tree. Preserve any existing installation.</p>
+<p>For an empty destination only, set <code>previous</code> to the absolute path of the trusted checkout. Run from the new root after setup.</p>
+<pre><code class="language-bash">(
+set -eu
+a=applications/forgetproof
+base=&quot;$a/.build/desktop&quot;
+test ! -e rattle/build/rattle
+test ! -e &quot;$base/compiler.source&quot;
+test ! -e &quot;$base/compiler.sha256&quot;
+test &quot;$(cat &quot;$previous/$base/compiler.source&quot;)&quot; = 26714e60ec36d293313168bbd0eb48dbaf67f7147762a81d00396f30463e40a7
+(cd &quot;$previous/rattle&quot; &amp;&amp; sha256sum --check &quot;$previous/$base/compiler.sha256&quot; &amp;&amp;
+  cmp build/stage4/rattle build/stage5/rattle &amp;&amp; cmp build/stage5/rattle build/rattle)
+echo &quot;f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  $previous/rattle/build/rattle&quot; | sha256sum -c -
+mkdir -p rattle/build &quot;$base&quot;
+install -m 700 &quot;$previous/rattle/build/rattle&quot; rattle/build/
+install -m 600 &quot;$previous/$base&quot;/compiler.{source,sha256} &quot;$base/&quot;
+&quot;$a/desktop/rattle-wsl.sh&quot; build
+)
+</code></pre>
+<p>Run reference and verify in the new checkout. This path rechecks the compiler receipt and upstream smoke test while rebuilding application artifacts. Report the reuse explicitly. Omit the copy procedure for a fresh bootstrap.</p>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/BUILD.md">Markdown on GitHub ↗</a><a href="demo.html">Next · Native replay lab →</a></div>
+</main>
+<aside class="contents"><b>On this page</b><a class="h2" href="#python-walkthrough">Python walkthrough</a><a class="h2" href="#native-build">Native build</a><a class="h3" href="#compare-bytes-and-run-a-real-restart">Compare bytes and run a real restart</a><a class="h3" href="#local-viewer-and-additional-checks">Local viewer and additional checks</a><a class="h2" href="#full-study">Full study</a><a class="h2" href="#troubleshooting">Troubleshooting</a><a class="h2" href="#offline-public-validation">Offline public validation</a><a class="h2" href="#native-regression-matrix">Native regression matrix</a><a class="h3" href="#reusing-an-isolated-bootstrap">Reusing an isolated bootstrap</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

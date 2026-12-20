@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dependencies &amp; notices · ForgetProof</title>
+<meta name="description" content="Identify the runtime and build dependencies and the source distribution boundary.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/dependencies.html">
+<meta property="og:title" content="Dependencies &amp; notices · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Identify the runtime and build dependencies and the source distribution boundary.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/dependencies.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Dependencies & notices", "url": "https://manish0jha.github.io/forgetproof/guide/dependencies.html", "description": "Identify the runtime and build dependencies and the source distribution boundary.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html" aria-current="page">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Reproduction &amp; project · 1 min read</div>
+
+<article><h1>Source and distribution inventory</h1>
+<p>ForgetProof is independent research under <a href="https://github.com/Manish0Jha/forgetproof/blob/main/LICENSE">Apache 2.0</a>. Preserve <a href="https://github.com/Manish0Jha/forgetproof/blob/main/NOTICE">NOTICE</a>. Both <code>native/proofs/Guarantee.antt</code> and <code>workflow/proofs/Guarantee.antt</code> in the application adapt the upstream cat guarantee and retain the Anthropic header. The reference OS adapter follows upstream syscall signatures. No compiler checkout belongs in the source archive.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Inputs and distribution boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Offline walkthrough and validation</td>
+<td>Python 3.11+ standard library. The static site uses project SVGs, HTML, CSS, JavaScript and local system fonts. The preview PNG renders the project diagram and typography. No font file, CDN or analytics.</td>
+</tr>
+<tr>
+<td>Documentation generation</td>
+<td>Python with markdown-it-py 3.0.0 for maintainers. Only static HTML and a local text index ship with the site.</td>
+</tr>
+<tr>
+<td>Native build</td>
+<td><a href="https://github.com/Manish0Jha/forgetproof/blob/main/tools/fetch-rattle.sh">Pinned upstream</a> supplies Rattle, AnTT, x86 model, libraries and their manifests. Rustup, nightly Rust, musl target, Cargo, Bazel, GNU tools and Ubuntu packages are separate installations. See <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/desktop/rattle-wsl.sh">setup</a>.</td>
+</tr>
+<tr>
+<td>Optional interoperability</td>
+<td><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/desktop/sdk-requirements.txt">Pinned SDK packages</a> and <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/desktop/browser-env.sh">Playwright, Chromium and Linux libraries</a> stay outside Git.</td>
+</tr>
+<tr>
+<td>Optional CPU inference</td>
+<td>llama-cpp-python 0.3.18 and locally supplied Qwen2.5-7B-Instruct and GPT-OSS-20B weights. Check the specific model and quantization terms before use. No weights or raw generation journals are distributed.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Before distributing an executable, identify the linked standard library and runtime components, inspect the upstream notices listed in NOTICE including library/third_party, and resolve applicable redistribution terms and notice obligations with the owner. This review covers the source boundary only. Neither compiler nor native executable nor verdict bytes are included in release archives.</p>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/DEPENDENCIES.md">Markdown on GitHub ↗</a><a href="contributing.html">Next · Contributing →</a></div>
+</main>
+<aside class="contents"><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

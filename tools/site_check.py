@@ -3,6 +3,8 @@ import argparse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
+from urllib.parse import urlsplit
+from xml.etree import ElementTree
 from pathlib import Path
 import subprocess
 import tempfile
@@ -32,6 +34,8 @@ def exercise(page, native):
     for href in loc("a").evaluate_all("links=>links.map(a=>a.getAttribute('href'))"):
         if href.startswith("#"):
             expect(loc(href)).to_have_count(1)
+        elif not urlsplit(href).scheme:
+            assert (ROOT/"docs"/urlsplit(href).path).is_file(), href
         elif "/blob/main/" in href:
             assert (ROOT/href.split("/blob/main/")[1]).is_file(), href
         else:
@@ -39,13 +43,23 @@ def exercise(page, native):
     assert page.evaluate("[...document.images].every(i=>i.naturalWidth>0)")
     assert not page.evaluate("document.documentElement.scrollWidth>innerWidth")
     brand = loc("header .brand").bounding_box()
-    assert brand["x"] + brand["width"] + 10 <= loc("nav").bounding_box()["x"]
+    nav = loc("nav").bounding_box()
+    assert (brand["x"] + brand["width"] + 10 <= nav["x"] or
+            brand["y"] + brand["height"] + 6 <= nav["y"])
+    assert brand["x"] + brand["width"] + 10 <= loc(".find").bounding_box()["x"]
+    for i, expected in enumerate(("No more", "both deny", "both allow", "$501")):
+        loc(".choices button").nth(i).press("Enter")
+        expect(loc("#witness b")).to_contain_text(expected)
+    if native:
+        for cap, spent, result in [(500000, 300000, "DENY"), (300000, 100000, "ALLOW")]:
+            raw = f"F1 5 {cap} {spent} 0\nG 6\nL 7 350000\nB 8 50100\n".encode()
+            assert native_result(APP/"bazel-bin/native/forgetproof", raw).startswith(f"{result} 8\n".encode())
     for bar, key in zip(loc(".bar").all(), ("native", "varint", "recent", "qwen", "gpt"), strict=True):
         counts = DATA["held"]["512"][key]
         n = counts["valid"] * 8
         expect(bar.locator("span")).to_have_text(f"{counts['errors']} / {n}")
         assert abs(float(bar.locator("strong").inner_text()[:-1]) - 100*counts["errors"]/n) < .0051
-    press("summary")
+    press("#experiment summary")
     expect(loc("#wire")).to_have_text("F1 5 500000 300000 0")
     for case in ("permission", "spent"):
         loc(f'[value="{case}"]').check()
@@ -112,6 +126,61 @@ def exercise(page, native):
     assert not page.evaluate("document.documentElement.scrollWidth>innerWidth")
 
 
+def library(page, url, width, capture):
+    page.keyboard.press("/")
+    query = page.get_by_role("searchbox")
+    query.fill("preserving purchase decisions")
+    expect(page.locator("dialog section a").first).to_contain_text("Research paper")
+    query.press("Enter")
+    expect(page.locator("article h1")).to_contain_text("preserving purchase decisions")
+    if capture:
+        page.screenshot(path=SHOTS/f"paper-{width}.png")
+    if width < 1121:
+        page.locator(".outline summary").press("Enter")
+        page.locator(".outline .h2").first.press("Enter")
+    else:
+        page.locator(".contents .h2").first.press("Enter")
+    expect(page.locator("#abstract")).to_be_in_viewport()
+    page.locator(".find").click()
+    query.fill("stale updates")
+    expect(page.locator("dialog section")).to_contain_text("Recovery authority")
+    query.press("Escape")
+    expect(page.locator("dialog")).to_be_hidden()
+    page.locator("nav a", has_text="Docs").click()
+    expect(page.locator(".catalog h1")).to_have_text("Documentation")
+    if capture:
+        page.screenshot(path=SHOTS/f"docs-{width}.png")
+    if width not in (375, 1280):
+        return
+    # Inspect every rendered document at both widths, with and without HTTP.
+    root = url.removesuffix("index.html")
+    pages = ["index.html", "guide/index.html", *page.locator(".shelf a").evaluate_all(
+        'links=>links.map(a=>"guide/"+a.getAttribute("href"))')]
+    sitemap = ElementTree.parse(ROOT/"docs/sitemap.xml")
+    base = "https://manish0jha.github.io/forgetproof/"
+    absolute = {key: base + ("" if key == "index.html" else key) for key in pages}
+    assert set(absolute.values()) == {node.text for node in sitemap.findall(".//{*}loc")}
+    links = []
+    anchors = {}
+    for name in pages:
+        page.goto(root+name)
+        assert not page.evaluate("document.documentElement.scrollWidth>innerWidth"), (width,name)
+        expect(page.locator("h1")).to_have_count(1)
+        expect(page.locator("link[rel=canonical]")).to_have_attribute("href", absolute[name])
+        assert page.locator('meta[name="description"]').get_attribute("content")
+        json.loads(page.locator('script[type="application/ld+json"]').text_content())
+        anchors[name] = page.locator("[id]").evaluate_all("els=>els.map(e=>e.id)")
+        for link in page.locator("a").evaluate_all("els=>els.map(e=>e.href)"):
+            if link.startswith(root):
+                links.append(link[len(root):])
+    for link in links:
+        path, _, anchor = link.partition("#")
+        assert (ROOT/"docs"/path).is_file(), link
+        if anchor:
+            assert anchor in anchors[path], link
+    print("PASS", len(pages), "HTML pages and local links", width, flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--native", action="store_true")
@@ -139,6 +208,7 @@ def main():
                         page.screenshot(path=SHOTS/f"{w}.png")
                         page.screenshot(path=SHOTS/f"{w}-full.png", full_page=True)
                     exercise(page, args.native)
+                    library(page, url, w, mode == "http")
                     if errors:
                         raise RuntimeError(errors)
                     print("PASS", mode, w, h, "native" if args.native else "browser", flush=True)

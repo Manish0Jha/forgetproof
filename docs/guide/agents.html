@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coding agents · ForgetProof</title>
+<meta name="description" content="Give a coding assistant reproducible tasks for development, browser tests and verification.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/agents.html">
+<meta property="og:title" content="Coding agents · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Give a coding assistant reproducible tasks for development, browser tests and verification.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/agents.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Coding agents", "url": "https://manish0jha.github.io/forgetproof/guide/agents.html", "description": "Give a coding assistant reproducible tasks for development, browser tests and verification.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html" aria-current="page">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Getting started · 2 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#first-pass">First pass</a><a class="h2" href="#choose-checks-for-the-edit">Choose checks for the edit</a><a class="h2" href="#reproducible-checks">Reproducible checks</a><a class="h2" href="#example-tasks">Example tasks</a></details>
+<article><h1>Working on ForgetProof</h1>
+<p>Start with <a href="overview.html">README.md</a>, <a href="build.html">BUILD.md</a> and <code>git status --short --branch</code>. Respect the operator's authorized machine and resource limits. Work on synthetic inputs only. Keep unrelated changes intact.</p>
+<h2 id="first-pass">First pass</h2>
+<ol>
+<li>From the repository root run <code>python3 quickstart.py</code> (Windows <code>py -3.12 quickstart.py</code>). No downloads are needed.</li>
+<li>Confirm the saved state <code>F1 5 500000 300000 0</code>, then DENY, DENY, ALLOW, DENY. A mismatch or nonzero exit is a failure.</li>
+<li>Read <a href="protocol.html">the protocol</a>, <a href="proof-map.html">proof map</a> and <a href="review.html">counterexamples</a> before changing semantics. Check the <a href="https://github.com/Manish0Jha/forgetproof/blob/main/tools/fetch-rattle.sh">pin</a> before installing dependencies.</li>
+</ol>
+<h2 id="choose-checks-for-the-edit">Choose checks for the edit</h2>
+<ul>
+<li>Python logic or data. Run the walkthrough and targeted unit tests. Keep independent replay separate from the implementation under test.</li>
+<li>Browser explainer. Check <code>docs/index.html</code> offline at desktop and mobile widths with a keyboard. Exercise revocation, restart, regrant, overspend, reset and both comparison cases. Keep the simulation label visible.</li>
+<li>Native code or proofs. Read the matching <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/skills/rattle/SKILL.md">Rattle</a> and <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/skills/antt/SKILL.md">AnTT</a> guidance. Use <a href="build.html#native-build">the native build</a>, both modes, negative controls and the binary-to-verdict check. Never replace a failed proof with a weaker contract or claim that the Python demo verifies machine code.</li>
+<li>Model experiments. Confirm authorization, host, resources and local weights first. Preserve malformed answers and prior journals. Record fixed inputs separately from regenerated results.</li>
+</ul>
+<p>Keep credentials, model weights, real data, machine names, logs, generated binaries and archives outside Git. Leave the pinned toolchain unchanged. Report the exact revision, checks run and missing evidence. Avoid production, erasure and compliance claims. Do not publish, change visibility or send data externally without explicit authorization.</p>
+<h2 id="reproducible-checks">Reproducible checks</h2>
+<p>Work from the Git root containing quickstart.py. Use <a href="implementation.html">the source map</a> to locate the implementation and its independent oracle. Keep edits focused, reproduce the defect first and add a smallest failing synthetic case. Never regenerate baselines just to match changed behavior.</p>
+<pre><code class="language-bash">python3 quickstart.py --doctor
+python3 tools/validate.py --public
+python3 -B -m unittest discover -s applications/forgetproof/tests -p 'test_*.py' -v
+</code></pre>
+<p>For native proof work on an authorized Linux host follow <a href="build.html">BUILD.md</a>. Run <code>./tools/fetch-rattle.sh</code> and <code>./tools/fetch-rattle.sh --check</code> before the wrapper commands. Build sequentially. After both modes and workflow, run the <a href="build.html#native-regression-matrix">native matrix</a>. Check <a href="pages.html#browser-regression">browser behavior</a> separately. Frozen journals and local CPU models are optional. Their absence means full-study evidence is incomplete. Keep live generation distinct from rescoring. Report commit, platform, exact commands, failures, skipped prerequisites and artifact hashes.</p>
+<h2 id="example-tasks">Example tasks</h2>
+<ul>
+<li>“Trace the revoked purchase from fixtures through the wire contract. Explain what the host must authenticate.”</li>
+<li>“Check this checkout with doctor and quickstart. Report the saved checkpoint and next decisions.”</li>
+<li>“Run python3 tools/validate.py --public and distinguish recomputed results from recorded model counters.”</li>
+<li>“Reproduce the failing test with the smallest synthetic stream. Compare the independent oracle and both native modes. Preserve the original assertion.”</li>
+<li>“Before extending the policy, specify the new observer, a distinguishing suffix, migration behavior and affected proof obligations.”</li>
+<li>“Reproduce the 32-byte coverage result. Compare exact varints and show abstentions at 16 bytes.”</li>
+</ul>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/AGENTS.md">Markdown on GitHub ↗</a><a href="paper.html">Next · Research paper →</a></div>
+</main>
+<aside class="contents"><b>On this page</b><a class="h2" href="#first-pass">First pass</a><a class="h2" href="#choose-checks-for-the-edit">Choose checks for the edit</a><a class="h2" href="#reproducible-checks">Reproducible checks</a><a class="h2" href="#example-tasks">Example tasks</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

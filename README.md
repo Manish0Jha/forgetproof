@@ -8,7 +8,7 @@ An AI purchasing agent spends $3,000 of a $5,000 budget. The owner revokes permi
 
 ForgetProof denies the purchase. It carries the revocation forward in a small checkpoint and can explain exactly which future decisions would change if a fact were lost.
 
-[Browser simulation](docs/index.html) · [Quick start](#try-it-in-one-minute) · [Build with Rattle](BUILD.md) · [Paper](applications/forgetproof/research/PAPER.md) · [Experiments](applications/forgetproof/research/FINAL_RESULTS.md) · [Proof map](applications/forgetproof/PROOF_MAP.md) · [Coding agents](AGENTS.md)
+[Browser simulation](docs/index.html) · [HTML documentation](docs/guide/index.html) · [Quick start](#try-it-in-one-minute) · [Build with Rattle](BUILD.md) · [Paper](applications/forgetproof/research/PAPER.md) · [Experiments](applications/forgetproof/research/FINAL_RESULTS.md) · [Proof map](applications/forgetproof/PROOF_MAP.md) · [Coding agents](AGENTS.md)
 
 ## Try it in one minute
 

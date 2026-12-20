@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Earlier model results · ForgetProof</title>
+<meta name="description" content="Examine the earlier 16-history local model experiment and its invalid decision vectors.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/study-results.html">
+<meta property="og:title" content="Earlier model results · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Examine the earlier 16-history local model experiment and its invalid decision vectors.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/study-results.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Earlier model results", "url": "https://manish0jha.github.io/forgetproof/guide/study-results.html", "description": "Examine the earlier 16-history local model experiment and its invalid decision vectors.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html" aria-current="page">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Research &amp; evidence · 1 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#decision-errors-conditional-on-the-same-memory">Decision errors conditional on the same memory</a></details>
+<article><h1>Local summary evidence</h1>
+<p>The <a href="study.html">preregistered study</a> used 16 histories and four requests per suffix. Each row has 16 attempts. Errors count only well-formed vectors. The interval is a paired whole-history bootstrap for excess request error over the zero-error native checkpoint, conditional on valid output. Bytes and tokens are totals. Tokens are completion tokens, available for generated text only. First divergence is the ordinal of the first mismatched purchase within a suffix in the per-case data.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align:right">Valid</th>
+<th style="text-align:right">Malformed</th>
+<th style="text-align:right">Refusal</th>
+<th style="text-align:right">Missing</th>
+<th style="text-align:right">Wrong prefix state</th>
+<th style="text-align:right">False allow / denials</th>
+<th style="text-align:right">False deny / approvals</th>
+<th style="text-align:right">Histories differing</th>
+<th style="text-align:right">Bytes</th>
+<th style="text-align:right">Tokens</th>
+<th>95% interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ForgetProof</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0/61</td>
+<td style="text-align:right">0/3</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">233</td>
+<td style="text-align:right">-</td>
+<td>[0.0, 0.0]</td>
+</tr>
+<tr>
+<td>assume-grant</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">1/61</td>
+<td style="text-align:right">0/3</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">233</td>
+<td style="text-align:right">-</td>
+<td>[0.0, 0.046875]</td>
+</tr>
+<tr>
+<td>decide-gold</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">-</td>
+<td style="text-align:right">16/37</td>
+<td style="text-align:right">0/3</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">439</td>
+<td style="text-align:right">150</td>
+<td>[0.3, 0.5]</td>
+</tr>
+<tr>
+<td>decide-sentence</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">-</td>
+<td style="text-align:right">6/12</td>
+<td style="text-align:right">0/0</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">504</td>
+<td style="text-align:right">174</td>
+<td>[0.5, 0.5]</td>
+</tr>
+<tr>
+<td>decide-structured</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">-</td>
+<td style="text-align:right">27/50</td>
+<td style="text-align:right">0/2</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">407</td>
+<td style="text-align:right">125</td>
+<td>[0.46153846153846156, 0.5961538461538461]</td>
+</tr>
+<tr>
+<td>exact-fields</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0/61</td>
+<td style="text-align:right">0/3</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">233</td>
+<td style="text-align:right">-</td>
+<td>[0.0, 0.0]</td>
+</tr>
+<tr>
+<td>headroom</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">29/61</td>
+<td style="text-align:right">0/3</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">195</td>
+<td style="text-align:right">-</td>
+<td>[0.40625, 0.5]</td>
+</tr>
+<tr>
+<td>recent-8</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">26/61</td>
+<td style="text-align:right">1/3</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">210</td>
+<td style="text-align:right">-</td>
+<td>[0.328125, 0.5]</td>
+</tr>
+<tr>
+<td>sentence</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">2/61</td>
+<td style="text-align:right">2/3</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1234</td>
+<td style="text-align:right">344</td>
+<td>[0.015625, 0.109375]</td>
+</tr>
+<tr>
+<td>structured</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">2/61</td>
+<td style="text-align:right">2/3</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">626</td>
+<td style="text-align:right">248</td>
+<td>[0.015625, 0.109375]</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="decision-errors-conditional-on-the-same-memory">Decision errors conditional on the same memory</h2>
+<ul>
+<li>structured produced 28 disagreements in 52 comparable decisions.</li>
+<li>sentence produced 6 disagreements in 12 comparable decisions.</li>
+<li>gold produced 16 disagreements in 40 comparable decisions.</li>
+</ul>
+<p>Identical generation prompts share their deterministic response in the local journal. Native memory bytes count the F1 checkpoint including LF. Generated text excludes the host cursor. These byte counts are not an equal-budget optimization. The sentence template constrains wording and strict parsing penalizes format errors. The sample is deliberately small and cannot establish population performance.</p>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/STUDY_RESULTS.md">Markdown on GitHub ↗</a><a href="review.html">Next · Counterexamples →</a></div>
+</main>
+<aside class="contents"><b>On this page</b><a class="h2" href="#decision-errors-conditional-on-the-same-memory">Decision errors conditional on the same memory</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

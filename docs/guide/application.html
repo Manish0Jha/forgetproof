@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Application guide · ForgetProof</title>
+<meta name="description" content="Find the policy models, native targets and host responsibilities for each experiment.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/application.html">
+<meta property="og:title" content="Application guide · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Find the policy models, native targets and host responsibilities for each experiment.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/application.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Application guide", "url": "https://manish0jha.github.io/forgetproof/guide/application.html", "description": "Find the policy models, native targets and host responsibilities for each experiment.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html" aria-current="page">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Getting started · 1 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#quick-start">Quick start</a><a class="h2" href="#what-is-covered">What is covered</a></details>
+<article><h1>ForgetProof · v0.2.0 research validation</h1>
+<p>The <a href="final-results.html">final results</a> compare exact checkpoints, recent history, balance summaries and two local models. Start with the <a href="paper.html">paper</a> for the claim, <a href="review.html">internal review</a> for counterexamples and <a href="operations.html">operations guide</a> for reproduction. The frozen scope covers synthetic evaluation only.</p>
+<p>Can a policy keep making the same decisions after its history leaves the decision process? In this synthetic example, a balance of $2,000 hides a revoked permission. A checkpoint also retains the permission, cumulative spend, absolute cap and event cursor. The next $1 request is denied.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>For the Python quick start, see the <a href="overview.html">root guide</a>. For the full build on x86-64 Ubuntu, run <code>./tools/fetch-rattle.sh</code> from the repository root first. The <a href="windows.html">desktop guide</a> covers checkout and prerequisites. Use a trusted checkout and private caches. On first installation run setup and build in that order. Preserve an existing matching compiler.</p>
+<pre><code class="language-bash">a=applications/forgetproof
+fp=&quot;$a/desktop/rattle-wsl.sh&quot;
+&quot;$fp&quot; check
+# First installation only
+&quot;$fp&quot; setup
+&quot;$fp&quot; build
+# Proof-enabled application and smoke test
+&quot;$fp&quot; verify
+&quot;$a/demo.sh&quot; &quot;$a/.build/forgetproof-verified&quot;
+python3 -B -m applications.forgetproof.visual.server
+</code></pre>
+<p>Open http://127.0.0.1:8765 and stop with Ctrl+C. <a href="demo.html">Three-minute walkthrough</a>. For a quick execution-only comparison use <code>&quot;$fp&quot; reference</code> followed by <code>&quot;$a/demo.sh&quot;</code>. Stage 0 provides no native contract verdict.</p>
+<h2 id="what-is-covered">What is covered</h2>
+<p><a href="proof-map.html">Proof map</a> · <a href="progress.html">Progress and open gates</a> · <a href="protocol.html">Wire protocol</a> · <a href="benchmarks.html">Benchmarks</a> · <a href="paper.html">Paper</a> · <a href="review.html">Review checklist</a></p>
+<pre><code class="language-text">synthetic user → trusted host → scope, edits, clock, membership
+local model → bounded MCP arguments → host checks → Rattle process
+                                      ↕                  ↓
+                           protected head ← validated complete batch
+                                      ↓
+                           synthetic decision / retry receipt
+
+test prefix → independent replay oracle → comparison only
+</code></pre>
+<p>F1 covers purchases, W1 probes F1 pairs, D1 simulates record counts and G2 shares a budget across two accounts. The <a href="agent-demo.html">MCP adapter</a> uses D1 and a local protected-head assumption. The separately permissioned <a href="authority.html">authority</a> is an additional host integration. The visual comparator intentionally retains synthetic prefixes outside the checkpoint process. Read the <a href="operations.html">operating guide</a> before interpreting results. This preview provides no production access, erasure or compliance assurance.</p>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/README.md">Markdown on GitHub ↗</a><a href="implementation.html">Next · Source map →</a></div>
+</main>
+<aside class="contents"><b>On this page</b><a class="h2" href="#quick-start">Quick start</a><a class="h2" href="#what-is-covered">What is covered</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

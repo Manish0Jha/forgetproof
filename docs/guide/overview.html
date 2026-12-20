@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project overview · ForgetProof</title>
+<meta name="description" content="See how a revoked purchase survives a restart and run the Python demonstration.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/overview.html">
+<meta property="og:title" content="Project overview · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="See how a revoked purchase survives a restart and run the Python demonstration.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/overview.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Project overview", "url": "https://manish0jha.github.io/forgetproof/guide/overview.html", "description": "See how a revoked purchase survives a restart and run the Python demonstration.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html" aria-current="page">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Getting started · 4 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#try-it-in-one-minute">Try it in one minute</a><a class="h2" href="#how-it-works">How it works</a><a class="h2" href="#choose-a-path">Choose a path</a><a class="h2" href="#what-the-study-found">What the study found</a><a class="h2" href="#enterprise-evaluation-and-trust-boundary">Enterprise evaluation and trust boundary</a><a class="h2" href="#limitations">Limitations</a><a class="h2" href="#repository-layout">Repository layout</a><a class="h2" href="#contribute-and-cite">Contribute and cite</a></details>
+<article><h1>ForgetProof</h1>
+<p><strong>Verified policy memory for AI agents</strong> · Research preview v0.2.0</p>
+<p><strong>What can an AI agent safely forget?</strong> ForgetProof studies which facts a policy must retain to make the same decisions after restart as it would with full history.</p>
+<p>An AI purchasing agent spends $3,000 of a $5,000 budget. The owner revokes permission. After a restart the agent still has $2,000 left. <strong>Should it be allowed to spend $1?</strong></p>
+<p>ForgetProof denies the purchase. It carries the revocation forward in a small checkpoint and can explain exactly which future decisions would change if a fact were lost.</p>
+<p><a href="../index.html">Browser simulation</a> · <a href="../guide/index.html">HTML documentation</a> · <a href="#try-it-in-one-minute">Quick start</a> · <a href="build.html">Build with Rattle</a> · <a href="paper.html">Paper</a> · <a href="final-results.html">Experiments</a> · <a href="proof-map.html">Proof map</a> · <a href="agents.html">Coding agents</a></p>
+<h2 id="try-it-in-one-minute">Try it in one minute</h2>
+<p>With Python 3.11 or newer, run these commands. No compiler, model, API key or package installation is needed.</p>
+<pre><code class="language-bash">git clone https://github.com/Manish0Jha/forgetproof.git
+cd forgetproof
+python3 quickstart.py
+</code></pre>
+<p>On Windows, use <code>py -3.12 quickstart.py</code> in PowerShell. The walkthrough runs a Python model, checks a restart in a separate process and runs the unit tests. Look for the saved checkpoint and a final PASS.</p>
+<pre><code class="language-text">Saved F1 5 500000 300000 0
+After restart: DENY 6  /  DENY 8  /  ALLOW 10  /  DENY 11  /  F1 11 600000 600000 1
+</code></pre>
+<p>The checkpoint remembers the position, cap, cumulative spending and permission bit. The first two purchases fail even after a limit increase. The owner explicitly grants permission again. A $3,000 purchase succeeds and the next cent exceeds the cap.</p>
+<p><strong>Using a coding assistant?</strong> Give it this prompt.</p>
+<blockquote>
+<p>Read AGENTS.md and BUILD.md. Run the offline quick start and explain the four decisions. Report the checks that passed and which checks need Rattle. Leave my machine settings and repository visibility unchanged.</p>
+</blockquote>
+<p>For the full offline check run <code>python3 tools/validate.py --public</code>. It reconstructs the deterministic comparisons with Python and checks the recorded model arithmetic. Use <code>python3 quickstart.py --doctor</code> for local prerequisites. On macOS the same Python commands are expected to work but remain untested. The native path targets Ubuntu x86-64 with AVX2.</p>
+<h2 id="how-it-works">How it works</h2>
+<p><img src="../trace.svg" alt="Five events, one saved checkpoint, and a denied purchase after restart" /></p>
+<p>The host authenticates the caller and supplies the current state. The Rattle program checks the stream and emits decisions and a final checkpoint. The caller must discard an entire failed batch. The separate full-history replay is an evaluation reference.</p>
+<p>A new question can require information you discarded. For example, granting permission and then revoking it can end in the same state as revoking twice. Both histories imply the same future purchases. Only one tells you permission was once granted.</p>
+<h2 id="choose-a-path">Choose a path</h2>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Where to start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Try a scenario in a browser</td>
+<td>Open <code>docs/index.html</code> locally for the interactive JavaScript simulation</td>
+</tr>
+<tr>
+<td>Use a real Rattle executable</td>
+<td><a href="build.html#native-build">Compiler setup, verdict check and demo</a></td>
+</tr>
+<tr>
+<td>Understand the guarantee</td>
+<td><a href="minimality.html">When are two histories interchangeable?</a></td>
+</tr>
+<tr>
+<td>Review the data</td>
+<td><a href="final-results.html">Final tables</a> and <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/validation_results.json">aggregate JSON</a></td>
+</tr>
+<tr>
+<td>Explore tool use and recovery</td>
+<td><a href="agent-demo.html">MCP experiment</a> and <a href="authority.html">separate authority</a></td>
+</tr>
+<tr>
+<td>Study multi-person approval</td>
+<td><a href="workflow.html">Ordered workflow</a></td>
+</tr>
+<tr>
+<td>Assess fit</td>
+<td><a href="lab.html">Lab brief</a> and <a href="enterprise.html">enterprise brief</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-the-study-found">What the study found</h2>
+<p>The original study generated 1,024 synthetic purchase histories with eight future requests each. At a 32-byte ceiling the native checkpoint matched full replay on all <strong>8,192 decisions</strong>. A variable-length exact encoding matched every decision at 16 bytes. At that smaller budget the native text format fit 888 histories out of 1,024.</p>
+<p>The central result is a checked criterion for when two bounded purchasing states preserve the same future decisions at a shared event position. The numerical worst-case memory bound is derived separately. <a href="progress.html">Read the evidence and limits</a>.</p>
+<h2 id="enterprise-evaluation-and-trust-boundary">Enterprise evaluation and trust boundary</h2>
+<p>Try <a href="agent-demo.html#withdrawal-across-recovery">withdrawal and recovery</a> with a synthetic disclosure tool. The agent proposes a count. A trusted host fixes the scope, enforces consent and rejects stale state. A historical receipt cannot authorize a second effect. A <a href="protocol.html#g2-shared-usd-budget">shared budget</a> separately models two members with expiring permissions.</p>
+<p>The proof-enabled program checks the modeled session on normal return. The host still needs to discard partial output, prevent rollback and coordinate any external effect. See the <a href="implementation.html">source map</a>.</p>
+<h2 id="limitations">Limitations</h2>
+<p>Use fictional transactions. The proofs assume the stated event grammar, policy and modeled calls. The host, identity, protected storage, clock and operational controls remain trusted. This work provides no physical deletion, compliance, general agent safety or production authorization guarantee. Independent review and reproduction on unrelated hardware remain open.</p>
+<h2 id="repository-layout">Repository layout</h2>
+<ul>
+<li><a href="https://github.com/Manish0Jha/forgetproof/tree/main/applications/forgetproof">Application</a> includes the Python model, native Rattle implementation, AnTT proofs, tests, local viewer, research and build tooling.</li>
+<li><a href="../index.html">Website</a> contains the static browser experience. See <a href="pages.html">publishing instructions</a>.</li>
+<li><a href="build.html">Build guide</a> covers the standalone dependency setup and optional local study. Study results predate this standalone packaging.</li>
+<li><a href="https://github.com/Manish0Jha/forgetproof/tree/main/tools">Tools</a> fetch the <a href="https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56">pinned public Rattle sources</a> for native builds. Compilers, credentials, raw model journals and executables are excluded.</li>
+</ul>
+<p>Independent research built with Rattle and AnTT. No affiliation with or endorsement by Anthropic is implied. See <a href="https://github.com/Manish0Jha/forgetproof/blob/main/LICENSE">LICENSE</a> and <a href="https://github.com/Manish0Jha/forgetproof/blob/main/NOTICE">NOTICE</a> for licensing and upstream attribution.</p>
+<h2 id="contribute-and-cite">Contribute and cite</h2>
+<p>See <a href="contributing.html">contribution checks</a>, <a href="security.html">security reports</a>, <a href="dependencies.html">dependencies</a> and the <a href="release.html">release checklist</a>. Cite <a href="https://github.com/Manish0Jha/forgetproof/blob/main/CITATION.cff">the software</a> with the commit, compiler mode and experiment you evaluated.</p>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/README.md">Markdown on GitHub ↗</a><a href="build.html">Next · Installation &amp; verification →</a></div>
+</main>
+<aside class="contents"><b>On this page</b><a class="h2" href="#try-it-in-one-minute">Try it in one minute</a><a class="h2" href="#how-it-works">How it works</a><a class="h2" href="#choose-a-path">Choose a path</a><a class="h2" href="#what-the-study-found">What the study found</a><a class="h2" href="#enterprise-evaluation-and-trust-boundary">Enterprise evaluation and trust boundary</a><a class="h2" href="#limitations">Limitations</a><a class="h2" href="#repository-layout">Repository layout</a><a class="h2" href="#contribute-and-cite">Contribute and cite</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

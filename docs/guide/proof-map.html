@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proof map · ForgetProof</title>
+<meta name="description" content="Inspect the entry guarantees, byte-stream contracts, replay theorems and trusted assumptions.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/proof-map.html">
+<meta property="og:title" content="Proof map · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Inspect the entry guarantees, byte-stream contracts, replay theorems and trusted assumptions.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/proof-map.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Proof map", "url": "https://manish0jha.github.io/forgetproof/guide/proof-map.html", "description": "Inspect the entry guarantees, byte-stream contracts, replay theorems and trusted assumptions.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html" aria-current="page">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Research &amp; evidence · 5 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#trace-specification">Trace specification</a><a class="h2" href="#what-the-compiler-checks">What the compiler checks</a><a class="h2" href="#how-to-read-the-codec-claims">How to read the codec claims</a><a class="h2" href="#native-field-and-record-contracts">Native field and record contracts</a><a class="h2" href="#final-validation-additions">Final validation additions</a></details>
+<article><h1>Native proof map and observable contract</h1>
+<p>The reviewed observable is the ordered sequence of completed reads on fd 0, writes on fd 1 and exit status. An outstanding syscall can block. Inputs and outputs are byte strings with an LF at the end of every record. A successful caller collects and validates the entire output before updating a durable head. No receipt is returned on an error. Only synthetic decisions are simulated.</p>
+<h2 id="trace-specification">Trace specification</h2>
+<ul>
+<li>
+<p>NEW starts at F1 0 0 0 0. F1 consumes a canonical header and zero or more adjacent events. An accepted purchase emits exactly one ALLOW or DENY record at its sequence. Other edits emit nothing. EOF at a record boundary emits exactly one final checkpoint.</p>
+</li>
+<li>
+<p>D1 follows the same order with X requests, L quota changes and separate C and D grants. A denied request advances the cursor without charging. Both modes reject any successor at the maximum cursor.</p>
+</li>
+<li>
+<p>W1 consumes two F1 headers with a common cursor and then EOF. Emit the first distinguishing suffix in the order purchase, grant and purchase, limit and purchase, grant and limit and purchase. Skip candidates longer than the remaining cursor space. NONE asserts agreement for the remaining legal observation horizon. W1 emits no durable state.</p>
+</li>
+<li>
+<p>A positive one-byte read supplies that byte. A zero count means EOF. EOF within a record, illegal tags, wrong delimiters, noncanonical fields, u64 overflow and invalid event order exit 2. Failed reads and writes exit 1. A successful one-byte write transfers exactly that byte. No output prefix on either failure is authoritative. A host must discard any prefix even if it contains a complete approval. A killed or resource-exhausted child is a failed batch.</p>
+</li>
+<li>
+<p>G2 consumes an ordered stream for two host-authenticated members. A or B changes membership. X or Y charges the common budget. T regression fails. A denied request advances the cursor. See <a href="protocol.html#g2-shared-usd-budget">G2 rules</a>.</p>
+</li>
+</ul>
+<h2 id="what-the-compiler-checks">What the compiler checks</h2>
+<p><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/native/proofs/Guarantee.antt">Guarantee</a> pins the generated main-guarantee by reflexivity. AlwaysOfCalls Step confines all observed calls to one-byte stdin or stdout requests. On normal return, EndsOfCalls requires status ≤ 2 <strong>and</strong> <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/native/specs/Lib.antt">Session status calls</a> on the actual exchange log from the first read. may_panic is false. total is none. This is partial correctness. It gives no deadline, liveness or guarantee against resource exhaustion. The proof-enabled application has no unconfined paths. The execution-only reference adapter is outside the verdict.</p>
+<p><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/native/specs/Lib.antt">Session</a> dispatches W, D, G and the F1/NEW parser. The <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/native/channel/specs/Lib.antt">channel grammar</a> indexes operations by their before and after logs. Input relates a one-byte read to its returned byte, EOF or transport failure. Output relates a write of the specified byte to success or failure. literal and field stop on the first error. A successful Batch has an inductive Progress prefix starting at a valid header. Every advanced constructor requires an ordered event, the exact policy transition and a complete Announcement. The only zero exit is an EOF followed by successful checkpoint output. finishF, finishD and finishG also cover the first failing event or transfer. An error permits an already emitted prefix. The caller must reject it.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Replay connection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>turnF uses <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/formal/specs/Lib.antt">transact</a>. Legal events reduce to the same transitions and decision codes as replay. <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Lib.antt">reachable_restart</a> supplies bounds and equality after a modeled serialized cut.</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>turnD uses <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/native/specs/Model.antt">disclosure</a>. <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Gates.antt">Gate proofs</a> cover revocation and quota. <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/DisclosureCodec.antt">DisclosureCodec.restart</a> compares each prefix replay with continuing from the serialized tuple.</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>turnG uses <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/native/specs/Model.antt">group_step</a>. <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Group.antt">Group.sufficient</a> is indexed by a fixed group key. <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/GroupCodec.antt">GroupCodec.restart</a> requires a representable snapshot with the reached policy state. Cursor and authenticated provenance are host obligations.</td>
+</tr>
+<tr>
+<td>W1</td>
+<td>comparePair requires two F1 headers, equal cursor and EOF. Emit ties actual writes to the first positive gap with room for its events. The four alternatives are capacity, capacity after grant, effective spend after a cap edit and actual spend after grant and a cap edit. <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/formal/specs/Lib.antt">separates</a> and <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Lib.antt">edit_separates</a> cover the two purchase patterns, also after grant. The last branch requires all four implications in Quiet. finite_none then gives equal future decisions up to exhaustion.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-to-read-the-codec-claims">How to read the codec claims</h2>
+<p>The native contract is an operational grammar on ordered calls. <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Codec.antt">Codec</a>, <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Canonical.antt">Canonical</a> and the D1 and G2 codecs are functional byte-list models. Their inverse and exact-image proofs cover bounded legal states. The models validate by re-encoding. The executable enforces canonical spelling incrementally. Each proof is checked at its own interface. No theorem claims equality of arbitrary Linux executions, host databases or the Python wrapper with a pure function. In particular an error may stop before a malformed suffix is read. The Linux model and compiler front end remain trusted. WSL2 is tested, not formally modeled.</p>
+<h2 id="native-field-and-record-contracts">Native field and record contracts</h2>
+<p>The <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/native/channel/specs/Lib.antt">actual channel trace relations</a> index each step by its before and after syscall lists. Checked handles literal matches. Acc consumes a first digit and zero or more canonical extensions. A zero accumulator cannot extend. Number requires a delimiter on success and identifies the failing read on error, including overflow and leading zero. Callers use only space and LF. Place descends from 10^19 until the first significant place or one. Printed records one successful digit at a time. Decimal stops at zero place or a failed transfer. <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/native/proofs/Invariants.antt">Loop invariants</a> and <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/native/proofs/Lib.antt">proof terms</a> connect these to the implementations.</p>
+<p>thenWrite permits exactly a failed left writer or successful left followed by the right. Word and Report specify literal verdict letters, space, decimal cursor and LF. SaveF, SaveD and SaveG specify the checkpoint records. Grant and Priced cover individual W1 event writers. Their contracts are about actual calls. The caller still needs to choose the correct writer, supply the intended state and propagate failure. The modeled image theorem is separate from these operational contracts.</p>
+<h2 id="final-validation-additions">Final validation additions</h2>
+<ul>
+<li><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Lib.antt">F1</a> now has both finite_none and necessary. The minimal theorem constrains collisions in any exact deterministic account store on bounded inputs at a common cursor. <a href="minimality.html">Class counts</a> are derived by hand with executable checks.</li>
+<li><a href="workflow.html">Ordered workflow</a> has a separate Rattle verdict, <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/workflow/specs/Lib.antt">session model</a> and <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/workflow/proofs/Guarantee.antt">entry guarantee</a>. Caller identity and snapshot provenance remain trusted. Neither the workflow nor the experimental compact encodings replace the deployed research interface.</li>
+</ul>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/PROOF_MAP.md">Markdown on GitHub ↗</a><a href="validation.html">Next · Study design →</a></div>
+</main>
+<aside class="contents"><b>On this page</b><a class="h2" href="#trace-specification">Trace specification</a><a class="h2" href="#what-the-compiler-checks">What the compiler checks</a><a class="h2" href="#how-to-read-the-codec-claims">How to read the codec claims</a><a class="h2" href="#native-field-and-record-contracts">Native field and record contracts</a><a class="h2" href="#final-validation-additions">Final validation additions</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

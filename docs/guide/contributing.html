@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contributing · ForgetProof</title>
+<meta name="description" content="Prepare a regression case and choose the right checks for a contribution.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/contributing.html">
+<meta property="og:title" content="Contributing · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Prepare a regression case and choose the right checks for a contribution.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/contributing.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Contributing", "url": "https://manish0jha.github.io/forgetproof/guide/contributing.html", "description": "Prepare a regression case and choose the right checks for a contribution.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html" aria-current="page">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Reproduction &amp; project · 1 min read</div>
+
+<article><h1>Contributing to ForgetProof</h1>
+<p>Read the <a href="conduct.html">code of conduct</a> and <a href="security.html">security process</a>. Start from a clean branch off main. Reproduce the issue on fictional inputs and retain a failing example. Work from the checkout root. Run <code>python3 tools/validate.py --public</code> before and after the change.</p>
+<ul>
+<li>Application changes need a regression test and a clear description of checkpoint compatibility, errors and restart behavior. Keep the oracle independent.</li>
+<li>For native or contract changes use <a href="build.html#native-build">both builds</a>, inspect <a href="proof-map.html">proof scope</a>, rebuild the workflow, check assumptions and rerun semantic controls. Describe any change to the observer or trusted base explicitly.</li>
+<li>Research changes need seeds, denominators, baselines, invalid outputs and storage accounting. Keep historical data intact. Publish aggregate statistics only after review. Separate new inference from fixed-input rescoring.</li>
+<li>For site changes run the <a href="pages.html">browser checks</a> and inspect mobile and desktop captures.</li>
+</ul>
+<p>Submit a focused pull request with reproduction commands, revision, actual results and unavailable checks. Review the staged diff for local paths and generated files. Do not include model files, private logs, checkpoints from real systems or build outputs.</p>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/CONTRIBUTING.md">Markdown on GitHub ↗</a><a href="security.html">Next · Security reports →</a></div>
+</main>
+<aside class="contents"><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

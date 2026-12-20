@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Source map · ForgetProof</title>
+<meta name="description" content="Trace an event from the host through the parser, checkpoint and independent replay oracle.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/implementation.html">
+<meta property="og:title" content="Source map · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Trace an event from the host through the parser, checkpoint and independent replay oracle.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/implementation.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Source map", "url": "https://manish0jha.github.io/forgetproof/guide/implementation.html", "description": "Trace an event from the host through the parser, checkpoint and independent replay oracle.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html" aria-current="page">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Getting started · 1 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#current-repository-structure">Current repository structure</a><a class="h2" href="#input-and-output-contract">Input and output contract</a><a class="h2" href="#additional-components">Additional components</a></details>
+<article><h1>Source map</h1>
+<p>Read the <a href="protocol.html">protocol</a> and <a href="proof-map.html">proof map</a> together. The trusted host authenticates the caller and supplies ordered events. The native session emits decisions and a final state. The host rejects any failed batch, even after an approval prefix.</p>
+<h2 id="current-repository-structure">Current repository structure</h2>
+<pre><code class="language-text">applications/forgetproof/
+├── native.sh                Build the model, reference program or proof-enabled targets
+├── demo.sh                  Restart and corrupted-checkpoint demonstration
+├── formal/
+│   ├── src/lib.rt           Rattle purchase and one-event transition
+│   ├── specs/Lib.antt       Contracts, account model and restart theorem
+│   ├── proofs/Lib.antt      Rattle default tactic
+│   └── antt-project.json    Standalone model check
+├── native/
+│   ├── src/main.rt          Rattle parser, streaming fold and serializer
+│   ├── src/probes.rt        Generate distinguishing requests for two saved states
+│   ├── channel/             Standard I/O adapter for the proof-enabled build
+│   ├── reference/           Minimal language items and Linux I/O for stage 0
+│   └── check.py             Black-box process and restart tests
+├── fixtures/                Equivalent JSON and native input examples
+├── tests/                   Python reference tests
+├── events.py                Validated Python events
+├── compact.py               Python state fold and JSON snapshots
+├── compare.py               Full replay and shortest counterexample search
+├── __main__.py              Python demonstration
+└── RESULTS.md               Evidence, limitations and remaining work
+</code></pre>
+<h2 id="input-and-output-contract">Input and output contract</h2>
+<p><code>compact(events)</code> returns <code>policy_version</code>, <code>last_sequence</code>, <code>limit_cents</code>, <code>spent_cents</code> and <code>auto_enabled</code>. <code>step(state, event)</code> returns a decision and new state. <code>distinguish(history, snapshot, alphabet, depth)</code> returns a shortest decision mismatch or a search bound.</p>
+<h2 id="additional-components">Additional components</h2>
+<ul>
+<li><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/engine.py">Engine</a> frames child processes. <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/guard.py">Guard</a> and <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/authority.py">authority</a> are distinct host-side recovery experiments.</li>
+<li><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/native/src/disclosure.rt">Disclosure</a> and <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/native/src/group.rt">shared budgets</a> extend the native parser. The <a href="workflow.html">workflow</a> has a separate byte protocol and executable.</li>
+<li><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/session_oracle.py">Session oracle</a> decodes test streams independently. <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/challenge.py">Challenge</a> resums approved invoices for the paired study.</li>
+<li>The <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/visual/server.py">local viewer</a> runs native code. The <a href="../index.html">static site</a> illustrates selected transitions in JavaScript.</li>
+</ul>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/IMPLEMENTATION.md">Markdown on GitHub ↗</a><a href="windows.html">Next · Windows &amp; WSL2 →</a></div>
+</main>
+<aside class="contents"><b>On this page</b><a class="h2" href="#current-repository-structure">Current repository structure</a><a class="h2" href="#input-and-output-contract">Input and output contract</a><a class="h2" href="#additional-components">Additional components</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

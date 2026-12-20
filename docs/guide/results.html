@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Historical results · ForgetProof</title>
+<meta name="description" content="Trace earlier milestones and distinguish their measurements from current contracts.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/results.html">
+<meta property="og:title" content="Historical results · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Trace earlier milestones and distinguish their measurements from current contracts.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/results.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Historical results", "url": "https://manish0jha.github.io/forgetproof/guide/results.html", "description": "Trace earlier milestones and distinguish their measurements from current contracts.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html" aria-current="page">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Reproduction &amp; project · 12 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#early-reference-measurements">Early reference measurements</a><a class="h2" href="#native-results">Native results</a><a class="h3" href="#memory-and-build-boundary">Memory and build boundary</a><a class="h3" href="#mathematical-checks">Mathematical checks</a><a class="h2" href="#desktop-evidence-2026-12-19">Desktop evidence, 2026-12-19</a><a class="h3" href="#finite-horizons">Finite horizons</a><a class="h3" href="#canonical-f1-acceptance-and-interrupted-writes">Canonical F1 acceptance and interrupted writes</a><a class="h3" href="#compiler-bootstrap-completed">Compiler bootstrap completed</a><a class="h3" href="#desktop-proof-enabled-build">Desktop proof-enabled build</a><a class="h3" href="#strengthened-contracts-and-final-replication">Strengthened contracts and final replication</a><a class="h3" href="#independent-disclosure-replay-and-sdk-interoperability">Independent disclosure replay and SDK interoperability</a><a class="h3" href="#preview-io-confinement">Preview I/O confinement</a><a class="h2" href="#session-verdict">Session verdict</a></details>
+<article><h1>ForgetProof results</h1>
+<blockquote>
+<p>Historical record. Use <a href="application.html">current instructions</a>, <a href="progress.html">the acceptance table</a> and <a href="proof-map.html">the verified trace contract</a> for this preview.</p>
+</blockquote>
+<p><a href="application.html">Quick start and stream format</a> · <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/formal/src/lib.rt">Policy</a> · <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/native/src/main.rt">Command-line program</a> · <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/formal/specs/Lib.antt">AnTT</a> · <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/native/check.py">Native tests</a></p>
+<p>The first implementation was a Python prototype. The compiler sources match the import of <code>anthropics/rattle</code> at <code>3237c1496</code>. The application runs as a native Rattle executable. The desktop proof-enabled build passed. See the desktop evidence below for scope and remaining gaps.</p>
+<h2 id="early-reference-measurements">Early reference measurements</h2>
+<p>These research changes extended the initial F1 prototype. Follow the <a href="windows.html">WSL2 guide</a> for the current setup. The cloud reference run used the pinned AnTT release tools, two jobs and a fresh work directory. <code>applications/forgetproof/native.sh reference</code> passed 5 Python tests, 10 native tests, 8 host tests and the demo. That reference executable was 90,112 bytes. The size and timing measurements later in this document describe the earlier F1-only build.</p>
+<ul>
+<li>Both AnTT kernels accepted the original 38 declarations and 39 additional <a href="https://github.com/Manish0Jha/forgetproof/tree/main/applications/forgetproof/research/theory/src">research declarations</a>, with no holes and the native natural-number extension. <code>all_futures</code> shows that matching effective capacity, raw headroom, effective spend and actual spend suffices for equal decisions over any finite legal continuation. The executable has a finite sequence counter.</li>
+<li><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Codec.antt">Codec</a> proves an F1 decimal round trip for encoded 64-bit fields and connects it to modeled replay in <code>serialized_restart</code>. Decoding is defined on the encoder's output. A proof for the actual byte parser and malformed inputs remains open.</li>
+<li><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Gates.antt">Gates</a> proves that withdrawing either D1 permission blocks releases after any sequence without a regrant of that permission. The <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/native/check_host.py">executable tests</a> check all 15 restart points in the 14-event fixture, boundary amounts, rejected edits, token integrity, stale or substituted state and simultaneous writers. The host and storage assumptions are described in the <a href="operations.html#recovery-retention-and-threats">README</a>.</li>
+<li>The <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/mir.py">MIR extractor</a> translates the emitted Stage 0 scalar policy into 34 return-path and nine arithmetic obligations. Both kernels accepted all 43. Inspect <code>.build/PolicyPaths.antt</code> after a reference run. The <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/mutations.py">negative controls</a> changed the revoke tag and the exact-balance comparison. AnTT refused the corresponding claims and the extractor rejected an unsupported instruction. The translator, its treatment of the purchase call and its correspondence to MIR semantics are trusted. Coverage is limited to <code>purchase</code>, <code>step</code>, <code>capacity</code> and <code>gap</code>, excluding the D1 driver, I/O, borrow checking and generated machine code.</li>
+</ul>
+<p>For current commands use the <a href="build.html">standalone build</a>. The following measurements predate the final session contract.</p>
+<h2 id="native-results">Native results</h2>
+<p>The <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/formal/src/lib.rt">Rattle engine</a> and <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/native/src/main.rt">streaming main</a> handle event ordering, authorization, limit changes, spending, checkpoint parsing and serialization. The program makes one pass with a fixed number of integer fields. No Python code runs in the executable. The Python replay oracle recomputes spending independently.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Observed result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fresh process with only the saved state and future requests</td>
+<td>Denied requests 6 and 8 through a limit increase. Authorized 10 after regrant. Denied 11 at the cap. All outputs matched uninterrupted replay.</td>
+</tr>
+<tr>
+<td>Flip permission in the saved state</td>
+<td>Request 6 changed from denied to allowed. The diagnostic generated a one-cent witness.</td>
+</tr>
+<tr>
+<td>Preserve headroom but erase spending</td>
+<td>A grant, a limit of one cent and a one-cent purchase distinguish the two states.</td>
+</tr>
+<tr>
+<td>All four-event histories over grant, revoke, limit 2 and buy 1</td>
+<td>256 histories × 5 restart boundaries. All 1,280 checks matched replay, including the final state.</td>
+</tr>
+<tr>
+<td>Counterexample search</td>
+<td>Among 324 ordered pairs of small states, 94 required one event, 172 required two and 24 required three. The remaining 34 had no witness in the bounded search. Every reported witness replayed to opposite purchase decisions.</td>
+</tr>
+<tr>
+<td>Limit changes and representational limits</td>
+<td>Passed lowering below past spend, restoring, exact-cap approval, denied addition beyond 64 bits and exhaustion of the sequence counter.</td>
+</tr>
+<tr>
+<td>Error paths</td>
+<td>Rejected malformed, truncated, duplicate, out-of-sequence and overflowing records, illegal amounts and unsupported versions. Failed writes to <code>/dev/full</code> returned exit 1.</td>
+</tr>
+<tr>
+<td>Long streams</td>
+<td>Replayed a 1,000-event stream with seed 712 at six cut points. A separate five-event fixture extended by 995 denied requests used 9,899 input bytes and a 24-byte checkpoint. This comparison excludes emitted decisions and audit storage.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The independent breadth-first search ranges over all capacities and spent amounts 0 through 2, both permissions, limit edits 0 through 3, purchases 1 through 3, grants and revocations, to depth three. Its counts characterize this test domain.</p>
+<h3 id="memory-and-build-boundary">Memory and build boundary</h3>
+<p>The machine had a 16 GiB cgroup memory limit, no swap and four CPUs worth of quota. Rattle's <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/reference/stage0/README.md">reference compiler</a> can emit x86-64 machine code without a self-hosted compiler. It documents a 17 GB step to resolve <code>std</code> regardless of per-job settings. We avoid that step by supplying <a href="https://github.com/Manish0Jha/forgetproof/tree/main/applications/forgetproof/native/reference">minimal language items and a one-byte Linux adapter</a>. The adapter uses two raw system calls. The standard build instead uses <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/native/channel/src/lib.rt">std::io</a>. Both paths compile the same policy, parser, checkpoint writer, and diagnostics.</p>
+<p>With the two pinned release AnTT tools already built, a clean two-job reference build including all 5 Python and 10 native tests took 118 seconds. Summing resident sizes across the build process group every 200 ms gave a sampled peak of 1,269,141,504 bytes (about 1.18 GiB). This excludes Cargo compilation of AnTT and is a measurement for this run only. A separate run with a different cache produced the same 77,824-byte executable.</p>
+<p>Stage 0 requires <code>--unproved</code>. It checks the bootstrap backend theorem, then emits code without checking the application contracts or borrows. The build fails if any item is skipped or any function is left as a stub. The execution test checks actual output. Use the native reference build for local experiments on synthetic input only.</p>
+<h3 id="mathematical-checks">Mathematical checks</h3>
+<pre><code class="language-sh">applications/forgetproof/native.sh model
+antt check --no-cache -j 2 applications/forgetproof/formal/specs
+</code></pre>
+<p>The second command assumes the pinned release <code>antt</code> on PATH. AnTT accepted all 38 declarations in the same <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/formal/specs/Lib.antt">specification</a> used by the policy contracts. A fresh elaboration and both kernels passed, with 3,707 items including imports, zero holes, the native natural-number extension and no added axioms.</p>
+<ul>
+<li><code>same_decisions</code> proves equality of replay and incremental decisions by induction on a finite continuation.</li>
+<li><code>accepted_event</code>, <code>wrong_cursor</code> and <code>restart</code> connect the modeled transaction interface to that history model. For valid future events numbered consecutively from a restored cursor, <code>restart</code> gives both the replayed decisions and the final state.</li>
+<li><code>room</code> and <code>fits</code> establish the overflow-safe spending test and bound a successful addition by the cap.</li>
+<li><code>separates</code> and <code>smallest</code> show that for unequal effective capacities the smaller capacity plus one is a distinguishing purchase and all smaller positive purchases agree. The multi-event search was cross-checked by execution.</li>
+</ul>
+<p>Three deliberate edits to a disposable copy failed. Re-enabling purchases on revocation broke <code>revoked</code>. Changing the revoke tag from 82 to 84 broke <code>accepted_event</code>. Requiring a strict inequality at the balance boundary broke <code>room</code>.</p>
+<h2 id="desktop-evidence-2026-12-19">Desktop evidence, 2026-12-19</h2>
+<p>Ubuntu WSL2 kernel 6.6.87.1, Python 3.12.3, 20 logical CPUs, 47 GiB RAM. The upstream machine model assumes Linux 6.18 behavior. Compatibility of this guest with that model remains an assumption.</p>
+<p>In the first desktop run the wrapper's reference action finished in about 21 minutes including 17m34s of Cargo work. Both kernels accepted 38 policy, 39 research and 43 translated declarations. Both semantic mutations failed as intended. The 5 Python, 10 native and 8 host tests and demo passed. Stage 0 SHA-256 was cfa31e424273d49a68bf6b1c8d9a2d17d67eb2706143209eb4a1acb615d8941a. The chained bootstrap began at 09:38:09 PST.</p>
+<h3 id="finite-horizons">Finite horizons</h3>
+<p>The expanded <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Lib.antt">theory</a> passed a fresh two-kernel check with 47 research declarations and 5,564 items including imports. Reproduce with the model action above. For legal F1 histories whose combined length fits u64, reachable_restart derives the cursor and field bounds from history. exhausted rejects every representable next sequence at the maximum. finite_none proves equal decision streams if every probe that fits in the remaining horizon has zero gap. No probe is required for zero remaining events. One needs equal capacity, two also need equal raw headroom and effective spend, and three additionally need equal spend. These are sufficient conditions in the model. The connection to W1 output is tested.</p>
+<p>The expanded check_host module passed 10 tests on the reference binary. These include three pairs at four horizons, strict prefixes of maximal F1 and D1 checkpoints and invalid successors at exhaustion. This does not establish parser correctness for arbitrary bytes.</p>
+<h3 id="canonical-f1-acceptance-and-interrupted-writes">Canonical F1 acceptance and interrupted writes</h3>
+<p>The <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Canonical.antt">canonical validator</a> compares the original bytes to the encoding of the decoded tuple after range and empty-cursor checks. sound establishes that every accepted input equals that encoding and passes the field checks. complete accepts the encoding of every allowed tuple. Both kernels checked all 54 research declarations (5,582 items including imports) using a fresh cache. This abstract validator can scan unbounded naturals. It has a different algorithm from the streaming parser.</p>
+<p>All 16 host tests passed on the reference executable. Each of 3,060 single-byte replacements of the LF-terminated F1 5 40 9 0 agreed with the independent host framing validator, including valid edits. A child-only file size limit interrupted output at each of 21 positions in an approval and checkpoint response. Every attempt returned exit 1 and the exact output prefix. This is Linux fault injection with SIGXFSZ ignored. It covers one response and assumes that callers discard partial output.</p>
+<h3 id="compiler-bootstrap-completed">Compiler bootstrap completed</h3>
+<p>The desktop build from the bootstrap milestone ran from 09:38 to 13:27 PST including the cat smoke test. Stages 4 and 5 matched byte for byte. The wrapper recorded compiler SHA-256 f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0 and toolchain source ID 26714e60ec36d293313168bbd0eb48dbaf67f7147762a81d00396f30463e40a7. The 59-action cat build ran successfully. One-minute guest samples through the smoke test showed a minimum of 32,342 MiB available and no swap usage. These are whole-guest samples, not process peaks.</p>
+<p>The idle Bazel server retained descriptor 9 on the desktop lock after cat exited. No verify log appeared. Confirmed the sole holder with fuser and /proc, then used Bazel shutdown in the rattle workspace. The wrapper now keeps the lock itself and closes that descriptor for the smoke test and verified child. The installed compiler can be reused.</p>
+<h3 id="desktop-proof-enabled-build">Desktop proof-enabled build</h3>
+<p>After bootstrap the desktop verify action checked the recorded compiler source and hash and built //formal:policy and //native:forgetproof in 75 actions. The policy and application theorem files were nonempty. The published binary matched native/forgetproof.verdict byte for byte. There was no reported axiom or .verdict.axioms file. The executable SHA-256 was e1a869ef34eb4a0fc72e72d40d0136a8dc9f69639e1274491e901ec94577549b. All 5 Python, 10 native and 16 host tests and the demo passed. Benchmark metrics matched Stage 0. This supersedes the cloud build failure.</p>
+<p>The next revision adds total functions for continuation digit validation, decimal digit output and the D1 transition. During development the first native build stopped at missing bindings after a misplaced edit. Restoring the parser block exposed an untyped AnTT tuple, which was annotated. The standalone D1 lemmas needed the path equality refl import. No proof settings or existing obligations were relaxed.</p>
+<p>To reproduce the compiler-level negative control after desktop verification, run <code>python3 -B applications/forgetproof/research/verdict_control.py</code>. In a temporary package the unchanged policy proved. Replacing the exact-balance comparison with strict inequality failed purchase-returns with a counterexample. The compiler's example uses zero cents, which the helper accepts but the stream rejects. A legal one-cent purchase at a one-cent enabled limit with zero spent exposes the same defect.</p>
+<h3 id="strengthened-contracts-and-final-replication">Strengthened contracts and final replication</h3>
+<p>The reference and verify actions each passed 5 Python, 10 native and 16 host tests plus the demo after the contract changes. The two Stage 0 semantic mutations were rejected. The native verdict matched the installed proof-enabled executable (87,864 bytes) byte for byte, with no reported additional axioms. The lock was free after verify.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Executable</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reference</td>
+<td>abb57e58c87ae9dc366a794bf88318280049719c6b763432611c3d05afe9b8ac</td>
+</tr>
+<tr>
+<td>Proof-enabled</td>
+<td>2498eaa8a424511519ca06349963c1c0d8cd867c00e5e2efb228b0549d8cffd6</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both AnTT kernels accepted the 38 policy declarations, the expanded 66 research declarations (5,615 items with imports) and 43 translated MIR obligations. The research project imports the <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/native/specs/Lib.antt">native contract definitions</a> directly. <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Codec.antt">strict_field</a> uses the continuation digit contract to prove exact parsing of an encoded u64 field followed by a space and arbitrary tail. <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Gates.antt">send_contract and denied_after_withdrawal</a> connect the D1 transition contract to the gate model for positive requests. The compiler checks the native implementations against these contracts. It also checks the output digit calculation at a positive place. Its proof of the policy step covers wrong sequence numbers and successful updates under the formal contract.</p>
+<p>The result still relies on correct orchestration of the unconfined read and write loops. The checks above establish neither a whole-stream I/O theorem nor formal verification of the Python host, MCP client or storage layer. See <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md">the upstream trust boundary</a> and <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/refinement/README.md#limits">backend limits</a>.</p>
+<h3 id="independent-disclosure-replay-and-sdk-interoperability">Independent disclosure replay and SDK interoperability</h3>
+<p>From the repository root, with the verified binary installed, run</p>
+<pre><code class="language-bash">python3 -B -m applications.forgetproof.research.disclosure_check applications/forgetproof/.build/forgetproof-verified
+</code></pre>
+<p>The <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/disclosure_check.py">independent D1 oracle</a> searches history backwards for each permission and quota and sums approved requests. It starts with both permissions granted and a quota of two, then enumerates four more events over eight choices. The verified binary agreed on all 4,096 histories, with 1,883 approvals and 2,213 denials across the histories. All 32,768 cuts agreed on decisions and final checkpoints. The checker memoizes identical native inputs, so cuts are comparisons rather than counts of distinct processes.</p>
+<p>With the optional Python package mcp==1.30.0 in an isolated environment, run <code>python -B applications/forgetproof/research/sdk_check.py</code> from the root. The official SDK negotiated 2025-11-25 over stdio, listed exactly one tool, obtained ALLOW 4, disconnected and obtained DENY 6 on a fresh connection after the host cancelled delegation. The test used the verified binary. No network transport, external model or real disclosure was involved.</p>
+<h3 id="preview-io-confinement">Preview I/O confinement</h3>
+<p>The prior unconfined entry point was replaced with a checked panic-free contract. See <a href="proof-map.html">the proof map</a> for exactly what it says. Both builds passed 31 tests. The published binary equaled the verdict. The compiler rejected a strict boundary mutation that preserved zero cents, an EOF-to-error change and a successful-write-to-failure change on the respective return goals. The early attempt to confine only the channel failed because unconfined callers cannot invoke a function with I/O clauses. Propagating the contract through every caller fixed that error.</p>
+<h2 id="session-verdict">Session verdict</h2>
+<p>The session verdict milestone supersedes the earlier unconfined-entry assessment. Use <a href="proof-map.html">the proof map</a> for trace semantics. No application axiom list is requested by the Bazel target, so the non-foreign verdict rule emits no extra axiom report. No proof-enabled source has an unconfined path. The execution-only Stage 0 adapters remain outside that claim.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bootstrap compiler</td>
+<td>f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0</td>
+</tr>
+<tr>
+<td>Stage 0 program</td>
+<td>31a7993cc149cd1d91c547451953c301a1d1dc727b04761b34c2b14c4e63c4e4</td>
+</tr>
+<tr>
+<td>Native theorem</td>
+<td>c86a2445adb3a06eeaa625cbb515520bba03c46fe7abe5a23cea71648a3f1615</td>
+</tr>
+<tr>
+<td>Executable and verdict</td>
+<td>83ce66ef7d7d68840407d7537874434e5a442600683f87b858865c54f242a1ce</td>
+</tr>
+</tbody>
+</table></div>
+<p>The execution suite passed all 24 named steps. Each mode passed 31 regression tests. Both AnTT kernels accepted 38 policy declarations, 110 research declarations and 43 translated obligations. <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/verdict_control.py">Six compiler controls</a> reject a strict exact-balance comparison, wrong W1 dispatch byte, inverted delimiter result, ALLOX, incorrect EOF and suppressed successful write. The independent Stage 0 mutation checks also passed. The host discarded partial results in regression tests.</p>
+<p>Wire checks per mode with seed 24019 covered 1,751 headers, 90 replayed witnesses, 70 NONE results and 480 invalid W1 cases. Disclosure replay covered 32,768 cuts. G2 added 364 cuts per mode. Six authority and group tests passed. The official SDK and recorded local agent calls passed. Original replay, both local study rescoring runs, paired aggregate metrics and the long stream matched the deterministic baselines. The browser passed at 375 and 1280 pixels. A fresh extraction verified the source manifest and pinned binary and ran the shell demo. Timings in the initial reports are historical measurements. Repeat runs compare deterministic fields separately.</p>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/RESULTS.md">Markdown on GitHub ↗</a><a href="release.html">Next · Release checklist →</a></div>
+</main>
+<aside class="contents"><b>On this page</b><a class="h2" href="#early-reference-measurements">Early reference measurements</a><a class="h2" href="#native-results">Native results</a><a class="h3" href="#memory-and-build-boundary">Memory and build boundary</a><a class="h3" href="#mathematical-checks">Mathematical checks</a><a class="h2" href="#desktop-evidence-2026-12-19">Desktop evidence, 2026-12-19</a><a class="h3" href="#finite-horizons">Finite horizons</a><a class="h3" href="#canonical-f1-acceptance-and-interrupted-writes">Canonical F1 acceptance and interrupted writes</a><a class="h3" href="#compiler-bootstrap-completed">Compiler bootstrap completed</a><a class="h3" href="#desktop-proof-enabled-build">Desktop proof-enabled build</a><a class="h3" href="#strengthened-contracts-and-final-replication">Strengthened contracts and final replication</a><a class="h3" href="#independent-disclosure-replay-and-sdk-interoperability">Independent disclosure replay and SDK interoperability</a><a class="h3" href="#preview-io-confinement">Preview I/O confinement</a><a class="h2" href="#session-verdict">Session verdict</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>

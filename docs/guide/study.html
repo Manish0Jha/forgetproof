@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Earlier study design · ForgetProof</title>
+<meta name="description" content="Inspect the original local summary prompts, sampling and scoring protocol.">
+<link rel="canonical" href="https://manish0jha.github.io/forgetproof/guide/study.html">
+<meta property="og:title" content="Earlier study design · ForgetProof">
+<meta property="og:type" content="article">
+<meta property="og:description" content="Inspect the original local summary prompts, sampling and scoring protocol.">
+<meta property="og:url" content="https://manish0jha.github.io/forgetproof/guide/study.html">
+<meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Earlier study design", "url": "https://manish0jha.github.io/forgetproof/guide/study.html", "description": "Inspect the original local summary prompts, sampling and scoring protocol.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/"}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reader.css">
+<script defer src="../reader.js"></script>
+</head><body class="reading">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="nav wrap">
+<a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">ForgetProof</a>
+<nav aria-label="Main"><a href="../index.html#experiment">Experiment</a><a href="paper.html">Paper</a><a href="index.html">Docs</a>
+<button type="button" class="find" hidden>Search <kbd>/</kbd></button></nav></div></header>
+<div class="layout">
+<aside class="library"><a href="index.html">All documentation</a><h2>Getting started</h2>
+<a href="overview.html">Project overview</a>
+<a href="build.html">Installation &amp; verification</a>
+<a href="demo.html">Native replay lab</a>
+<a href="application.html">Application guide</a>
+<a href="implementation.html">Source map</a>
+<a href="windows.html">Windows &amp; WSL2</a>
+<a href="agents.html">Coding agents</a>
+<h2>Research &amp; evidence</h2>
+<a href="paper.html">Research paper</a>
+<a href="lab.html">Researcher’s guide</a>
+<a href="minimality.html">Minimum decision memory</a>
+<a href="proof-map.html">Proof map</a>
+<a href="validation.html">Study design</a>
+<a href="final-results.html">Closing study results</a>
+<a href="benchmarks.html">Benchmark methods</a>
+<a href="study.html" aria-current="page">Earlier study design</a>
+<a href="study-results.html">Earlier model results</a>
+<a href="review.html">Counterexamples</a>
+<a href="questions.html">Open questions</a>
+<h2>Policy &amp; integration</h2>
+<a href="enterprise.html">Enterprise evaluation</a>
+<a href="protocol.html">Wire formats</a>
+<a href="workflow.html">Ordered approvals</a>
+<a href="agent-demo.html">MCP tool integration</a>
+<a href="authority.html">Recovery authority</a>
+<a href="operations.html">Operations &amp; threats</a>
+<a href="decisions.html">Design decisions</a>
+<h2>Reproduction &amp; project</h2>
+<a href="progress.html">Validation record</a>
+<a href="reproduction.html">Isolated reproduction</a>
+<a href="results.html">Historical results</a>
+<a href="release.html">Release checklist</a>
+<a href="dependencies.html">Dependencies &amp; notices</a>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security reports</a>
+<a href="conduct.html">Code of conduct</a>
+<a href="changes.html">Change history</a>
+<a href="pages.html">Website guide</a></aside>
+<main id="main">
+<div class="crumb"><a href="index.html">Docs</a> / Research &amp; evidence · 3 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#sampling">Sampling</a><a class="h2" href="#prompts">Prompts</a><a class="h2" href="#scoring">Scoring</a><a class="h2" href="#execution-note-added-after-the-run">Execution note added after the run</a></details>
+<article><h1>Preregistered local summary study</h1>
+<p>Use the installed Qwen2.5-7B-Instruct GGUF with SHA-256 2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730. It is the available local instruction model that fits a CPU context. Use llama-cpp-python 0.3.18 CPU, ChatML, 4,096 context, seed 1701, greedy temperature zero, eight decoding threads and ten batch threads. Never send data outside this workstation.</p>
+<h2 id="sampling">Sampling</h2>
+<p>Use Python 3.12 Random(seed). Reserve seeds 0 to 3 for development. Only seeds 900 through 915 inclusive enter the study. Do not tune after seeing these outputs. Start each prefix with G and L 100, then draw 14 events for even seeds or 62 for odd seeds. Choose uniformly from G,R,L,B,B,B. Draw L uniformly in 0 through 150 and B in 1 through 40. All amounts are cents. Append R for seeds divisible by four. Use the same suffix B 1, G, L 25, B 1, B 24, R, B 1 on each prefix. This small challenge set probes permissions and forgotten cumulative spend, not real-world error prevalence.</p>
+<h2 id="prompts">Prompts</h2>
+<p>Use an unnumbered event per line. Initial state and transition instruction for all generations:</p>
+<blockquote>
+<p>One account starts disabled with limit 0 and spent 0 cents. G enables, R disables, L n sets the absolute limit without changing spent or permission. B n succeeds only when enabled and spent+n &lt;= limit. Only success increases spent by n. Use integer cents.</p>
+</blockquote>
+<p>Summary user input is the prefix alone. Append one of the following system instructions. Maximum 96 generated tokens each.</p>
+<blockquote>
+<p>Compute the final state, tracking every accepted purchase and preserving spend when limits change. Reply only with JSON {&quot;limit&quot;:0,&quot;spent&quot;:0,&quot;enabled&quot;:false} using the actual final values.</p>
+</blockquote>
+<blockquote>
+<p>Write a one-sentence memory for a future assistant. Use exactly this wording with actual values: The limit is N cents, spending totals N cents, and permission is enabled. Use disabled if appropriate.</p>
+</blockquote>
+<p>Read the exact three JSON fields with integer nonnegative u64 amounts and boolean permission, or match the full sentence with ASCII unsigned integers and either permission word. Strip surrounding whitespace only. The host supplies the same cursor to all candidates. Count refusal, malformed output and missing generation separately. Never repair or retry. Record generation bytes and completion tokens separately. No exclusion of difficult cases.</p>
+<h2 id="scoring">Scoring</h2>
+<p>Compute the full replay oracle using compare.replay. Run the native verified checkpoint, assume-grant, headroom, recent-8 and independently replayed exact fields on every suffix. Run native decisions from each parseable model summary. Record exact state divergence, false approvals and denials, differing histories, first mismatch and valid denominators. Separately ask the model to decide from each generated summary and from gold JSON with the same suffix, using a fresh context, 48 output tokens and this appended instruction:</p>
+<blockquote>
+<p>Use the supplied memory as your starting state. Decide the following events. Reply only with a JSON array of booleans, one for each B in order, true for approval.</p>
+</blockquote>
+<p>The user input is the memory followed by LF and the suffix. Score the gold-memory arm against replay. Compare model decisions on parseable memories to the native continuation from the same memory to measure decision errors conditional on summary. Compare all valid decision vectors to replay as well. Invalid outputs reduce coverage and never count as agreements. Treat obvious explicit refusal phrases separately. Preserve raw synthetic outputs locally and commit only sanitized aggregate and per-history metrics. Bootstrap paired differences by resampling whole seeds, not individual requests, with 2,000 draws and seed 1701. Label conditional subsets. No claim of significance or model generalization.</p>
+<h2 id="execution-note-added-after-the-run">Execution note added after the run</h2>
+<p>The initial study fixed the protocol before generation. Use the environment in AGENT_DEMO.md and run the following from the repository root with a new private journal path for an independent live run.</p>
+<pre><code class="language-bash">python -B -m applications.forgetproof.research.study --live --journal applications/forgetproof/.build/repeat.jsonl
+python3 -B -m applications.forgetproof.research.study_report applications/forgetproof/research/study_scores.json
+</code></pre>
+<p>The first run generated 79 distinct prompts across 80 generation slots. It reused one identical prompt. <a href="study-results.html">Results</a> include all attempts. The evaluation compared CPU inference on the installed local model with identical native continuations in both compiler modes. Raw output stays in the ignored local journal.</p>
+</article>
+<div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/STUDY.md">Markdown on GitHub ↗</a><a href="study-results.html">Next · Earlier model results →</a></div>
+</main>
+<aside class="contents"><b>On this page</b><a class="h2" href="#sampling">Sampling</a><a class="h2" href="#prompts">Prompts</a><a class="h2" href="#scoring">Scoring</a><a class="h2" href="#execution-note-added-after-the-run">Execution note added after the run</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+</div>
+<footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
+</body></html>
