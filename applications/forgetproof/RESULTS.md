@@ -6,29 +6,16 @@
 
 The first implementation was a Python prototype. The compiler sources match the import of `anthropics/rattle` at `3237c1496`. The application runs as a native Rattle executable. The desktop proof-enabled build passed. See the desktop evidence below for scope and remaining gaps.
 
-## Earlier cloud handoff and research checks
+## Early reference measurements
 
-These research changes extended the initial F1 prototype. Follow the [WSL2 guide](desktop/README.md) for the current setup. The cloud reference run used the pinned AnTT release tools, two jobs and a fresh work directory. `applications/forgetproof/native.sh reference` passed 5 Python tests, 10 native tests, 8 host tests and the demo. The current reference executable is 90,112 bytes. The size and timing measurements later in this document describe the earlier F1-only build.
+These research changes extended the initial F1 prototype. Follow the [WSL2 guide](desktop/README.md) for the current setup. The cloud reference run used the pinned AnTT release tools, two jobs and a fresh work directory. `applications/forgetproof/native.sh reference` passed 5 Python tests, 10 native tests, 8 host tests and the demo. That reference executable was 90,112 bytes. The size and timing measurements later in this document describe the earlier F1-only build.
 
 - Both AnTT kernels accepted the original 38 declarations and 39 additional [research declarations](research/theory/src/), with no holes and the native natural-number extension. `all_futures` shows that matching effective capacity, raw headroom, effective spend and actual spend suffices for equal decisions over any finite legal continuation. The executable has a finite sequence counter.
 - [Codec](research/theory/src/Codec.antt) proves an F1 decimal round trip for encoded 64-bit fields and connects it to modeled replay in `serialized_restart`. Decoding is defined on the encoder's output. A proof for the actual byte parser and malformed inputs remains open.
 - [Gates](research/theory/src/Gates.antt) proves that withdrawing either D1 permission blocks releases after any sequence without a regrant of that permission. The [executable tests](native/check_host.py) check all 15 restart points in the 14-event fixture, boundary amounts, rejected edits, token integrity, stale or substituted state and simultaneous writers. The host and storage assumptions are described in the [README](OPERATIONS.md#recovery-retention-and-threats).
 - The [MIR extractor](research/mir.py) translates the emitted Stage 0 scalar policy into 34 return-path and nine arithmetic obligations. Both kernels accepted all 43. Inspect `.build/PolicyPaths.antt` after a reference run. The [negative controls](research/mutations.py) changed the revoke tag and the exact-balance comparison. AnTT refused the corresponding claims and the extractor rejected an unsupported instruction. The translator, its treatment of the purchase call and its correspondence to MIR semantics are trusted. Coverage is limited to `purchase`, `step`, `capacity` and `gap`, excluding the D1 driver, I/O, borrow checking and generated machine code.
 
-## Run the experiment
-
-From the repository root on an x86-64 Linux system, use Python 3.11+, Bash, GNU utilities and the Rust toolchain pinned in [antt](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/rust-toolchain.toml).
-
-```sh
-applications/forgetproof/native.sh reference
-applications/forgetproof/demo.sh
-```
-
-On the first run the script uses `cargo build --locked --release -j 2 -p antt -p antt-core` in `antt/`. To reuse a trusted build of both tools from this exact revision, set `ANTT` and `ANTT_CORE` to their absolute executable paths. The build uses a fresh AnTT cache and a new work directory. It installs the tested executable under `.build/forgetproof-reference`. You can rerun the native tests independently.
-
-```sh
-python3 -B -m applications.forgetproof.native.check applications/forgetproof/.build/forgetproof-reference -v
-```
+For current commands use the [standalone build](../../BUILD.md). The following measurements predate the final session contract.
 
 ## Native results
 
@@ -70,40 +57,6 @@ The second command assumes the pinned release `antt` on PATH. AnTT accepted all 
 - `separates` and `smallest` show that for unequal effective capacities the smaller capacity plus one is a distinguishing purchase and all smaller positive purchases agree. The multi-event search was cross-checked by execution.
 
 Three deliberate edits to a disposable copy failed. Re-enabling purchases on revocation broke `revoked`. Changing the revoke tag from 82 to 84 broke `accepted_event`. Requiring a strict inequality at the balance boundary broke `room`.
-
-### Earlier cloud verification attempt
-
-Bazel 9.3.1 analyzed both targets with `bazel build --nobuild --jobs=2 //native:forgetproof //formal:policy` from this folder. The ordinary build stopped at the missing input `@@rattle+//:build/rattle`. That earlier run obtained no Rattle verdict. The AnTT checks leave the implementation, machine-level behavior, I/O and textual serialization outside their scope. The current top-level I/O entry point is unconfined. Even a successful regular build would still need an explicit I/O claim for a proof of the complete byte stream.
-
-To run the normal compiler, build it once from the [same checkout](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md#building-from-source) on a trusted x86-64 Linux host with at least 32 GiB, or reuse that exact trusted compiler binary at `rattle/build/rattle`. The repo estimates four to six hours for a bootstrap on 12 cores. With rustup, gcc and Bazelisk installed, from the repository root run
-
-```sh
-(cd antt && rustup target add x86_64-unknown-linux-musl)
-(cd rattle && ./bootstrap.sh)
-applications/forgetproof/native.sh verified
-```
-
-The verified path requires the normal Bazel build to pass before running the same behavioral suite. It does not fall back to the reference build. To inspect any remaining obligations, run `bazel run //formal:policy.dev` and `bazel run //native:forgetproof.dev` from this folder. Next, connect the modeled serialization round trip to the implementation and state a whole-program I/O claim covering success, invalid input and partial writes. Review [the trusted base](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md) before interpreting a verdict.
-
-## M1 · One-minute walkthrough
-
-From the repository root on this branch, using Python 3.11 or newer, run
-
-```sh
-python3 -B -m applications.forgetproof demo
-python3 -B -m applications.forgetproof demo --json
-python3 -B -m unittest discover -s applications/forgetproof/tests -p 'test_*.py'
-```
-
-On the five-event fixture, the account retains 200,000 cents of spending headroom. Automatic spending is revoked. The 100-cent request is denied. A summary that forgets revocation accepts it.
-
-The breadth-first comparison visits 155 nonempty continuations over five events through depth three. The good snapshot agrees on decisions and state. The permission defect is visible in one event. A summary retaining only remaining funds diverges after a grant, a limit change and a purchase. A separate enabled-account test verifies the shorter two-step witness.
-
-For 1,000 synthetic events with repeated denials, canonical JSON used 41,909 bytes for history and 104 for the final snapshot. This is a policy-state comparison, with no preservation of audit history or natural language. The automated tests include all 256 length-four histories in a smaller alphabet, restoring at each of five boundaries.
-
-### Checks
-
-All 5 [tests](tests/) passed on CPython 3.12.14. Two consecutive JSON runs produced identical bytes. The tests also lower and restore the limit, preserve revocation through a limit change and then spend exactly the balance after a grant. A duplicate, a gap, a negative purchase and an unknown snapshot version all fail validation.
 
 ## Desktop evidence, 2026-12-19
 

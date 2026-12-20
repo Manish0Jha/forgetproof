@@ -94,3 +94,54 @@ The original research harness uses Windows interop to check workstation identity
 | A process appears idle | Inspect `applications/forgetproof/.build/desktop/`, available memory, swap and disk. A second bootstrap can exhaust memory. |
 | A model, journal or WSL dependency is unavailable | Use the Python, native or browser walkthrough independently. Full study coverage stays incomplete. |
 | A verdict comparison fails or an I/O error occurs | Stop. Discard the whole batch, including any apparent approval, and inspect [recovery assumptions](applications/forgetproof/AUTHORITY.md). |
+
+## Offline public validation
+
+From the checkout root, run `python3 quickstart.py --doctor` then `python3 tools/validate.py --public` (in PowerShell substitute `py -3.13` for `python3`). The command checks restart fixtures, unit tests, finite partitions, local Markdown links and six storage ceilings. It uses the Python line decoder in place of the executable and compares transitions to invoice replay, regenerating the deterministic study arms. The recorded model counters receive arithmetic checks only. Python 3.12 on Ubuntu is the original experiment environment. Different zlib implementations can affect compressed byte counts. Investigate mismatches without overwriting evidence.
+
+## Native regression matrix
+
+After both builds, run these steps from the root. The semantic controls build temporary targets and succeed only on the expected compiler diagnostics.
+
+```bash
+a=applications/forgetproof
+(cd "$a" && .build/desktop/fp-bazel build --jobs=2 //workflow:workflow)
+python3 -B "$a/desktop/assumptions.py"
+python3 -B "$a/research/verdict_control.py"
+python3 -B "$a/research/wire_check.py" "$a"/.build/forgetproof-{reference,verified}
+python3 -B -m applications.forgetproof.research.session_check
+python3 -B -m applications.forgetproof.research.workflow_check
+python3 -B -m applications.forgetproof.research.falsify
+python3 -B -m applications.forgetproof.research.disclosure_check "$a/.build/forgetproof-verified"
+python3 -B -m applications.forgetproof.research.recovery_demo
+python3 -B -m applications.forgetproof.research.benchmark
+```
+
+The pinned [Bazel rules](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/bazel/rules.bzl) declare a verdict axiom report for conditional foreign binaries or an ordinary binary with explicit logic axioms. Neither applies here. The application libraries produce theorems without verdict reports. Check four nonempty theorems, both verdicts, target configuration and source annotations. Unexpected reports require review even if empty. These checks supplement the successful build. They cannot establish soundness of the toolchain.
+
+### Reusing an isolated bootstrap
+
+For a second application checkout on the same trusted workstation, use fresh upstream sources and setup first. A previously validated isolated bootstrap can supply the compiler. Compare its recorded source identity with the wrapper check, confirm the stage comparison and cat test in the original build log, then compare both stage executables and the installed compiler with the [recorded digest](applications/forgetproof/PROGRESS.md). Never trust an unverified executable or a receipt from a different source tree. Preserve any existing installation.
+
+For an empty destination only, set `previous` to the absolute path of the trusted checkout. Run from the new root after setup.
+
+```bash
+(
+set -eu
+a=applications/forgetproof
+base="$a/.build/desktop"
+test ! -e rattle/build/rattle
+test ! -e "$base/compiler.source"
+test ! -e "$base/compiler.sha256"
+test "$(cat "$previous/$base/compiler.source")" = 26714e60ec36d293313168bbd0eb48dbaf67f7147762a81d00396f30463e40a7
+(cd "$previous/rattle" && sha256sum --check "$previous/$base/compiler.sha256" &&
+  cmp build/stage4/rattle build/stage5/rattle && cmp build/stage5/rattle build/rattle)
+echo "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  $previous/rattle/build/rattle" | sha256sum -c -
+mkdir -p rattle/build "$base"
+install -m 700 "$previous/rattle/build/rattle" rattle/build/
+install -m 600 "$previous/$base"/compiler.{source,sha256} "$base/"
+"$a/desktop/rattle-wsl.sh" build
+)
+```
+
+Run reference and verify in the new checkout. This path rechecks the compiler receipt and upstream smoke test while rebuilding application artifacts. Report the reuse explicitly. Omit the copy procedure for a fresh bootstrap.

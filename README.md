@@ -2,11 +2,13 @@
 
 **Verified policy memory for AI agents** · Research preview v0.2.0
 
+**What can an AI agent safely forget?** ForgetProof studies which facts a policy must retain to make the same decisions after restart as it would with full history.
+
 An AI purchasing agent spends $3,000 of a $5,000 budget. The owner revokes permission. After a restart the agent still has $2,000 left. **Should it be allowed to spend $1?**
 
 ForgetProof denies the purchase. It carries the revocation forward in a small checkpoint and can explain exactly which future decisions would change if a fact were lost.
 
-[Quick start](#try-it-in-one-minute) · [Build with Rattle](BUILD.md) · [Paper](applications/forgetproof/research/PAPER.md) · [Experiments](applications/forgetproof/research/FINAL_RESULTS.md) · [Proof map](applications/forgetproof/PROOF_MAP.md) · [Coding agents](AGENTS.md)
+[Browser simulation](docs/index.html) · [Quick start](#try-it-in-one-minute) · [Build with Rattle](BUILD.md) · [Paper](applications/forgetproof/research/PAPER.md) · [Experiments](applications/forgetproof/research/FINAL_RESULTS.md) · [Proof map](applications/forgetproof/PROOF_MAP.md) · [Coding agents](AGENTS.md)
 
 ## Try it in one minute
 
@@ -30,6 +32,8 @@ The checkpoint remembers the position, cap, cumulative spending and permission b
 **Using a coding assistant?** Give it this prompt.
 
 > Read AGENTS.md and BUILD.md. Run the offline quick start and explain the four decisions. Report the checks that passed and which checks need Rattle. Leave my machine settings and repository visibility unchanged.
+
+For the full offline check run `python3 tools/validate.py --public`. It reconstructs the deterministic comparisons with Python and checks the recorded model arithmetic. Use `python3 quickstart.py --doctor` for local prerequisites. On macOS the same Python commands are expected to work but remain untested. The native path targets Ubuntu x86-64 with AVX2.
 
 ## How it works
 
@@ -57,7 +61,13 @@ The original study generated 1,024 synthetic purchase histories with eight futur
 
 The central result is a checked criterion for when two bounded purchasing states preserve the same future decisions at a shared event position. The numerical worst-case memory bound is derived separately. [Read the evidence and limits](applications/forgetproof/PROGRESS.md).
 
-## Boundaries
+## Enterprise evaluation and trust boundary
+
+Try [withdrawal and recovery](applications/forgetproof/AGENT_DEMO.md#withdrawal-across-recovery) with a synthetic disclosure tool. The agent proposes a count. A trusted host fixes the scope, enforces consent and rejects stale state. A historical receipt cannot authorize a second effect. A [shared budget](applications/forgetproof/PROTOCOL.md#g2-shared-usd-budget) separately models two members with expiring permissions.
+
+The proof-enabled program checks the modeled session on normal return. The host still needs to discard partial output, prevent rollback and coordinate any external effect. See the [source map](applications/forgetproof/IMPLEMENTATION.md).
+
+## Limitations
 
 Use fictional transactions. The proofs assume the stated event grammar, policy and modeled calls. The host, identity, protected storage, clock and operational controls remain trusted. This work provides no physical deletion, compliance, general agent safety or production authorization guarantee. Independent review and reproduction on unrelated hardware remain open.
 
@@ -69,3 +79,7 @@ Use fictional transactions. The proofs assume the stated event grammar, policy a
 - [Tools](tools/) fetch the [pinned public Rattle sources](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56) for native builds. Compilers, credentials, raw model journals and executables are excluded.
 
 Independent research built with Rattle and AnTT. No affiliation with or endorsement by Anthropic is implied. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for licensing and upstream attribution.
+
+## Contribute and cite
+
+See [contribution checks](CONTRIBUTING.md), [security reports](SECURITY.md), [dependencies](DEPENDENCIES.md) and the [release checklist](RELEASE_READINESS.md). Cite [the software](CITATION.cff) with the commit, compiler mode and experiment you evaluated.

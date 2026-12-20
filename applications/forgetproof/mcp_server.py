@@ -66,7 +66,7 @@ def dispatch(message, ledger, phase):
         result = {
             "protocolVersion": VERSION,
             "capabilities": {"tools": {"listChanged": False}},
-            "serverInfo": {"name": "forgetproof-synthetic", "version": "0.1.0"},
+            "serverInfo": {"name": "forgetproof-synthetic", "version": "0.2.0"},
         }
         phase = "negotiated"
     elif method == "ping":
