@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite the research preview and include your exact source commit and compiler mode."
+title: "ForgetProof: Verified Policy Memory for AI Agents"
+type: software
+authors:
+  - name: "Manish_o"
+    website: "https://github.com/Manish0Jha"
+version: "0.2.0"
+license: Apache-2.0
+repository-code: "https://github.com/Manish0Jha/forgetproof"
