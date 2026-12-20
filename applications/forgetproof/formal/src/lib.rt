@@ -1,0 +1,56 @@
+//! Streaming purchase policy. The account and sequence are supplied by the caller.
+//! Status 0 rejects the event, 1 updates policy, 2 denies and 3 allows a purchase.
+#![targets("x86_64-linux")]
+#![total]
+
+pub fn purchase(cap: u64, spent: u64, enabled: bool, cents: u64) -> bool
+    ensures { result ≡ specs.permits (specs.account cap spent enabled) cents }
+{
+    // Check the remaining room before adding. A limit edit may put spent above cap.
+    enabled && spent <= cap && cents <= cap - spent
+}
+
+pub fn step(
+    last: u64, cap: u64, spent: u64, enabled: bool,
+    seq: u64, kind: u16, cents: u64,
+) -> (u64, u64, u64, bool, u8)
+    ensures { result ≡ specs.transact last cap spent enabled seq kind cents }
+{
+    // Subtract from a positive incoming sequence so a full counter cannot wrap.
+    if seq == 0 || seq - 1 != last {
+        return (last, cap, spent, enabled, 0);
+    }
+    if kind == b'G' as u16 && cents == 0 {
+        return (seq, cap, spent, true, 1);
+    }
+    if kind == b'R' as u16 && cents == 0 {
+        return (seq, cap, spent, false, 1);
+    }
+    if kind == b'L' as u16 {
+        return (seq, cents, spent, enabled, 1);
+    }
+    if kind == b'B' as u16 && cents > 0 {
+        if purchase(cap, spent, enabled, cents) {
+            return (seq, cap, spent + cents, enabled, 3);
+        }
+        return (seq, cap, spent, enabled, 2);
+    }
+    (last, cap, spent, enabled, 0)
+}
+
+// For positive requests this is the greatest amount the account can pay now.
+pub fn capacity(cap: u64, spent: u64, enabled: bool) -> u64
+    ensures { result ≡ specs.capacity (specs.account cap spent enabled) }
+{
+    if enabled && spent <= cap { cap - spent } else { 0 }
+}
+
+// Zero means equal. Otherwise the successor of the smaller bound separates them.
+// The existence of the larger value guarantees the increment fits.
+pub fn gap(x: u64, y: u64) -> u64
+    ensures { result ≡ specs.gap x y }
+{
+    if x < y { return x + 1; }
+    if y < x { return y + 1; }
+    0
+}

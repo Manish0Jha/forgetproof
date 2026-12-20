@@ -1,0 +1,7 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "channel",
+    deps = ["@rattle//library/std"],
+    visibility = ["//native:__pkg__", "//workflow:__pkg__"],
+)

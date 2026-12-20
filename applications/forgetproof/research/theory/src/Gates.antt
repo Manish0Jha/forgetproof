@@ -1,0 +1,93 @@
+from FPWire.Model use disclosure
+from Prim.Native.Nat use ◌<◌
+-- D1 has two independent grants and a cumulative ceiling on records.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌≤◌
+from std.Bool use Bool, cond, false, true, ◌&&◌
+from std.List use List, [], ◌∷◌
+from std.Path use refl, ◌≡◌
+from forgetproof use account, permits
+
+pub record Scope : Type 0 where
+  pub cap : ℕ
+  pub used : ℕ
+  pub consent : Bool
+  pub delegated : Bool
+
+pub data Edit : Type 0 where
+  allow_consent allow_delegate withdraw cancel : Edit
+  quota send : ℕ → Edit
+
+abbrev pub grants : Scope → ℕ → Bool
+grants s n = permits (account s.cap s.used (s.consent && s.delegated)) n
+
+abbrev pub update : Scope → Edit → Scope
+update s allow_consent = record s { consent = true }
+update s allow_delegate = record s { delegated = true }
+update s withdraw = record s { consent = false }
+update s cancel = record s { delegated = false }
+update s (quota n) = record s { cap = n }
+update s (send n) = cond (grants s n) (record s { used = s.used + n }) s
+
+abbrev pub after : Scope → List Edit → Scope
+after s [] = s
+after s (x ∷ xs) = after (update s x) xs
+
+-- A history without a regrant may still change the other gate, the cap,
+-- or the number of attempted releases.
+abbrev pub Without : Bool → List Edit → Type 0
+Without c [] = Unit
+Without c (allow_consent ∷ xs) = (c ≡ false) × Without c xs
+Without c (allow_delegate ∷ xs) = (c ≡ true) × Without c xs
+Without c (withdraw ∷ xs) = Without c xs
+Without c (cancel ∷ xs) = Without c xs
+Without c (quota n ∷ xs) = Without c xs
+Without c (send n ∷ xs) = Without c xs
+
+abbrev pub Off : Bool → Scope → Type 0
+Off c s = cond c s.consent s.delegated ≡ false
+
+pub stays_off : (xs : List Edit) (s : Scope) (c : Bool)
+    → Off c s → Without c xs → Off c (after s xs)
+stays_off [] s c h none = h
+stays_off (allow_consent ∷ xs) s c h ok =
+    stays_off xs (update s allow_consent) c grind ok.1
+stays_off (allow_delegate ∷ xs) s c h ok =
+    stays_off xs (update s allow_delegate) c grind ok.1
+stays_off (withdraw ∷ xs) s c h ok = stays_off xs (update s withdraw) c grind ok
+stays_off (cancel ∷ xs) s c h ok = stays_off xs (update s cancel) c grind ok
+stays_off (quota n ∷ xs) s c h ok = stays_off xs (update s (quota n)) c h ok
+stays_off (send n ∷ xs) s c h ok = stays_off xs (update s (send n)) c grind ok
+
+pub cannot_release : (xs : List Edit) (s : Scope) (c : Bool) (n : ℕ)
+    → Off c s → Without c xs → grants (after s xs) n ≡ false
+cannot_release xs s c n h ok = grind (stays_off xs s c h ok)
+
+pub charge : (s : Scope) (n : ℕ)
+    → (grants s n ≡ true → (update s (send n)).used ≤ s.cap)
+        × (grants s n ≡ false → update s (send n) ≡ s)
+charge s n = grind
+
+-- The specification below is the same one used by the native Rattle contract.
+abbrev pub output : Scope → ℕ → ℕ × ℕ × Bool × Bool × ℕ
+output s code = (s.cap, s.used, s.consent, s.delegated, code)
+
+abbrev pub invoke : Scope → ℕ → ℕ → ℕ × ℕ × Bool × Bool × ℕ
+invoke s tag n = disclosure s.cap s.used s.consent s.delegated tag n
+
+pub edit_contract : (s : Scope) (n : ℕ) →
+    (invoke s 67 1 ≡ output (update s allow_consent) 1) ×
+    (invoke s 67 0 ≡ output (update s withdraw) 1) ×
+    (invoke s 68 1 ≡ output (update s allow_delegate) 1) ×
+    (invoke s 68 0 ≡ output (update s cancel) 1) ×
+    (invoke s 76 n ≡ output (update s (quota n)) 1)
+edit_contract s n = (refl, refl, refl, refl, refl)
+
+pub send_contract : (s : Scope) (n : ℕ) → 0 < n →
+    invoke s 88 n ≡ output (update s (send n)) (cond (grants s n) 3 2)
+send_contract s n h = grind
+
+pub denied_after_withdrawal : (xs : List Edit) (s : Scope) (c : Bool) (n : ℕ)
+    → Off c s → Without c xs → 0 < n
+    → invoke (after s xs) 88 n ≡ output (after s xs) 2
+denied_after_withdrawal xs s c n off ok positive =
+    rw (send_contract (after s xs) n positive, cannot_release xs s c n off ok) refl

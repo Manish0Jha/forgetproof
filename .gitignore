@@ -1,0 +1,24 @@
+# Toolchain checkout and links created by tools/fetch-rattle.sh
+/.rattle-upstream/
+/rattle
+/antt
+/x86-model
+# Keep local artifacts, evidence and credentials out of Git
+.build/
+bazel-*
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.env.*
+.venv/
+*.gguf
+*.zip
+*.sqlite*
+*.db
+*.db-*
+*.pem
+*.key
+*.jsonl
+*.log
+.DS_Store

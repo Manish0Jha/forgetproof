@@ -1,0 +1,202 @@
+pub mod GroupCodec
+from native.List use length
+from Prim.Native.Nat use ◌+◌
+from forgetproof use Valid, ValidStream, initial, fold, codes, replay, transact, reply
+from Research.Codec use resume, encode, serialized_restart
+from std.List use ◌++◌
+pub mod Codec
+pub mod Canonical
+pub mod DisclosureCodec
+pub mod Gates
+pub mod Group
+-- Observation equivalence of two account states for the positive-purchase policy.
+-- m is an arbitrary maximum amount. Instantiating it at 2^64 - 1 models F1.
+from Prim.Native.Nat use ℕ, ◌-◌, ◌<◌, ◌≤◌
+from std.Bool use cond
+from std.List use List, [], ◌∷◌
+from std.Path use refl, ◌≡◌
+from forgetproof use Account, Event, grant, revoke, limit, buy, decision, permits, capacity,
+    by_capacity, gap, step, stream
+
+abbrev pub Bounded : ℕ → Account → Type 0
+Bounded m s = (s.cap ≤ m) × (s.spent ≤ m)
+
+abbrev pub Legal : ℕ → Event → Type 0
+Legal m grant = Unit
+Legal m revoke = Unit
+Legal m (limit n) = n ≤ m
+Legal m (buy n) = (0 < n) × (n ≤ m)
+
+abbrev pub LegalList : ℕ → List Event → Type 0
+LegalList m [] = Unit
+LegalList m (e ∷ es) = Legal m e × LegalList m es
+
+abbrev pub raw : Account → ℕ
+raw s = s.cap - s.spent
+
+abbrev pub effective : ℕ → Account → ℕ
+effective m s = cond s.enabled s.spent m
+
+abbrev pub Two : ℕ → Account → Account → Type 0
+Two m s t = (capacity s ≡ capacity t) × (raw s ≡ raw t) × (effective m s ≡ effective m t)
+
+abbrev pub Three : ℕ → Account → Account → Type 0
+Three m s t = Two m s t × (s.spent ≡ t.spent)
+
+pub one : (s t : Account) (e : Event) (m : ℕ) → Legal m e → capacity s ≡ capacity t
+    → decision s e ≡ decision t e
+one s t grant m ok same = refl
+one s t revoke m ok same = refl
+one s t (limit n) m ok same = refl
+one s t (buy n) m ok same = rw (by_capacity s n ok.0, by_capacity t n ok.0, same) refl
+
+pub two : (m : ℕ) (s t : Account) (e : Event) → Legal m e → Two m s t
+    → capacity (step s e) ≡ capacity (step t e)
+two m s t grant ok h = h.1
+two m s t revoke ok h = refl
+two m s t (limit n) ok h = grind
+two m s t (buy n) ok h = grind
+
+pub stays : (m : ℕ) (s : Account) (e : Event) → Legal m e → Bounded m s
+    → Bounded m (step s e)
+stays m s grant ok h = h
+stays m s revoke ok h = h
+stays m s (limit n) ok h = (ok, h.1)
+stays m s (buy n) ok h = grind
+
+pub preserved : (m : ℕ) (s t : Account) (e : Event) → Legal m e → Three m s t
+    → Three m (step s e) (step t e)
+preserved m s t grant ok h = ((h.0.1, h.0.1, h.1), h.1)
+preserved m s t revoke ok h = ((refl, h.0.1, refl), h.1)
+preserved m s t (limit n) ok h = ((two m s t (limit n) ok h.0, grind, h.0.2), h.1)
+preserved m s t (buy n) ok h = grind
+
+-- Three failed probes suffice for all finite legal continuations, even when
+-- different account fields happen to have indistinguishable effects.
+pub all_futures : (es : List Event) (m : ℕ) (s t : Account) → LegalList m es
+    → Three m s t → stream s es ≡ stream t es
+all_futures [] m s t valid h = refl
+all_futures (e ∷ es) m s t valid h =
+    rw (one s t e m valid.0 h.0.0,
+        all_futures es m (step s e) (step t e) valid.1 (preserved m s t e valid.0 h)) refl
+
+pub no_gap : (x y : ℕ) → gap x y ≡ 0 → x ≡ y
+no_gap x y h = grind
+
+pub none_complete : (es : List Event) (m : ℕ) (s t : Account) → LegalList m es
+    → gap (capacity s) (capacity t) ≡ 0 → gap (raw s) (raw t) ≡ 0
+    → gap (effective m s) (effective m t) ≡ 0 → gap s.spent t.spent ≡ 0
+    → stream s es ≡ stream t es
+none_complete es m s t valid a b c d =
+    all_futures es m s t valid
+        ((no_gap (capacity s) (capacity t) a, no_gap (raw s) (raw t) b,
+          no_gap (effective m s) (effective m t) c), no_gap s.spent t.spent d)
+
+-- For unequal effective spend the new cap can be one cent above the smaller
+-- spend. This is also the last step of the probe after a regrant.
+pub edit_separates : (m : ℕ) (s t : Account) (k : ℕ)
+    → Bounded m s → Bounded m t → k ≡ gap (effective m s) (effective m t) → 0 < k
+    → (k ≤ m) × (permits (step s (limit k)) 1 ≡ permits (step t (limit k)) 1 → ⊥)
+edit_separates m s t k bs bt pick positive = grind
+
+pub first_two : (m : ℕ) (s t : Account) (e f : Event)
+    → Legal m e → Legal m f → Two m s t
+    → stream s [ e, f ] ≡ stream t [ e, f ]
+first_two m s t e f a b h =
+    rw (one s t e m a h.0, one (step s e) (step t e) f m b (two m s t e a h)) refl
+
+
+-- Each probe must have failed only if there was room to try it.
+abbrev pub Quiet : ℕ → ℕ → Account → Account → Type 0
+Quiet m i s t =
+    (i + 1 ≤ m → gap (capacity s) (capacity t) ≡ 0) ×
+    (i + 2 ≤ m → gap (raw s) (raw t) ≡ 0) ×
+    (i + 2 ≤ m → gap (effective m s) (effective m t) ≡ 0) ×
+    (i + 3 ≤ m → gap s.spent t.spent ≡ 0)
+
+pub finite_none : (es : List Event) (m i : ℕ) (s t : Account)
+    → LegalList m es → i + length es ≤ m → Quiet m i s t → stream s es ≡ stream t es
+finite_none [] m i s t valid fits q = refl
+finite_none (e ∷ []) m i s t valid fits q =
+    rw (one s t e m valid.0 (no_gap (capacity s) (capacity t) (q.0 omega))) refl
+finite_none (e ∷ f ∷ []) m i s t valid fits q =
+    first_two m s t e f valid.0 valid.1.0
+        (no_gap (capacity s) (capacity t) (q.0 omega),
+         no_gap (raw s) (raw t) (q.1 omega),
+         no_gap (effective m s) (effective m t) (q.2 omega))
+finite_none (e ∷ f ∷ g ∷ es) m i s t valid fits q =
+    none_complete (e ∷ f ∷ g ∷ es) m s t valid (q.0 omega) (q.1 omega) (q.2 omega) (q.3 omega)
+
+pub bounded_fold : (es : List Event) (m : ℕ) (s : Account)
+    → LegalList m es → Bounded m s → Bounded m (fold s es)
+bounded_fold [] m s valid b = b
+bounded_fold (e ∷ es) m s valid b =
+    bounded_fold es m (step s e) valid.1 (stays m s e valid.0 b)
+
+pub valid_event : (e : Event) (m : ℕ) → Legal m e → Valid e
+valid_event grant m h = tt
+valid_event revoke m h = tt
+valid_event (limit n) m h = tt
+valid_event (buy n) m h = h.0
+
+pub valid_stream : (es : List Event) (m : ℕ) → LegalList m es → ValidStream es
+valid_stream [] m h = tt
+valid_stream (e ∷ es) m h = (valid_event e m h.0, valid_stream es m h.1)
+
+abbrev pub maximum : ℕ
+maximum = 18446744073709551615
+
+pub reachable_restart : (past future : List Event)
+    → LegalList maximum past → LegalList maximum future
+    → length past + length future ≤ maximum
+    → resume (encode (length past) (fold initial past)) future ≡
+        (codes (replay past future), fold initial (past ++ future))
+reachable_restart past future p f fits =
+    let b = bounded_fold past maximum initial p (omega, omega) in
+    serialized_restart past future (length past) omega b.0 b.1 (valid_stream future maximum f)
+
+pub exhausted : (seq k n : ℕ) (s : Account) → seq ≤ maximum
+    → transact maximum s.cap s.spent s.enabled seq k n ≡ reply maximum s 0
+exhausted seq k n s fits = grind
+
+-- At a fixed cursor the observer sees only decisions on legal continuations.
+abbrev pub Agree : ℕ → ℕ → Account → Account → Type 0
+Agree m i s t = (es : List Event) → LegalList m es → i + length es ≤ m →
+    stream s es ≡ stream t es
+
+pub test_buy : (m i : ℕ) (s t : Account) → Bounded m s → Bounded m t →
+    Agree m i s t → i + 1 ≤ m → gap (capacity s) (capacity t) ≡ 0
+test_buy m i s t bs bt agree room =
+    let n = gap (capacity s) (capacity t) in
+    let within : n ≤ m = grind in
+    let same : 0 < n → stream s [ buy n ] ≡ stream t [ buy n ] =
+        λ pos. agree [ buy n ] ((pos, within), tt) grind in
+    grind (same)
+
+pub test_edit : (m i : ℕ) (s t : Account) → Bounded m s → Bounded m t →
+    Agree m i s t → i + 2 ≤ m → gap (effective m s) (effective m t) ≡ 0
+test_edit m i s t bs bt agree room =
+    let k = gap (effective m s) (effective m t) in
+    let within : k ≤ m = grind in
+    let same = agree [ limit k, buy 1 ] (within, ((grind, grind), tt)) grind in
+    grind (same)
+
+pub after_grant : (m i : ℕ) (s t : Account) → Agree m i s t →
+    Agree m (i + 1) (step s grant) (step t grant)
+after_grant m i s t agree es valid room =
+    let same = agree (grant ∷ es) (tt, valid) grind in
+    grind (same)
+
+pub necessary : (m i : ℕ) (s t : Account) → Bounded m s → Bounded m t →
+    Agree m i s t → Quiet m i s t
+necessary m i s t bs bt agree =
+    let g = after_grant m i s t agree in
+    (test_buy m i s t bs bt agree,
+     λ room. test_buy m (i + 1) (step s grant) (step t grant) bs bt g omega,
+     test_edit m i s t bs bt agree,
+     λ room. test_edit m (i + 1) (step s grant) (step t grant) bs bt g omega)
+
+pub minimal : {A : Type 0} → (store : Account → A) (m i : ℕ)
+    (exact : (s t : Account) → Bounded m s → Bounded m t → store s ≡ store t → Agree m i s t)
+    (s t : Account) → Bounded m s → Bounded m t → store s ≡ store t → Quiet m i s t
+minimal store m i exact s t bs bt merged = necessary m i s t bs bt (exact s t bs bt merged)

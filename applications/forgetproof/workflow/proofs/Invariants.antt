@@ -1,0 +1,8 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+from Rattle.workflow.crate.given use main-given
+from Rattle.workflow.specs use Prefix
+from Prim.Native.Nat use ◌≤◌
+
+abbrev pub main {𝓁} : main-given {𝓁, _}
+main = record { loop-op = λ now. Prefix now.state now.io.now × (now.state ≤ 6) }

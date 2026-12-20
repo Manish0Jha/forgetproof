@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 604 486" role="img" aria-labelledby="t d">
+<title id="t">How a revoked permission survives a restart</title>
+<desc id="d">Five events flow into a checkpoint. Only the event position, cap, spent amount and permission pass through. A one dollar purchase is denied after restart.</desc>
+<defs>
+<linearGradient id="bg" x2=".95" y2=".9"><stop stop-color="#103f38"/><stop offset="1" stop-color="#082e2d"/></linearGradient>
+<pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#90dfc3" opacity=".22"/></pattern>
+<pattern id="hatch" width="7" height="7" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><path d="M1 0v7" stroke="#96bcab" opacity=".3"/></pattern>
+<marker id="arrow" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0L5 3 0 6z" fill="#c6f773"/></marker>
+<style>text{font-family:ui-monospace,'Courier New',monospace;fill:#f3f9eb;font-size:16px}.small{font-size:14px;letter-spacing:1.45px;fill:#aecebe}.lime{fill:#ccfa87}.muted{fill:#9dbfb5}.paper{fill:#eaf1da}.ink{fill:#10352e}.n{font-size:15px;fill:#a6cebd}.wire{fill:none;stroke:#71ad97;stroke-width:1.6}.strong{font-weight:bold}.num{font-size:21px;letter-spacing:-.6px;font-weight:bold}</style>
+</defs>
+<rect width="604" height="486" rx="24" fill="url(#bg)"/><rect x="8" y="8" width="588" height="470" rx="20" fill="url(#grid)"/>
+<path d="M27 57h550M27 422h550" stroke="#487269"/>
+<text x="32" y="37" class="small">F1  /  PURCHASE POLICY</text><circle cx="455" cy="32" r="4" fill="#c6f773"/><text x="469" y="37" class="small lime">REPLAY 01</text>
+<text x="32" y="96" class="small">EVENT LOG</text><text x="301" y="96" class="small">SAVED STATE</text>
+<g class="wire">
+<path d="M190 133C260 133 217 217 282 217M190 175C250 175 227 217 282 217M190 217H282M190 259C250 259 227 217 282 217"/>
+<path d="M190 301C260 301 217 217 282 217H297" stroke="#c6f773" stroke-width="2" marker-end="url(#arrow)"/>
+</g>
+<g fill="#154a41" stroke="#4b7869">
+<rect x="29" y="116" width="165" height="34" rx="6"/><rect x="29" y="158" width="165" height="34" rx="6"/><rect x="29" y="200" width="165" height="34" rx="6"/><rect x="29" y="242" width="165" height="34" rx="6"/><rect x="29" y="284" width="165" height="34" rx="6" fill="#393f34" stroke="#f2b598"/></g>
+<g class="n"><text x="41" y="139" class="n">01</text><text x="41" y="181" class="n">02</text><text x="41" y="223" class="n">03</text><text x="41" y="265" class="n">04</text><text x="41" y="307" class="n" style="fill:#fdc2a2">05</text></g>
+<text x="75" y="139">Grant</text><text x="75" y="181">Cap $10,000</text><text x="75" y="223">Cap $5,000</text><text x="75" y="265">Buy $3,000</text><text x="75" y="307" style="fill:#fdc2a2">Revoke</text>
+<path d="M315 126h243l24 24v174H315z" fill="url(#hatch)"/>
+<path d="M302 115h243l25 25v174H302z" class="paper"/><path d="M545 115v25h25" fill="#b8d4b3"/>
+<text x="322" y="149" class="ink strong">CHECKPOINT</text>
+<path d="M322 162h229M322 266h229" stroke="#b4cbb9"/>
+<g><text x="322" y="188" class="ink">Position</text><text x="322" y="219" class="ink">Cap</text><text x="322" y="250" class="ink">Spent</text><text x="322" y="296" class="ink">Permission</text></g>
+<g text-anchor="end"><text x="549" y="188" class="ink strong">5</text><text x="549" y="219" class="num ink">$5,000</text><text x="549" y="250" class="num ink">$3,000</text><text x="549" y="296" class="ink strong">OFF</text></g>
+<path d="M30 352h374m63 0h107" stroke="#78a999" stroke-dasharray="4 6"/><path d="M436 315v60" class="wire" style="stroke:#c6f773" marker-end="url(#arrow)"/>
+<rect x="29" y="337" width="181" height="27" rx="4" fill="#103a33"/><text x="34" y="356" class="small lime">PROCESS RESTART</text>
+<text x="33" y="400" style="font-size:18px">06  Request $1</text><path d="M206 394H396" class="wire" style="stroke:#c6f773" marker-end="url(#arrow)"/>
+<rect x="409" y="375" width="161" height="36" rx="18" fill="#cbfa87"/><path d="m434 388 10 10m0-10-10 10" stroke="#10352e" stroke-width="2.3" stroke-linecap="round"/><text x="462" y="399" class="ink strong" style="font-size:19px">DENY</text>
+<text x="31" y="460" class="muted">F1 5 500000 300000 0</text><text x="572" y="460" text-anchor="end" class="small">AMOUNTS IN CENTS</text>
+</svg>

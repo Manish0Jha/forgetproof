@@ -1,0 +1,266 @@
+//! One scope per stream. Only the final F1, G2 or D1 record is a checkpoint.
+//! The caller must discard the whole response if the process fails.
+#![targets("x86_64-linux")]
+
+ghost { from Rattle.channel.specs use Own, all_calls, Step, FHeader, Prefix, Column, Amounts, SaveF, Checked, Number, Decimal, Report, Word };
+use channel::{get, put};
+mod probes;
+mod disclosure;
+mod group;
+
+const EOF: u16 = 256;
+const IO_ERROR: u16 = 257;
+const SPACE: u16 = 32;
+const LF: u16 = 10;
+
+// Input errors are 2, transport errors are 1. EOF inside a record is an error.
+#[total]
+fn bad(byte: u16) -> u8
+    ensures { result ≡ specs.bad byte }
+    ensures { result ≤ 2 }
+{
+    if byte == IO_ERROR { 1 } else { 2 }
+}
+
+#[never_panics]
+fn expect(wanted: u8) -> u8
+    ensures io { Checked io.old io.new wanted result }
+    always io { Own Step io.log }
+    ensures { result ≤ 2 }
+{
+    let c = get();
+    if c == wanted as u16 { 0 } else { bad(c) }
+}
+
+#[total]
+fn extend(value: u64, c: u16) -> (bool, u64)
+    ensures { result ≡ specs.extend value c }
+{
+    if value == 0 || c < 48 || c > 57 { return (false, 0); }
+    let digit = (c - 48) as u64;
+    if value > 1844674407370955161 || (value == 1844674407370955161 && digit > 5) {
+        return (false, 0);
+    }
+    (true, value * 10 + digit)
+}
+
+#[total]
+fn ascii(value: u64, place: u64) -> u8
+    requires { 0 < place }
+    ensures { result ≡ specs.ascii value place }
+{
+    48 + ((value / place) % 10) as u8
+}
+
+#[total]
+fn first_digit(c: u16) -> (bool, u64)
+    ensures { result ≡ specs.first c }
+{
+    if c < 48 || c > 57 { return (false, 0); }
+    (true, (c - 48) as u64)
+}
+
+#[total]
+fn valid_header(i: u64, cap: u64, used: u64, c: u64, d: u64) -> bool
+    ensures { result ≡ specs.valid_header i cap used c d }
+{
+    if c > 1 || d > 1 { return false; }
+    i != 0 || (cap == 0 && used == 0 && c == 0 && d == 0)
+}
+
+// Unsigned decimal, canonical spelling, exact delimiter. Reject overflow before
+// multiplying. Only a single '0' is accepted for zero.
+#[never_panics]
+fn number(end: u16) -> (u8, u64)
+    ensures { 0 < result.0 → result.1 ≡ 0 }
+    ensures io { Number io.old io.new end result.0 result.1 }
+    always io { Own Step io.log }
+    ensures { result.0 ≤ 2 }
+{
+    let first = get();
+    let (valid, initial) = first_digit(first);
+    if !valid { return (bad(first), 0); }
+    let mut value = initial;
+    loop {
+        let c = get();
+        if c == end { return (0, value); }
+        let (ok, next) = extend(value, c);
+        if !ok { return (bad(c), 0); }
+        value = next;
+    }
+}
+
+#[never_panics]
+fn decimal(value: u64) -> bool
+    ensures io { Decimal io.old io.new value result }
+    always io { Own Step io.log }
+{
+    let mut place = 10000000000000000000u64;
+    while place > 1 && value < place {
+        place = place / 10;
+    }
+    while place > 0 {
+        if !put(ascii(value, place)) { return false; }
+        place = place / 10;
+    }
+    true
+}
+
+#[never_panics]
+fn checkpoint(last: u64, cap: u64, spent: u64, enabled: bool) -> bool
+    always io { Own Step io.log }
+    ensures io { SaveF last cap spent enabled io.old io.new result }
+{
+    if !prefix(b'F', b'1') { return false; }
+    if !amounts(last, cap, spent) { return false; }
+    if !put(if enabled { b'1' } else { b'0' }) { return false; }
+    put(b'\n')
+}
+
+#[never_panics]
+fn report(seq: u64, allowed: bool) -> bool
+    ensures io { Report seq allowed io.old io.new result }
+    always io { Own Step io.log }
+{
+    if !word(allowed) { return false; }
+    if !put(b' ') { return false; }
+    if !decimal(seq) { return false; }
+    put(b'\n')
+}
+
+#[never_panics]
+fn word(allowed: bool) -> bool
+    always io { Own Step io.log }
+    ensures io { Word allowed io.old io.new result }
+{
+    if allowed {
+        if !put(b'A') { return false; }
+        if !put(b'L') { return false; }
+        if !put(b'L') { return false; }
+        if !put(b'O') { return false; }
+        return put(b'W');
+    }
+    if !put(b'D') { return false; }
+    if !put(b'E') { return false; }
+    if !put(b'N') { return false; }
+    put(b'Y')
+}
+
+#[never_panics]
+fn start(kind: u16) -> (u8, u64, u64, u64, bool)
+    always io { Own Step io.log }
+    ensures { result.0 ≤ 2 }
+    ensures io { FHeader kind result.1 result.2 result.3 result.4 io.old io.new result.0 }
+{
+    if kind == b'N' as u16 {
+        let e = expect(b'E');
+        if e != 0 { return (e, 0, 0, 0, false); }
+        let w = expect(b'W');
+        if w != 0 { return (w, 0, 0, 0, false); }
+        let err = expect(b'\n');
+        return (err, 0, 0, 0, false);
+    }
+    if kind != b'F' as u16 { return (bad(kind), 0, 0, 0, false); }
+    let version = expect(b'1');
+    if version != 0 { return (version, 0, 0, 0, false); }
+    let space = expect(b' ');
+    if space != 0 { return (space, 0, 0, 0, false); }
+    let (e1, last) = number(SPACE);
+    if e1 != 0 { return (e1, 0, 0, 0, false); }
+    let (e2, cap) = number(SPACE);
+    if e2 != 0 { return (e2, 0, 0, 0, false); }
+    let (e3, spent) = number(SPACE);
+    if e3 != 0 { return (e3, 0, 0, 0, false); }
+    let (e4, flag) = number(LF);
+    if e4 != 0 { return (e4, 0, 0, 0, false); }
+    if !valid_header(last, cap, spent, flag, 0) {
+        return (2, 0, 0, 0, false);
+    }
+    (0, last, cap, spent, flag == 1)
+}
+
+// Fold the stream with one in-memory record. Denials still advance the sequence.
+#[never_panics]
+fn main() -> u8
+    ensures io { specs.Session result (all_calls io.log) }
+    always io { Own Step io.log }
+    ensures { result ≤ 2 }
+{
+    let first = get();
+    if first == b'W' as u16 { return probes::compare(); }
+    if first == b'D' as u16 { return disclosure::run(); }
+    if first == b'G' as u16 { return group::run(); }
+    purchases(first)
+}
+
+#[never_panics]
+fn purchases(first: u16) -> u8
+    always io { Own Step io.log }
+    ensures { result ≤ 2 }
+    ensures io { specs.runF first io.old io.new result }
+{
+    let (error, initial, limit, used, active) = start(first);
+    if error != 0 { return error; }
+    let mut last = initial;
+    let mut cap = limit;
+    let mut spent = used;
+    let mut enabled = active;
+    loop {
+        let kind = get();
+        if kind == EOF {
+            if checkpoint(last, cap, spent, enabled) { return 0; }
+            return 1;
+        }
+        if kind == IO_ERROR { return 1; }
+        let priced = kind == b'L' as u16 || kind == b'B' as u16;
+        if !priced && kind != b'G' as u16 && kind != b'R' as u16 { return 2; }
+        let sep = expect(b' ');
+        if sep != 0 { return sep; }
+        let end = if priced { SPACE } else { LF };
+        let (err, seq) = number(end);
+        if err != 0 { return err; }
+        let mut cents = 0u64;
+        if priced {
+            let (problem, amount) = number(LF);
+            if problem != 0 { return problem; }
+            cents = amount;
+        }
+        let (next, ceiling, paid, grant, status) =
+            policy::step(last, cap, spent, enabled, seq, kind, cents);
+        if status == 0 { return 2; }
+        if status >= 2 && !report(next, status == 3) { return 1; }
+        last = next;
+        cap = ceiling;
+        spent = paid;
+        enabled = grant;
+    }
+}
+
+#[never_panics]
+fn prefix(kind: u8, version: u8) -> bool
+    always io { Own Step io.log }
+    ensures io { Prefix kind version io.old io.new result }
+{
+    if !put(kind) { return false; }
+    if !put(version) { return false; }
+    put(b' ')
+}
+
+#[never_panics]
+fn column(n: u64) -> bool
+    always io { Own Step io.log }
+    ensures io { Column n io.old io.new result }
+{
+    if !decimal(n) { return false; }
+    put(b' ')
+}
+
+#[never_panics]
+fn amounts(seq: u64, cap: u64, used: u64) -> bool
+    always io { Own Step io.log }
+    ensures io { Amounts seq cap used io.old io.new result }
+{
+    if !column(seq) { return false; }
+    if !column(cap) { return false; }
+    column(used)
+}

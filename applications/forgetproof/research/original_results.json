@@ -1,0 +1,64 @@
+{
+  "families": {
+    "edits": {
+      "approvals": 83,
+      "history_bytes": 56012,
+      "methods": {
+        "ForgetProof": {
+          "checkpoint_bytes": 1072,
+          "false_allow": 0,
+          "false_deny": 0
+        },
+        "assume-grant": {
+          "checkpoint_bytes": 1072,
+          "false_allow": 8,
+          "false_deny": 1
+        },
+        "headroom": {
+          "checkpoint_bytes": 863,
+          "false_allow": 96,
+          "false_deny": 0
+        },
+        "recent-8": {
+          "checkpoint_bytes": 955,
+          "false_allow": 109,
+          "false_deny": 0
+        }
+      },
+      "requests": 515
+    },
+    "requests": {
+      "approvals": 144,
+      "history_bytes": 64301,
+      "methods": {
+        "ForgetProof": {
+          "checkpoint_bytes": 1081,
+          "false_allow": 0,
+          "false_deny": 0
+        },
+        "assume-grant": {
+          "checkpoint_bytes": 1081,
+          "false_allow": 28,
+          "false_deny": 6
+        },
+        "headroom": {
+          "checkpoint_bytes": 857,
+          "false_allow": 199,
+          "false_deny": 0
+        },
+        "recent-8": {
+          "checkpoint_bytes": 872,
+          "false_allow": 254,
+          "false_deny": 27
+        }
+      },
+      "requests": 1753
+    }
+  },
+  "prefix": 128,
+  "seeds": [
+    0,
+    63
+  ],
+  "suffix": 32
+}

@@ -1,0 +1,94 @@
+from FPWire.Model use disclosure
+from std.Bool use cond
+from native.Bool use eqb
+from std.List use ◌++◌
+from std.Path use refl
+from FPWire.Model use valid_header
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌
+from Research.Codec use field, parse, strict_field
+from Research.Canonical use same_bytes, exact, identical
+from std.Bool use Bool, true, ◌&&◌
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from native.Bool use leb
+
+abbrev pub State : Type 0
+State = ℕ × ℕ × ℕ × ℕ × ℕ
+
+abbrev pub fits : State → Bool
+fits s = leb s.0 18446744073709551615 && leb s.1 18446744073709551615 &&
+    leb s.2 18446744073709551615 && valid_header s.0 s.1 s.2 s.3 s.4
+
+abbrev pub save : State → List ℕ
+save s = 68 ∷ 49 ∷ 32 ∷ field s.0 (field s.1 (field s.2 (field s.3 [ 48 + s.4, 10 ])))
+
+abbrev pub flag : List ℕ → ℕ
+flag (c ∷ _) = c - 48
+flag [] = 0
+
+abbrev pub restore : List ℕ → State
+restore (_ ∷ _ ∷ _ ∷ bytes) =
+    let a = parse bytes in
+    let b = parse a.2 in
+    let c = parse b.2 in
+    let d = parse c.2 in
+    (a.1, b.1, c.1, d.1, flag d.2)
+restore _ = (0, 0, 0, 0, 0)
+
+pub invert : (s : State) → fits s ≡ true → restore (save s) ≡ s
+invert (i, q, u, c, d) h =
+    let tail = [ 48 + d, 10 ] in
+    rw (strict_field i (field q (field u (field c tail))) grind,
+        strict_field q (field u (field c tail)) grind,
+        strict_field u (field c tail) grind, strict_field c tail grind) grind
+
+abbrev pub accepted : List ℕ → Bool
+accepted bs = fits (restore bs) && same_bytes bs (save (restore bs))
+
+pub exact_image : (bs : List ℕ) → accepted bs ≡ true →
+    (fits (restore bs) ≡ true) × (bs ≡ save (restore bs))
+exact_image bs h = (grind, exact bs (save (restore bs)) grind)
+
+pub complete : (s : State) → fits s ≡ true → accepted (save s) ≡ true
+complete s h = grind (invert s h, identical (save s))
+
+-- For legal event sequences the host supplies each consecutive cursor.
+-- Include edit codes as well as observable release answers.
+abbrev pub Event : Type 0
+Event = ℕ × ℕ
+
+abbrev pub tick : State → Event → State × ℕ
+tick s e =
+    let r = disclosure s.1 s.2 (eqb s.3 1) (eqb s.4 1) e.0 e.1 in
+    ((s.0 + 1, r.0, r.1, cond r.2 1 0, cond r.3 1 0), r.4)
+
+abbrev pub fold : State → List Event → State
+fold s [] = s
+fold s (e ∷ es) = fold (tick s e).0 es
+
+pub append : (s : State) (xs ys : List Event) →
+    fold s (xs ++ ys) ≡ fold (fold s xs) ys
+append s [] ys = refl
+append s (x ∷ xs) ys = append (tick s x).0 xs ys
+
+abbrev pub stream : State → List Event → List ℕ × State
+stream s [] = ([], s)
+stream s (e ∷ es) =
+    let rest = stream (tick s e).0 es in
+    ((tick s e).1 ∷ rest.0, rest.1)
+
+abbrev pub replay : State → List Event → List Event → List ℕ × State
+replay s past [] = ([], fold s past)
+replay s past (e ∷ es) =
+    let rest = replay s (past ++ [ e ]) es in
+    ((tick (fold s past) e).1 ∷ rest.0, rest.1)
+
+pub sufficient : (future past : List Event) (s : State) →
+    replay s past future ≡ stream (fold s past) future
+sufficient [] past s = refl
+sufficient (e ∷ es) past s =
+    rw (sufficient es (past ++ [ e ]) s, append s past [ e ]) refl
+
+pub restart : (s : State) (past future : List Event) → fits (fold s past) ≡ true →
+    replay s past future ≡ stream (restore (save (fold s past))) future
+restart s past future h = rw (invert (fold s past) h) (sufficient future past s)

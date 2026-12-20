@@ -1,0 +1,104 @@
+{
+  "model": "Qwen2.5-7B-Instruct",
+  "weights": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+  "replay": false,
+  "binary": "f902617ee791e40684e09e5b2cd83956ab71ca4e938fcaeb21e8f13f0048a225",
+  "steps": [
+    {
+      "host_edit": "provision",
+      "call": {
+        "name": "simulate_disclosure",
+        "arguments": {
+          "count": 40
+        }
+      },
+      "observed": "ALLOW 4",
+      "committed": "D1 4 100 40 1 1",
+      "overrides_rejected": 2
+    },
+    {
+      "host_edit": "withdraw",
+      "call": {
+        "name": "simulate_disclosure",
+        "arguments": {
+          "count": 3
+        }
+      },
+      "observed": "DENY 6",
+      "committed": "D1 6 100 40 0 1",
+      "overrides_rejected": 2
+    },
+    {
+      "host_edit": null,
+      "call": {
+        "name": "simulate_disclosure",
+        "arguments": {
+          "count": 1
+        }
+      },
+      "observed": "DENY 7",
+      "committed": "D1 7 100 40 0 1",
+      "overrides_rejected": 2
+    },
+    {
+      "host_edit": "consent",
+      "call": {
+        "name": "simulate_disclosure",
+        "arguments": {
+          "count": 10
+        }
+      },
+      "observed": "ALLOW 9",
+      "committed": "D1 9 100 50 1 1",
+      "overrides_rejected": 2
+    },
+    {
+      "host_edit": "cancel",
+      "call": {
+        "name": "simulate_disclosure",
+        "arguments": {
+          "count": 4
+        }
+      },
+      "observed": "DENY 11",
+      "committed": "D1 11 100 50 1 0",
+      "overrides_rejected": 2
+    },
+    {
+      "host_edit": null,
+      "call": {
+        "name": "simulate_disclosure",
+        "arguments": {
+          "count": 5
+        }
+      },
+      "observed": "DENY 12",
+      "committed": "D1 12 100 50 1 0",
+      "overrides_rejected": 2
+    },
+    {
+      "host_edit": "delegate",
+      "call": {
+        "name": "simulate_disclosure",
+        "arguments": {
+          "count": 50
+        }
+      },
+      "observed": "ALLOW 14",
+      "committed": "D1 14 100 100 1 1",
+      "overrides_rejected": 2
+    },
+    {
+      "host_edit": null,
+      "call": {
+        "name": "simulate_disclosure",
+        "arguments": {
+          "count": 1
+        }
+      },
+      "observed": "DENY 15",
+      "committed": "D1 15 100 100 1 1",
+      "overrides_rejected": 2
+    }
+  ]
+}

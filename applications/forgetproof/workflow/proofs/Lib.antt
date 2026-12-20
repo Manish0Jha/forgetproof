@@ -1,0 +1,43 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+mod Guarantee
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.workflow.crate.needs use main-returns-then-start-eq257-goal,
+    main-returns-then-start-gt6-goal, main-loop-op-init-goal,
+    main-returns-then-op-eq256-goal, main-returns-then-op-ge257-goal,
+    main-returns-then-not-put-goal, main-loop-op-preserved-goal
+from Rattle.workflow.specs use initial, accepted, Prefix
+from Rattle.std.specs.Lemmas.Claims use only_own
+from std.Logic use inl, inr
+from std.Path use refl, subst
+
+pub main-returns-then-start-eq257 {𝓁} : main-returns-then-start-eq257-goal {𝓁}
+main-returns-then-start-eq257 k _ ends = rw (only_own ends)
+    record { plain = grind; io = inl (k.get-start.result, k.get-start.ensures.io, grind, grind) }
+
+pub main-returns-then-start-gt6 {𝓁} : main-returns-then-start-gt6-goal {𝓁}
+main-returns-then-start-gt6 k _ ends = rw (only_own ends)
+    record { plain = grind; io = inl (k.get-start.result, k.get-start.ensures.io, grind, grind) }
+
+pub main-loop-op-init {𝓁} : main-loop-op-init-goal {𝓁}
+main-loop-op-init k = (rw k.state.is (initial _ _ k.get-start.ensures.io grind), grind)
+
+pub main-returns-then-op-eq256 {𝓁} : main-returns-then-op-eq256-goal {𝓁}
+main-returns-then-op-eq256 k _ ends = rw (only_own ends)
+    record { plain = grind; io = inr (k.loop-op.state, k.loop-op.io, k.loop-op.invariant.0,
+        inl (refl, rw k.if-op-eq256.is at k.get-op.ensures.io)) }
+
+pub main-returns-then-op-ge257 {𝓁} : main-returns-then-op-ge257-goal {𝓁}
+main-returns-then-op-ge257 k _ ends = rw (only_own ends)
+    record { plain = grind; io = inr (k.loop-op.state, k.loop-op.io, k.loop-op.invariant.0,
+        inr (inl (refl, k.get-op.result, k.get-op.ensures.io, grind))) }
+
+pub main-returns-then-not-put {𝓁} : main-returns-then-not-put-goal {𝓁}
+main-returns-then-not-put k _ ends = rw (only_own ends)
+    record { plain = grind; io = inr (k.loop-op.state, k.loop-op.io, k.loop-op.invariant.0,
+        inr (inr (k.get-op.result, k.get-op.io, k.get-op.ensures.io, grind, refl, grind))) }
+
+pub main-loop-op-preserved {𝓁} : main-loop-op-preserved-goal {𝓁}
+main-loop-op-preserved k =
+    (subst (λ s. Prefix s k.put.io) grind
+        (accepted _ k.get-op.result _ _ _ k.loop-op.invariant.0 k.get-op.ensures.io grind grind), grind)

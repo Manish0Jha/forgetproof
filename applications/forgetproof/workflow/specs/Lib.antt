@@ -1,0 +1,74 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌≤◌, ◌<◌
+from native.Bool use eqb, ltb
+from std.Bool use Bool, cond, true, false, ◌&&◌, ◌||◌
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use refl, ◌≡◌
+from std.Logic use ◌⊎◌
+from Rattle.channel.specs use Input, Output, Log
+
+-- The high nibble identifies the host-authenticated role.
+abbrev pub next : ℕ → ℕ → ℕ
+next s op =
+    cond (ltb s 5 && eqb op 5) 6
+    (cond (eqb s 0 && eqb op 1) 1
+    (cond (eqb s 0 && eqb op 2) 2
+    (cond (eqb s 2 && eqb op 19) 3
+    (cond ((eqb s 1 || eqb s 3) && eqb op 35) 4
+    (cond (eqb s 4 && eqb op 52) 5 s)))))
+
+abbrev pub reply : ℕ → ℕ → ℕ
+reply s op = let t = next s op in cond (eqb s t) t (16 + t)
+
+pub terminal : (s op : ℕ) → 5 ≤ s → next s op ≡ s
+terminal s op closed = grind
+
+pub execute : (s op : ℕ) → s < 5 → next s op ≡ 5 → (s ≡ 4) × (op ≡ 52)
+execute s op active done = grind
+
+pub approve : (s op : ℕ) → s < 4 → next s op ≡ 4 →
+    ((s ≡ 1) ⊎ (s ≡ 3)) × (op ≡ 35)
+approve s op before ready = grind
+
+pub review : (s op : ℕ) → s < 3 → next s op ≡ 3 → (s ≡ 2) × (op ≡ 19)
+review s op before reviewed = grind
+
+pub withdraw : (s : ℕ) → s < 5 → next s 5 ≡ 6
+withdraw s active = grind
+
+abbrev pub fold : ℕ → List ℕ → ℕ
+fold s [] = s
+fold s (x ∷ xs) = fold (next s x) xs
+
+pub stays_closed : (xs : List ℕ) (s : ℕ) → 5 ≤ s → fold s xs ≡ s
+stays_closed [] s closed = refl
+stays_closed (x ∷ xs) s closed = rw (terminal s x closed) (stays_closed xs s closed)
+
+pub append : (xs ys : List ℕ) (s : ℕ) → fold s (xs ++ ys) ≡ fold (fold s xs) ys
+append [] ys s = refl
+append (x ∷ xs) ys s = append xs ys (next s x)
+
+abbrev pub stream : ℕ → List ℕ → List ℕ
+stream s [] = []
+stream s (x ∷ xs) = reply s x ∷ stream (next s x) xs
+
+abbrev pub replay : List ℕ → List ℕ → List ℕ
+replay past [] = []
+replay past (x ∷ xs) = reply (fold 0 past) x ∷ replay (past ++ [ x ]) xs
+
+pub sufficient : (xs past : List ℕ) → replay past xs ≡ stream (fold 0 past) xs
+sufficient [] past = refl
+sufficient (x ∷ xs) past = rw (sufficient xs (past ++ [ x ]), append past [ x ] 0) refl
+
+pub data Prefix : ℕ → Log → Type 0 where
+  initial : (s : ℕ) (h : Log) → Input [] h s → s ≤ 6 → Prefix s h
+  accepted : (s op : ℕ) (h j k : Log) → Prefix s h → Input h j op → op < 256 →
+    Output j k (reply s op) true → Prefix (next s op) k
+
+abbrev pub Session : ℕ → Log → Type 0
+Session code calls =
+    ((s : ℕ) × Input [] calls s × (6 < s) × (code ≡ cond (eqb s 257) 1 2)) ⊎
+    ((s : ℕ) × (h : Log) × Prefix s h ×
+        (((code ≡ 0) × Input h calls 256) ⊎
+         ((code ≡ 1) × (err : ℕ) × Input h calls err × (257 ≤ err)) ⊎
+         ((op : ℕ) × (j : Log) × Input h j op × (op < 256) ×
+             (code ≡ 1) × Output j calls (reply s op) false)))

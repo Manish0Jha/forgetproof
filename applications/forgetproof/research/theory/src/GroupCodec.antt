@@ -1,0 +1,56 @@
+from Research.Group use Edit, fold, replay, stream, sufficient
+from Prim.Native.Nat use ℕ
+from Research.Codec use field, parse, strict_field, scan, number, digits
+from Research.Canonical use same_bytes, exact, identical
+from std.Bool use Bool, true, ◌&&◌, ◌||◌
+from std.List use List, [], ◌∷◌
+from std.Path use ◌≡◌
+from native.Bool use leb, eqb
+
+abbrev pub State : Type 0
+State = ℕ × ℕ × ℕ × ℕ × ℕ × ℕ
+
+abbrev pub fits : State → Bool
+fits s = leb s.0 18446744073709551615 && leb s.1 18446744073709551615 &&
+    leb s.2 18446744073709551615 && leb s.3 18446744073709551615 &&
+    leb s.4 18446744073709551615 && leb s.5 18446744073709551615 &&
+    (leb 1 s.0 || (eqb s.1 0 && eqb s.2 0 && eqb s.3 0 && eqb s.4 0 && eqb s.5 0))
+
+abbrev pub save : State → List ℕ
+save s = 71 ∷ 50 ∷ 32 ∷ field s.0 (field s.1 (field s.2 (field s.3 (field s.4 (digits 19 s.5 [ 10 ])))))
+
+abbrev pub restore : List ℕ → State
+restore (_ ∷ _ ∷ _ ∷ bytes) =
+    let i = parse bytes in
+    let q = parse i.2 in
+    let u = parse q.2 in
+    let t = parse u.2 in
+    let a = parse t.2 in
+    (i.1, q.1, u.1, t.1, a.1, (scan 0 a.2).0)
+restore _ = (0, 0, 0, 0, 0, 0)
+
+pub invert : (s : State) → fits s ≡ true → restore (save s) ≡ s
+invert (i, q, u, t, a, b) h =
+    let tail = digits 19 b [ 10 ] in
+    rw (strict_field i (field q (field u (field t (field a tail)))) grind,
+        strict_field q (field u (field t (field a tail))) grind,
+        strict_field u (field t (field a tail)) grind, strict_field t (field a tail) grind,
+        strict_field a tail grind, number 19 b [ 10 ] grind) grind
+abbrev pub accepted : List ℕ → Bool
+accepted bs = fits (restore bs) && same_bytes bs (save (restore bs))
+
+pub exact_image : (bs : List ℕ) → accepted bs ≡ true →
+    (fits (restore bs) ≡ true) × (bs ≡ save (restore bs))
+exact_image bs h = (grind, exact bs (save (restore bs)) grind)
+
+pub complete : (s : State) → fits s ≡ true → accepted (save s) ≡ true
+complete s h = grind (invert s h, identical (save s))
+
+abbrev pub policy : State → ℕ × ℕ × ℕ × ℕ × ℕ
+policy s = (s.1, s.2, s.3, s.4, s.5)
+
+pub restart : (key : ℕ) (initial snapshot : State) (past future : List Edit) →
+    fits snapshot ≡ true → fold key (policy initial) past ≡ policy snapshot →
+    replay key (policy initial) past future ≡ stream key (policy (restore (save snapshot))) future
+restart key initial snapshot past future h reached =
+    grind (invert snapshot h, sufficient future past key (policy initial), reached)

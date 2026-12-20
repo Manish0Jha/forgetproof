@@ -1,0 +1,93 @@
+//! G2 has one shared cumulative budget and two exclusive deadlines.
+ghost { from Rattle.channel.specs use Own, Step, SaveG };
+use channel::{get, put};
+use crate::{prefix, amounts, column, EOF, IO_ERROR, LF, SPACE, decimal, expect, number, report};
+
+#[total]
+fn apply(cap: u64, used: u64, clock: u64, a: u64, b: u64, tag: u16, n: u64)
+    -> (u64, u64, u64, u64, u64, u8)
+    ensures { result ≡ specs.group_step cap used clock a b tag n }
+{
+    if tag == b'L' as u16 { return (n, used, clock, a, b, 1); }
+    if tag == b'T' as u16 && clock <= n { return (cap, used, n, a, b, 1); }
+    if tag == b'A' as u16 { return (cap, used, clock, n, b, 1); }
+    if tag == b'B' as u16 { return (cap, used, clock, a, n, 1); }
+    if (tag == b'X' as u16 || tag == b'Y' as u16) && n > 0 {
+        let until = if tag == b'X' as u16 { a } else { b };
+        if policy::purchase(cap, used, clock < until, n) {
+            return (cap, used + n, clock, a, b, 3);
+        }
+        return (cap, used, clock, a, b, 2);
+    }
+    (cap, used, clock, a, b, 0)
+}
+
+#[never_panics]
+fn save(i: u64, cap: u64, used: u64, clock: u64, a: u64, b: u64) -> bool
+    always io { Own Step io.log }
+    ensures io { SaveG i cap used clock a b io.old io.new result }
+{
+    if !prefix(b'G', b'2') { return false; }
+    if !amounts(i, cap, used) { return false; }
+    if !column(clock) { return false; }
+    if !column(a) { return false; }
+    if !decimal(b) { return false; }
+    put(b'\n')
+}
+
+#[never_panics]
+pub fn run() -> u8
+    always io { Own Step io.log }
+    ensures { result ≤ 2 }
+    ensures io { specs.runG io.old io.new result }
+{
+    let version = expect(b'2');
+    if version != 0 { return version; }
+    let space = expect(b' ');
+    if space != 0 { return space; }
+    let (e1, cursor) = number(SPACE);
+    if e1 != 0 { return e1; }
+    let (e2, ceiling) = number(SPACE);
+    if e2 != 0 { return e2; }
+    let (e3, spent) = number(SPACE);
+    if e3 != 0 { return e3; }
+    let (e4, time) = number(SPACE);
+    if e4 != 0 { return e4; }
+    let (e5, left) = number(SPACE);
+    if e5 != 0 { return e5; }
+    let (e6, right) = number(LF);
+    if e6 != 0 { return e6; }
+    if cursor == 0 && (ceiling != 0 || spent != 0 || time != 0 || left != 0 || right != 0) {
+        return 2;
+    }
+    let mut seq = cursor;
+    let mut cap = ceiling;
+    let mut used = spent;
+    let mut clock = time;
+    let mut a = left;
+    let mut b = right;
+    loop {
+        let tag = get();
+        if tag == EOF {
+            if save(seq, cap, used, clock, a, b) { return 0; }
+            return 1;
+        }
+        if tag == IO_ERROR { return 1; }
+        let sep = expect(b' ');
+        if sep != 0 { return sep; }
+        let (err, next) = number(SPACE);
+        if err != 0 { return err; }
+        if next == 0 || next - 1 != seq { return 2; }
+        let (problem, n) = number(LF);
+        if problem != 0 { return problem; }
+        let (limit, charged, tick, first, second, status) = apply(cap, used, clock, a, b, tag, n);
+        if status == 0 { return 2; }
+        if status >= 2 && !report(next, status == 3) { return 1; }
+        seq = next;
+        cap = limit;
+        used = charged;
+        clock = tick;
+        a = first;
+        b = second;
+    }
+}

@@ -1,0 +1,54 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌*◌, ◌-◌, ◌/◌, ◌%◌
+from native.Bool use eqb, leb, ltb
+from std.Bool use Bool, cond, false, true, ◌&&◌, ◌||◌
+
+-- A continuation digit must keep the accumulator canonical and in range.
+abbrev pub extend : ℕ → ℕ → Bool × ℕ
+extend value c =
+    let n = value * 10 + (c - 48) in
+    cond (ltb 0 value && leb 48 c && leb c 57 && leb n 18446744073709551615)
+        (true, n) (false, 0)
+
+abbrev pub ascii : ℕ → ℕ → ℕ
+ascii value place = 48 + ((value / place) % 10)
+
+-- D1 output is quota, cumulative usage, both permissions and status.
+-- 0 rejects, 1 edits, 2 denies, 3 approves.
+abbrev pub disclosure : ℕ → ℕ → Bool → Bool → ℕ → ℕ → ℕ × ℕ × Bool × Bool × ℕ
+disclosure q u c d tag n =
+    let reject : ℕ × ℕ × Bool × Bool × ℕ = (q, u, c, d, 0) in
+    cond (eqb tag 67 && leb n 1) (q, u, eqb n 1, d, 1)
+    (cond (eqb tag 68 && leb n 1) (q, u, c, eqb n 1, 1)
+    (cond (eqb tag 76) (n, u, c, d, 1)
+    (cond (eqb tag 88 && ltb 0 n)
+        (cond (c && d && leb (u + n) q) (q, u + n, c, d, 3) (q, u, c, d, 2))
+        reject)))
+
+abbrev pub first : ℕ → Bool × ℕ
+first c = cond (leb 48 c && leb c 57) (true, c - 48) (false, 0)
+
+-- The second gate is always zero in F1. Only the empty scope has cursor zero.
+abbrev pub valid_header : ℕ → ℕ → ℕ → ℕ → ℕ → Bool
+valid_header i cap used c d =
+    leb c 1 && leb d 1 &&
+    cond (eqb i 0) (eqb cap 0 && eqb used 0 && eqb c 0 && eqb d 0) true
+
+-- G2. Membership is an exclusive deadline per account, zero for removed.
+abbrev pub GroupReply : Type 0
+GroupReply = ℕ × ℕ × ℕ × ℕ × ℕ × ℕ
+
+abbrev pub group_step : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → GroupReply
+group_step cap used clock a b tag n =
+    let until = cond (eqb tag 88) a b in
+    let reject : GroupReply = (cap, used, clock, a, b, 0) in
+    cond (eqb tag 76) (n, used, clock, a, b, 1)
+    (cond (eqb tag 84 && leb clock n) (cap, used, n, a, b, 1)
+    (cond (eqb tag 65) (cap, used, clock, n, b, 1)
+    (cond (eqb tag 66) (cap, used, clock, a, n, 1)
+    (cond ((eqb tag 88 || eqb tag 89) && ltb 0 n)
+        (cond (ltb clock until && leb (used + n) cap)
+            (cap, used + n, clock, a, b, 3) (cap, used, clock, a, b, 2))
+        reject))))
+
+abbrev pub bad : ℕ → ℕ
+bad c = cond (eqb c 257) 1 2

@@ -1,0 +1,788 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+from Rattle.std.specs.Lemmas.Claims use only_own
+from std.Bool use true, false
+from std.Path use refl
+from Rattle.forgetproof.specs use priced
+from std.Bool use cond
+from std.Path use ◌≡◌
+mod Guarantee
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.forgetproof.crate.needs use number-loop-c-init-goal, number-loop-c-preserved-goal
+from Rattle.channel.specs use Acc, digit, more
+from std.Path use subst
+from Rattle.forgetproof.crate.needs use decimal-loop-place-init-goal, decimal-loop-place-preserved-goal, decimal-loop-place-2-init-goal, decimal-loop-place-2-preserved-goal
+from Rattle.channel.specs use top, skip, ready, sent
+from std.Logic use inr
+from Rattle.forgetproof.crate.needs use checkpoint-returns-then-not-put-goal
+from Rattle.forgetproof.crate.needs use checkpoint-returns-goal
+from Rattle.forgetproof.crate.needs use disclosure-save-returns-then-not-put-goal
+from Rattle.forgetproof.crate.needs use disclosure-save-returns-then-not-put-2-goal
+from Rattle.forgetproof.crate.needs use disclosure-save-returns-then-not-put-3-goal
+from Rattle.forgetproof.crate.needs use disclosure-save-returns-goal
+from Rattle.forgetproof.crate.needs use group-save-returns-then-not-column-goal
+from Rattle.forgetproof.crate.needs use group-save-returns-then-not-column-2-goal
+from Rattle.forgetproof.crate.needs use group-save-returns-then-not-decimal-goal
+from Rattle.forgetproof.crate.needs use group-save-returns-goal
+from std.Logic use inl
+from Rattle.channel.specs use started, advanced
+from Rattle.forgetproof.crate.needs use start-returns-then-e2-ne0-goal
+from Rattle.forgetproof.crate.needs use start-returns-then-e3-ne0-goal
+from Rattle.forgetproof.crate.needs use start-returns-then-e4-ne0-goal
+from Rattle.forgetproof.crate.needs use start-returns-then-not-valid_header-goal
+from Rattle.forgetproof.crate.needs use start-returns-goal
+from Rattle.forgetproof.crate.needs use purchases-returns-then-error-ne0-goal
+from Rattle.forgetproof.crate.needs use purchases-loop-kind-init-goal
+from Rattle.forgetproof.crate.needs use purchases-returns-then-checkpoint-goal
+from Rattle.forgetproof.crate.needs use purchases-returns-then-kind-eq256-goal
+from Rattle.forgetproof.crate.needs use purchases-returns-then-kind-goal
+from Rattle.forgetproof.crate.needs use purchases-returns-then-sep-ne0-goal
+from Rattle.forgetproof.crate.needs use purchases-returns-then-err-ne0-goal
+from Rattle.forgetproof.crate.needs use purchases-returns-then-problem-ne0-goal
+from Rattle.forgetproof.crate.needs use purchases-returns-then-status-eq0-goal
+from Rattle.forgetproof.crate.needs use purchases-returns-then-not-report-goal
+from Rattle.forgetproof.crate.needs use purchases-loop-kind-preserved-goal
+from Rattle.forgetproof.crate.needs use disclosure-run-returns-then-v-ne0-goal
+from Rattle.forgetproof.crate.needs use disclosure-run-returns-then-sp-ne0-goal
+from Rattle.forgetproof.crate.needs use disclosure-run-returns-then-e1-ne0-goal
+from Rattle.forgetproof.crate.needs use disclosure-run-returns-then-e2-ne0-goal
+from Rattle.forgetproof.crate.needs use disclosure-run-returns-then-e3-ne0-goal
+from Rattle.forgetproof.crate.needs use disclosure-run-returns-then-e4-ne0-goal
+from Rattle.forgetproof.crate.needs use disclosure-run-returns-then-e5-ne0-goal
+from Rattle.forgetproof.crate.needs use disclosure-run-returns-then-not-valid_header-goal
+from Rattle.forgetproof.crate.needs use disclosure-run-loop-kind-init-goal
+from Rattle.forgetproof.crate.needs use disclosure-run-returns-then-save-goal
+from Rattle.forgetproof.crate.needs use disclosure-run-returns-then-kind-eq256-goal
+from Rattle.forgetproof.crate.needs use disclosure-run-returns-then-sep-ne0-goal
+from Rattle.forgetproof.crate.needs use disclosure-run-returns-then-err-ne0-goal
+from Rattle.forgetproof.crate.needs use disclosure-run-returns-then-next-seq-goal
+from Rattle.forgetproof.crate.needs use disclosure-run-returns-then-issue-ne0-goal
+from Rattle.forgetproof.crate.needs use disclosure-run-returns-then-status-eq0-goal
+from Rattle.forgetproof.crate.needs use disclosure-run-returns-then-not-report-goal
+from Rattle.forgetproof.crate.needs use disclosure-run-loop-kind-preserved-goal
+from Rattle.forgetproof.crate.needs use group-run-returns-then-version-ne0-goal
+from Rattle.forgetproof.crate.needs use group-run-returns-then-space-ne0-goal
+from Rattle.forgetproof.crate.needs use group-run-returns-then-e1-ne0-goal
+from Rattle.forgetproof.crate.needs use group-run-returns-then-e2-ne0-goal
+from Rattle.forgetproof.crate.needs use group-run-returns-then-e3-ne0-goal
+from Rattle.forgetproof.crate.needs use group-run-returns-then-e4-ne0-goal
+from Rattle.forgetproof.crate.needs use group-run-returns-then-e5-ne0-goal
+from Rattle.forgetproof.crate.needs use group-run-returns-then-e6-ne0-goal
+from Rattle.forgetproof.crate.needs use group-run-returns-then-right-ne0-goal
+from Rattle.forgetproof.crate.needs use group-run-loop-tag-init-goal
+from Rattle.forgetproof.crate.needs use group-run-returns-then-save-goal
+from Rattle.forgetproof.crate.needs use group-run-returns-then-tag-eq256-goal
+from Rattle.forgetproof.crate.needs use group-run-returns-then-sep-ne0-goal
+from Rattle.forgetproof.crate.needs use group-run-returns-then-err-ne0-goal
+from Rattle.forgetproof.crate.needs use group-run-returns-then-next-seq-goal
+from Rattle.forgetproof.crate.needs use group-run-returns-then-problem-ne0-goal
+from Rattle.forgetproof.crate.needs use group-run-returns-then-status-eq0-goal
+from Rattle.forgetproof.crate.needs use group-run-returns-then-not-report-goal
+from Rattle.forgetproof.crate.needs use group-run-loop-tag-preserved-goal
+from Rattle.forgetproof.crate.needs use probes-emit-returns-then-n-gt0-2-goal
+from Rattle.forgetproof.crate.needs use probes-emit-returns-then-ceiling-gt0-goal
+from Rattle.forgetproof.crate.needs use probes-emit-returns-then-ceiling-gt0-2-goal
+from Rattle.forgetproof.crate.needs use probes-compare-returns-then-e1-ne0-goal
+from Rattle.forgetproof.crate.needs use probes-compare-returns-then-second-goal
+from Rattle.forgetproof.crate.needs use probes-compare-returns-then-e2-ne0-goal
+from Rattle.forgetproof.crate.needs use probes-compare-returns-then-last-cursor-goal
+from Rattle.forgetproof.crate.needs use probes-compare-returns-then-end-ne256-goal
+from Rattle.forgetproof.crate.needs use probes-compare-returns-goal
+from Rattle.forgetproof.crate.needs use main-returns-then-first-goal
+from Rattle.forgetproof.crate.needs use main-returns-then-first-2-goal
+from Rattle.forgetproof.crate.needs use main-returns-then-first-3-goal
+from Rattle.forgetproof.crate.needs use main-returns-goal
+
+
+pub number-loop-c-init {𝓁} : number-loop-c-init-goal {𝓁}
+number-loop-c-init k =
+    subst (Acc k.io.old k.args.end k.get-first.io) (grind)
+        (digit _ k.get-first.result k.get-first.ensures.io grind grind)
+
+pub number-loop-c-preserved {𝓁} : number-loop-c-preserved-goal {𝓁}
+number-loop-c-preserved k =
+    subst (Acc k.io.old k.args.end k.get-c.io) (grind)
+        (more _ _ _ k.get-c.result k.loop-c.invariant k.get-c.ensures.io
+            k.if-c-end.is grind grind grind grind)
+
+pub decimal-loop-place-init {𝓁} : decimal-loop-place-init-goal {𝓁}
+decimal-loop-place-init k = top
+
+pub decimal-loop-place-preserved {𝓁} : decimal-loop-place-preserved-goal {𝓁}
+decimal-loop-place-preserved k = rw k.place.is (skip _ k.loop-place.invariant grind grind)
+
+pub decimal-loop-place-2-init {𝓁} : decimal-loop-place-2-init-goal {𝓁}
+decimal-loop-place-2-init k = ready _ k.loop-place.invariant grind
+
+pub decimal-loop-place-2-preserved {𝓁} : decimal-loop-place-2-preserved-goal {𝓁}
+decimal-loop-place-2-preserved k =
+    rw k.place.is (sent _ _ _ k.loop-place-2.invariant grind grind)
+
+pub checkpoint-returns-then-not-put {𝓁} : checkpoint-returns-then-not-put-goal {𝓁}
+checkpoint-returns-then-not-put k =
+    record { plain = tt; io = inr (k.prefix.io, rw k.if-not-prefix.is at k.prefix.ensures.io,
+        inr (k.amounts.io, rw k.if-not-amounts.is at k.amounts.ensures.io, grind)) }
+
+pub checkpoint-returns {𝓁} : checkpoint-returns-goal {𝓁}
+checkpoint-returns k =
+    record { plain = tt; io = inr (k.prefix.io, rw k.if-not-prefix.is at k.prefix.ensures.io,
+        inr (k.amounts.io, rw k.if-not-amounts.is at k.amounts.ensures.io, grind)) }
+
+pub disclosure-save-returns-then-not-put {𝓁} : disclosure-save-returns-then-not-put-goal {𝓁}
+disclosure-save-returns-then-not-put k =
+    record { plain = tt; io = inr (k.prefix.io, rw k.if-not-prefix.is at k.prefix.ensures.io,
+        inr (k.amounts.io, rw k.if-not-amounts.is at k.amounts.ensures.io, grind)) }
+
+pub disclosure-save-returns-then-not-put-2 {𝓁} : disclosure-save-returns-then-not-put-2-goal {𝓁}
+disclosure-save-returns-then-not-put-2 k =
+    record { plain = tt; io = inr (k.prefix.io, rw k.if-not-prefix.is at k.prefix.ensures.io,
+        inr (k.amounts.io, rw k.if-not-amounts.is at k.amounts.ensures.io, grind)) }
+
+pub disclosure-save-returns-then-not-put-3 {𝓁} : disclosure-save-returns-then-not-put-3-goal {𝓁}
+disclosure-save-returns-then-not-put-3 k =
+    let value-consent : k.if-consent.value ≡ cond k.args.consent 49 48 = grind in
+    record { plain = tt; io = inr (k.prefix.io, rw k.if-not-prefix.is at k.prefix.ensures.io,
+        inr (k.amounts.io, rw k.if-not-amounts.is at k.amounts.ensures.io, inr (k.put.io, rw (k.if-not-put.is, value-consent) at k.put.ensures.io, grind))) }
+
+pub disclosure-save-returns {𝓁} : disclosure-save-returns-goal {𝓁}
+disclosure-save-returns k =
+    let value-consent : k.if-consent.value ≡ cond k.args.consent 49 48 = grind in
+    record { plain = tt; io = inr (k.prefix.io, rw k.if-not-prefix.is at k.prefix.ensures.io,
+        inr (k.amounts.io, rw k.if-not-amounts.is at k.amounts.ensures.io, inr (k.put.io, rw (k.if-not-put.is, value-consent) at k.put.ensures.io, grind))) }
+
+pub group-save-returns-then-not-column {𝓁} : group-save-returns-then-not-column-goal {𝓁}
+group-save-returns-then-not-column k =
+    record { plain = tt; io = inr (k.prefix.io, rw k.if-not-prefix.is at k.prefix.ensures.io,
+        inr (k.amounts.io, rw k.if-not-amounts.is at k.amounts.ensures.io, grind)) }
+
+pub group-save-returns-then-not-column-2 {𝓁} : group-save-returns-then-not-column-2-goal {𝓁}
+group-save-returns-then-not-column-2 k =
+    record { plain = tt; io = inr (k.prefix.io, rw k.if-not-prefix.is at k.prefix.ensures.io,
+        inr (k.amounts.io, rw k.if-not-amounts.is at k.amounts.ensures.io, grind)) }
+
+pub group-save-returns-then-not-decimal {𝓁} : group-save-returns-then-not-decimal-goal {𝓁}
+group-save-returns-then-not-decimal k =
+    record { plain = tt; io = inr (k.prefix.io, rw k.if-not-prefix.is at k.prefix.ensures.io,
+        inr (k.amounts.io, rw k.if-not-amounts.is at k.amounts.ensures.io, grind)) }
+
+pub group-save-returns {𝓁} : group-save-returns-goal {𝓁}
+group-save-returns k =
+    record { plain = tt; io = inr (k.prefix.io, rw k.if-not-prefix.is at k.prefix.ensures.io,
+        inr (k.amounts.io, rw k.if-not-amounts.is at k.amounts.ensures.io, inr (k.column.io, grind, grind))) }
+
+pub start-returns-then-e2-ne0 {𝓁} : start-returns-then-e2-ne0-goal {𝓁}
+start-returns-then-e2-ne0 k =
+    record { plain = grind; io = inr (inl (k.if-kind-2.is,
+        inr (k.expect-version.io, rw k.if-version-ne0.is at k.expect-version.ensures.io,
+        inr (k.expect-space.io, rw k.if-space-ne0.is at k.expect-space.ensures.io,
+        inr (k.number-e1.io, k.number-e1.result.1, rw k.if-e1-ne0.is at k.number-e1.ensures.io,
+        grind))))) }
+
+
+pub start-returns-then-e3-ne0 {𝓁} : start-returns-then-e3-ne0-goal {𝓁}
+start-returns-then-e3-ne0 k =
+    record { plain = grind; io = inr (inl (k.if-kind-2.is,
+        inr (k.expect-version.io, rw k.if-version-ne0.is at k.expect-version.ensures.io,
+        inr (k.expect-space.io, rw k.if-space-ne0.is at k.expect-space.ensures.io,
+        inr (k.number-e1.io, k.number-e1.result.1, rw k.if-e1-ne0.is at k.number-e1.ensures.io,
+        inr (k.number-e2.io, k.number-e2.result.1, rw k.if-e2-ne0.is at k.number-e2.ensures.io,
+        grind)))))) }
+
+
+pub start-returns-then-e4-ne0 {𝓁} : start-returns-then-e4-ne0-goal {𝓁}
+start-returns-then-e4-ne0 k =
+    record { plain = grind; io = inr (inl (k.if-kind-2.is,
+        inr (k.expect-version.io, rw k.if-version-ne0.is at k.expect-version.ensures.io,
+        inr (k.expect-space.io, rw k.if-space-ne0.is at k.expect-space.ensures.io,
+        inr (k.number-e1.io, k.number-e1.result.1, rw k.if-e1-ne0.is at k.number-e1.ensures.io,
+        inr (k.number-e2.io, k.number-e2.result.1, rw k.if-e2-ne0.is at k.number-e2.ensures.io,
+        inr (k.number-e3.io, k.number-e3.result.1, rw k.if-e3-ne0.is at k.number-e3.ensures.io,
+        grind))))))) }
+
+
+pub start-returns-then-not-valid_header {𝓁} : start-returns-then-not-valid_header-goal {𝓁}
+start-returns-then-not-valid_header k =
+    record { plain = grind; io = inr (inl (k.if-kind-2.is,
+        inr (k.expect-version.io, rw k.if-version-ne0.is at k.expect-version.ensures.io,
+        inr (k.expect-space.io, rw k.if-space-ne0.is at k.expect-space.ensures.io,
+        inr (k.number-e1.io, k.number-e1.result.1, rw k.if-e1-ne0.is at k.number-e1.ensures.io,
+        inr (k.number-e2.io, k.number-e2.result.1, rw k.if-e2-ne0.is at k.number-e2.ensures.io,
+        inr (k.number-e3.io, k.number-e3.result.1, rw k.if-e3-ne0.is at k.number-e3.ensures.io,
+        inr (k.number-e4.io, k.number-e4.result.1, rw k.if-e4-ne0.is at k.number-e4.ensures.io,
+        grind)))))))) }
+
+
+pub start-returns {𝓁} : start-returns-goal {𝓁}
+start-returns k =
+    record { plain = grind; io = inr (inl (k.if-kind-2.is,
+        inr (k.expect-version.io, rw k.if-version-ne0.is at k.expect-version.ensures.io,
+        inr (k.expect-space.io, rw k.if-space-ne0.is at k.expect-space.ensures.io,
+        inr (k.number-e1.io, k.number-e1.result.1, rw k.if-e1-ne0.is at k.number-e1.ensures.io,
+        inr (k.number-e2.io, k.number-e2.result.1, rw k.if-e2-ne0.is at k.number-e2.ensures.io,
+        inr (k.number-e3.io, k.number-e3.result.1, rw k.if-e3-ne0.is at k.number-e3.ensures.io,
+        inr (k.number-e4.io, k.number-e4.result.1, rw k.if-e4-ne0.is at k.number-e4.ensures.io,
+        grind)))))))) }
+
+
+pub purchases-returns-then-error-ne0 {𝓁} : purchases-returns-then-error-ne0-goal {𝓁}
+purchases-returns-then-error-ne0 k =
+    record { plain = grind; io = inl ((k.start-error.result.1, k.start-error.result.2, k.start-error.result.3, k.start-error.result.4), grind, k.start-error.ensures.io) }
+
+
+pub purchases-loop-kind-init {𝓁} : purchases-loop-kind-init-goal {𝓁}
+purchases-loop-kind-init k =
+    started (k.start-error.result.1, k.start-error.result.2, k.start-error.result.3, k.start-error.result.4) _ (rw k.if-error-ne0.is at k.start-error.ensures.io)
+
+
+pub purchases-returns-then-checkpoint {𝓁} : purchases-returns-then-checkpoint-goal {𝓁}
+purchases-returns-then-checkpoint k =
+    record { plain = grind; io = inr ((k.loop-kind.last, k.loop-kind.cap, k.loop-kind.spent, k.loop-kind.enabled),
+        k.loop-kind.io, k.loop-kind.invariant, grind) }
+
+
+pub purchases-returns-then-kind-eq256 {𝓁} : purchases-returns-then-kind-eq256-goal {𝓁}
+purchases-returns-then-kind-eq256 k =
+    record { plain = grind; io = inr ((k.loop-kind.last, k.loop-kind.cap, k.loop-kind.spent, k.loop-kind.enabled),
+        k.loop-kind.io, k.loop-kind.invariant, inl (k.get-kind.io,
+        rw k.if-kind-eq256.is at k.get-kind.ensures.io, inr (refl, rw k.if-checkpoint.is at k.checkpoint.ensures.io))) }
+
+
+pub purchases-returns-then-kind {𝓁} : purchases-returns-then-kind-goal {𝓁}
+purchases-returns-then-kind k =
+    record { plain = grind; io = inr ((k.loop-kind.last, k.loop-kind.cap, k.loop-kind.spent, k.loop-kind.enabled),
+        k.loop-kind.io, k.loop-kind.invariant, grind) }
+
+
+pub purchases-returns-then-sep-ne0 {𝓁} : purchases-returns-then-sep-ne0-goal {𝓁}
+purchases-returns-then-sep-ne0 k =
+    record { plain = grind; io = inr ((k.loop-kind.last, k.loop-kind.cap, k.loop-kind.spent, k.loop-kind.enabled),
+        k.loop-kind.io, k.loop-kind.invariant, grind) }
+
+
+pub purchases-returns-then-err-ne0 {𝓁} : purchases-returns-then-err-ne0-goal {𝓁}
+purchases-returns-then-err-ne0 k =
+    record { plain = grind; io = inr ((k.loop-kind.last, k.loop-kind.cap, k.loop-kind.spent, k.loop-kind.enabled),
+        k.loop-kind.io, k.loop-kind.invariant, inr (inr (inr (k.get-kind.io, k.get-kind.result, k.get-kind.ensures.io, grind,
+            inr (k.expect-sep.io, rw k.if-sep-ne0.is at k.expect-sep.ensures.io, grind))))) }
+
+
+pub purchases-returns-then-problem-ne0 {𝓁} : purchases-returns-then-problem-ne0-goal {𝓁}
+purchases-returns-then-problem-ne0 k =
+    let delimiter : k.if-priced.end ≡ cond (priced k.get-kind.result) 32 10 = grind in
+    record { plain = grind; io = inr ((k.loop-kind.last, k.loop-kind.cap, k.loop-kind.spent, k.loop-kind.enabled),
+        k.loop-kind.io, k.loop-kind.invariant, inr (inr (inr (k.get-kind.io, k.get-kind.result, k.get-kind.ensures.io, grind,
+            inr (k.expect-sep.io, rw k.if-sep-ne0.is at k.expect-sep.ensures.io, inr (k.number-err.io,
+            k.number-err.result.1, rw (k.if-err-ne0.is, delimiter) at k.number-err.ensures.io, grind)))))) }
+
+
+pub purchases-returns-then-status-eq0 {𝓁} : purchases-returns-then-status-eq0-goal {𝓁}
+purchases-returns-then-status-eq0 k =
+    let delimiter : k.if-priced.end ≡ cond (priced k.get-kind.result) 32 10 = grind in
+    record { plain = grind; io = inr ((k.loop-kind.last, k.loop-kind.cap, k.loop-kind.spent, k.loop-kind.enabled),
+        k.loop-kind.io, k.loop-kind.invariant, inr (inr (inr (k.get-kind.io, k.get-kind.result, k.get-kind.ensures.io, grind,
+            inr (k.expect-sep.io, rw k.if-sep-ne0.is at k.expect-sep.ensures.io, inr (k.number-err.io,
+            k.number-err.result.1, rw (k.if-err-ne0.is, delimiter) at k.number-err.ensures.io,
+            elim k.if-priced-2.branch [
+              inl way ↦
+                let yes-price : priced k.get-kind.result ≡ true = grind in
+                rw yes-price (inr (k.if-priced-2.io, k.if-priced-2.cents, grind, grind))
+            | inr way ↦
+                let no-price : priced k.get-kind.result ≡ false = grind in
+                rw no-price grind ])))))) }
+
+
+pub purchases-returns-then-not-report {𝓁} : purchases-returns-then-not-report-goal {𝓁}
+purchases-returns-then-not-report k =
+    let delimiter : k.if-priced.end ≡ cond (priced k.get-kind.result) 32 10 = grind in
+    record { plain = grind; io = inr ((k.loop-kind.last, k.loop-kind.cap, k.loop-kind.spent, k.loop-kind.enabled),
+        k.loop-kind.io, k.loop-kind.invariant, inr (inr (inr (k.get-kind.io, k.get-kind.result, k.get-kind.ensures.io, grind,
+            inr (k.expect-sep.io, rw k.if-sep-ne0.is at k.expect-sep.ensures.io, inr (k.number-err.io,
+            k.number-err.result.1, rw (k.if-err-ne0.is, delimiter) at k.number-err.ensures.io,
+            elim k.if-priced-2.branch [
+              inl way ↦
+                let yes-price : priced k.get-kind.result ≡ true = grind in
+                rw yes-price (inr (k.if-priced-2.io, k.if-priced-2.cents, grind, grind))
+            | inr way ↦
+                let no-price : priced k.get-kind.result ≡ false = grind in
+                rw no-price grind ])))))) }
+
+
+pub purchases-loop-kind-preserved {𝓁} : purchases-loop-kind-preserved-goal {𝓁}
+purchases-loop-kind-preserved k =
+    let delimiter : k.if-priced.end ≡ cond (priced k.get-kind.result) 32 10 = grind in
+    advanced _ _ _ _ k.loop-kind.invariant (k.get-kind.io, k.get-kind.result, k.get-kind.ensures.io, grind,
+            inr (k.expect-sep.io, rw k.if-sep-ne0.is at k.expect-sep.ensures.io, inr (k.number-err.io,
+            k.number-err.result.1, rw (k.if-err-ne0.is, delimiter) at k.number-err.ensures.io,
+            elim k.if-priced-2.branch [
+              inl way ↦
+                let yes-price : priced k.get-kind.result ≡ true = grind in
+                rw yes-price (inr (k.if-priced-2.io, k.if-priced-2.cents, grind, grind))
+            | inr way ↦
+                let no-price : priced k.get-kind.result ≡ false = grind in
+                rw no-price grind ])))
+
+
+pub disclosure-run-returns-then-v-ne0 {𝓁} : disclosure-run-returns-then-v-ne0-goal {𝓁}
+disclosure-run-returns-then-v-ne0 k =
+    record { plain = grind; io = inl ((0, 0, 0, false, false), grind,
+        grind) }
+
+
+pub disclosure-run-returns-then-sp-ne0 {𝓁} : disclosure-run-returns-then-sp-ne0-goal {𝓁}
+disclosure-run-returns-then-sp-ne0 k =
+    record { plain = grind; io = inl ((0, 0, 0, false, false), grind,
+        inr (k.expect-v.io, rw k.if-v-ne0.is at k.expect-v.ensures.io,
+        grind)) }
+
+
+pub disclosure-run-returns-then-e1-ne0 {𝓁} : disclosure-run-returns-then-e1-ne0-goal {𝓁}
+disclosure-run-returns-then-e1-ne0 k =
+    record { plain = grind; io = inl ((0, 0, 0, false, false), grind,
+        inr (k.expect-v.io, rw k.if-v-ne0.is at k.expect-v.ensures.io,
+        inr (k.expect-sp.io, rw k.if-sp-ne0.is at k.expect-sp.ensures.io,
+        grind))) }
+
+
+pub disclosure-run-returns-then-e2-ne0 {𝓁} : disclosure-run-returns-then-e2-ne0-goal {𝓁}
+disclosure-run-returns-then-e2-ne0 k =
+    record { plain = grind; io = inl ((0, 0, 0, false, false), grind,
+        inr (k.expect-v.io, rw k.if-v-ne0.is at k.expect-v.ensures.io,
+        inr (k.expect-sp.io, rw k.if-sp-ne0.is at k.expect-sp.ensures.io,
+        inr (k.number-e1.io, k.number-e1.result.1, rw k.if-e1-ne0.is at k.number-e1.ensures.io,
+        grind)))) }
+
+
+pub disclosure-run-returns-then-e3-ne0 {𝓁} : disclosure-run-returns-then-e3-ne0-goal {𝓁}
+disclosure-run-returns-then-e3-ne0 k =
+    record { plain = grind; io = inl ((0, 0, 0, false, false), grind,
+        inr (k.expect-v.io, rw k.if-v-ne0.is at k.expect-v.ensures.io,
+        inr (k.expect-sp.io, rw k.if-sp-ne0.is at k.expect-sp.ensures.io,
+        inr (k.number-e1.io, k.number-e1.result.1, rw k.if-e1-ne0.is at k.number-e1.ensures.io,
+        inr (k.number-e2.io, k.number-e2.result.1, rw k.if-e2-ne0.is at k.number-e2.ensures.io,
+        grind))))) }
+
+
+pub disclosure-run-returns-then-e4-ne0 {𝓁} : disclosure-run-returns-then-e4-ne0-goal {𝓁}
+disclosure-run-returns-then-e4-ne0 k =
+    record { plain = grind; io = inl ((0, 0, 0, false, false), grind,
+        inr (k.expect-v.io, rw k.if-v-ne0.is at k.expect-v.ensures.io,
+        inr (k.expect-sp.io, rw k.if-sp-ne0.is at k.expect-sp.ensures.io,
+        inr (k.number-e1.io, k.number-e1.result.1, rw k.if-e1-ne0.is at k.number-e1.ensures.io,
+        inr (k.number-e2.io, k.number-e2.result.1, rw k.if-e2-ne0.is at k.number-e2.ensures.io,
+        inr (k.number-e3.io, k.number-e3.result.1, rw k.if-e3-ne0.is at k.number-e3.ensures.io,
+        grind)))))) }
+
+
+pub disclosure-run-returns-then-e5-ne0 {𝓁} : disclosure-run-returns-then-e5-ne0-goal {𝓁}
+disclosure-run-returns-then-e5-ne0 k =
+    record { plain = grind; io = inl ((0, 0, 0, false, false), grind,
+        inr (k.expect-v.io, rw k.if-v-ne0.is at k.expect-v.ensures.io,
+        inr (k.expect-sp.io, rw k.if-sp-ne0.is at k.expect-sp.ensures.io,
+        inr (k.number-e1.io, k.number-e1.result.1, rw k.if-e1-ne0.is at k.number-e1.ensures.io,
+        inr (k.number-e2.io, k.number-e2.result.1, rw k.if-e2-ne0.is at k.number-e2.ensures.io,
+        inr (k.number-e3.io, k.number-e3.result.1, rw k.if-e3-ne0.is at k.number-e3.ensures.io,
+        inr (k.number-e4.io, k.number-e4.result.1, rw k.if-e4-ne0.is at k.number-e4.ensures.io,
+        grind))))))) }
+
+
+pub disclosure-run-returns-then-not-valid_header {𝓁} : disclosure-run-returns-then-not-valid_header-goal {𝓁}
+disclosure-run-returns-then-not-valid_header k =
+    record { plain = grind; io = inl ((0, 0, 0, false, false), grind,
+        inr (k.expect-v.io, rw k.if-v-ne0.is at k.expect-v.ensures.io,
+        inr (k.expect-sp.io, rw k.if-sp-ne0.is at k.expect-sp.ensures.io,
+        inr (k.number-e1.io, k.number-e1.result.1, rw k.if-e1-ne0.is at k.number-e1.ensures.io,
+        inr (k.number-e2.io, k.number-e2.result.1, rw k.if-e2-ne0.is at k.number-e2.ensures.io,
+        inr (k.number-e3.io, k.number-e3.result.1, rw k.if-e3-ne0.is at k.number-e3.ensures.io,
+        inr (k.number-e4.io, k.number-e4.result.1, rw k.if-e4-ne0.is at k.number-e4.ensures.io,
+        inr (k.number-e5.io, k.number-e5.result.1, rw k.if-e5-ne0.is at k.number-e5.ensures.io,
+        grind)))))))) }
+
+
+pub disclosure-run-loop-kind-init {𝓁} : disclosure-run-loop-kind-init-goal {𝓁}
+disclosure-run-loop-kind-init k =
+    started _ _ (
+        inr (k.expect-v.io, rw k.if-v-ne0.is at k.expect-v.ensures.io,
+        inr (k.expect-sp.io, rw k.if-sp-ne0.is at k.expect-sp.ensures.io,
+        inr (k.number-e1.io, k.number-e1.result.1, rw k.if-e1-ne0.is at k.number-e1.ensures.io,
+        inr (k.number-e2.io, k.number-e2.result.1, rw k.if-e2-ne0.is at k.number-e2.ensures.io,
+        inr (k.number-e3.io, k.number-e3.result.1, rw k.if-e3-ne0.is at k.number-e3.ensures.io,
+        inr (k.number-e4.io, k.number-e4.result.1, rw k.if-e4-ne0.is at k.number-e4.ensures.io,
+        inr (k.number-e5.io, k.number-e5.result.1, rw k.if-e5-ne0.is at k.number-e5.ensures.io,
+        grind))))))))
+
+
+pub disclosure-run-returns-then-save {𝓁} : disclosure-run-returns-then-save-goal {𝓁}
+disclosure-run-returns-then-save k =
+    record { plain = grind; io = inr ((k.loop-kind.seq, k.loop-kind.quota, k.loop-kind.used, k.loop-kind.consent, k.loop-kind.delegate),
+        k.loop-kind.io, k.loop-kind.invariant,
+        inl (k.get-kind.io, rw k.if-kind-eq256.is at k.get-kind.ensures.io, inl (refl, rw k.if-save.is at k.save.ensures.io))) }
+
+
+pub disclosure-run-returns-then-kind-eq256 {𝓁} : disclosure-run-returns-then-kind-eq256-goal {𝓁}
+disclosure-run-returns-then-kind-eq256 k =
+    record { plain = grind; io = inr ((k.loop-kind.seq, k.loop-kind.quota, k.loop-kind.used, k.loop-kind.consent, k.loop-kind.delegate),
+        k.loop-kind.io, k.loop-kind.invariant,
+        inl (k.get-kind.io, rw k.if-kind-eq256.is at k.get-kind.ensures.io, inr (refl, rw k.if-save.is at k.save.ensures.io))) }
+
+
+pub disclosure-run-returns-then-sep-ne0 {𝓁} : disclosure-run-returns-then-sep-ne0-goal {𝓁}
+disclosure-run-returns-then-sep-ne0 k =
+    record { plain = grind; io = inr ((k.loop-kind.seq, k.loop-kind.quota, k.loop-kind.used, k.loop-kind.consent, k.loop-kind.delegate),
+        k.loop-kind.io, k.loop-kind.invariant,
+        inr (inr (k.get-kind.io, k.get-kind.result, k.get-kind.ensures.io, grind, grind,
+        grind))) }
+
+
+pub disclosure-run-returns-then-err-ne0 {𝓁} : disclosure-run-returns-then-err-ne0-goal {𝓁}
+disclosure-run-returns-then-err-ne0 k =
+    record { plain = grind; io = inr ((k.loop-kind.seq, k.loop-kind.quota, k.loop-kind.used, k.loop-kind.consent, k.loop-kind.delegate),
+        k.loop-kind.io, k.loop-kind.invariant,
+        inr (inr (k.get-kind.io, k.get-kind.result, k.get-kind.ensures.io, grind, grind,
+        inr (k.expect-sep.io, rw k.if-sep-ne0.is at k.expect-sep.ensures.io,
+        grind)))) }
+
+
+pub disclosure-run-returns-then-next-seq {𝓁} : disclosure-run-returns-then-next-seq-goal {𝓁}
+disclosure-run-returns-then-next-seq k =
+    record { plain = grind; io = inr ((k.loop-kind.seq, k.loop-kind.quota, k.loop-kind.used, k.loop-kind.consent, k.loop-kind.delegate),
+        k.loop-kind.io, k.loop-kind.invariant,
+        inr (inr (k.get-kind.io, k.get-kind.result, k.get-kind.ensures.io, grind, grind,
+        inr (k.expect-sep.io, rw k.if-sep-ne0.is at k.expect-sep.ensures.io,
+        inr (k.number-err.io, k.number-err.result.1, rw k.if-err-ne0.is at k.number-err.ensures.io,
+        grind))))) }
+
+
+pub disclosure-run-returns-then-issue-ne0 {𝓁} : disclosure-run-returns-then-issue-ne0-goal {𝓁}
+disclosure-run-returns-then-issue-ne0 k =
+    record { plain = grind; io = inr ((k.loop-kind.seq, k.loop-kind.quota, k.loop-kind.used, k.loop-kind.consent, k.loop-kind.delegate),
+        k.loop-kind.io, k.loop-kind.invariant,
+        inr (inr (k.get-kind.io, k.get-kind.result, k.get-kind.ensures.io, grind, grind,
+        inr (k.expect-sep.io, rw k.if-sep-ne0.is at k.expect-sep.ensures.io,
+        inr (k.number-err.io, k.number-err.result.1, rw k.if-err-ne0.is at k.number-err.ensures.io,
+        grind))))) }
+
+
+pub disclosure-run-returns-then-status-eq0 {𝓁} : disclosure-run-returns-then-status-eq0-goal {𝓁}
+disclosure-run-returns-then-status-eq0 k =
+    record { plain = grind; io = inr ((k.loop-kind.seq, k.loop-kind.quota, k.loop-kind.used, k.loop-kind.consent, k.loop-kind.delegate),
+        k.loop-kind.io, k.loop-kind.invariant,
+        inr (inr (k.get-kind.io, k.get-kind.result, k.get-kind.ensures.io, grind, grind,
+        inr (k.expect-sep.io, rw k.if-sep-ne0.is at k.expect-sep.ensures.io,
+        inr (k.number-err.io, k.number-err.result.1, rw k.if-err-ne0.is at k.number-err.ensures.io,
+        inr (grind,
+        inr (k.number-issue.io, k.number-issue.result.1, rw k.if-issue-ne0.is at k.number-issue.ensures.io, grind))))))) }
+
+
+pub disclosure-run-returns-then-not-report {𝓁} : disclosure-run-returns-then-not-report-goal {𝓁}
+disclosure-run-returns-then-not-report k =
+    record { plain = grind; io = inr ((k.loop-kind.seq, k.loop-kind.quota, k.loop-kind.used, k.loop-kind.consent, k.loop-kind.delegate),
+        k.loop-kind.io, k.loop-kind.invariant,
+        inr (inr (k.get-kind.io, k.get-kind.result, k.get-kind.ensures.io, grind, grind,
+        inr (k.expect-sep.io, rw k.if-sep-ne0.is at k.expect-sep.ensures.io,
+        inr (k.number-err.io, k.number-err.result.1, rw k.if-err-ne0.is at k.number-err.ensures.io,
+        inr (grind,
+        inr (k.number-issue.io, k.number-issue.result.1, rw k.if-issue-ne0.is at k.number-issue.ensures.io, grind))))))) }
+
+
+pub disclosure-run-loop-kind-preserved {𝓁} : disclosure-run-loop-kind-preserved-goal {𝓁}
+disclosure-run-loop-kind-preserved k =
+    advanced _ _ _ _ k.loop-kind.invariant
+        (k.get-kind.io, k.get-kind.result, k.get-kind.ensures.io, grind, grind,
+        inr (k.expect-sep.io, rw k.if-sep-ne0.is at k.expect-sep.ensures.io,
+        inr (k.number-err.io, k.number-err.result.1, rw k.if-err-ne0.is at k.number-err.ensures.io,
+        inr (grind,
+        inr (k.number-issue.io, k.number-issue.result.1, rw k.if-issue-ne0.is at k.number-issue.ensures.io, grind)))))
+
+
+pub group-run-returns-then-version-ne0 {𝓁} : group-run-returns-then-version-ne0-goal {𝓁}
+group-run-returns-then-version-ne0 k =
+    record { plain = grind; io = inl ((0, 0, 0, 0, 0, 0), grind,
+        grind) }
+
+
+pub group-run-returns-then-space-ne0 {𝓁} : group-run-returns-then-space-ne0-goal {𝓁}
+group-run-returns-then-space-ne0 k =
+    record { plain = grind; io = inl ((0, 0, 0, 0, 0, 0), grind,
+        inr (k.expect-version.io, rw k.if-version-ne0.is at k.expect-version.ensures.io,
+        grind)) }
+
+
+pub group-run-returns-then-e1-ne0 {𝓁} : group-run-returns-then-e1-ne0-goal {𝓁}
+group-run-returns-then-e1-ne0 k =
+    record { plain = grind; io = inl ((0, 0, 0, 0, 0, 0), grind,
+        inr (k.expect-version.io, rw k.if-version-ne0.is at k.expect-version.ensures.io,
+        inr (k.expect-space.io, rw k.if-space-ne0.is at k.expect-space.ensures.io,
+        grind))) }
+
+
+pub group-run-returns-then-e2-ne0 {𝓁} : group-run-returns-then-e2-ne0-goal {𝓁}
+group-run-returns-then-e2-ne0 k =
+    record { plain = grind; io = inl ((0, 0, 0, 0, 0, 0), grind,
+        inr (k.expect-version.io, rw k.if-version-ne0.is at k.expect-version.ensures.io,
+        inr (k.expect-space.io, rw k.if-space-ne0.is at k.expect-space.ensures.io,
+        inr (k.number-e1.io, k.number-e1.result.1, rw k.if-e1-ne0.is at k.number-e1.ensures.io,
+        grind)))) }
+
+
+pub group-run-returns-then-e3-ne0 {𝓁} : group-run-returns-then-e3-ne0-goal {𝓁}
+group-run-returns-then-e3-ne0 k =
+    record { plain = grind; io = inl ((0, 0, 0, 0, 0, 0), grind,
+        inr (k.expect-version.io, rw k.if-version-ne0.is at k.expect-version.ensures.io,
+        inr (k.expect-space.io, rw k.if-space-ne0.is at k.expect-space.ensures.io,
+        inr (k.number-e1.io, k.number-e1.result.1, rw k.if-e1-ne0.is at k.number-e1.ensures.io,
+        inr (k.number-e2.io, k.number-e2.result.1, rw k.if-e2-ne0.is at k.number-e2.ensures.io,
+        grind))))) }
+
+
+pub group-run-returns-then-e4-ne0 {𝓁} : group-run-returns-then-e4-ne0-goal {𝓁}
+group-run-returns-then-e4-ne0 k =
+    record { plain = grind; io = inl ((0, 0, 0, 0, 0, 0), grind,
+        inr (k.expect-version.io, rw k.if-version-ne0.is at k.expect-version.ensures.io,
+        inr (k.expect-space.io, rw k.if-space-ne0.is at k.expect-space.ensures.io,
+        inr (k.number-e1.io, k.number-e1.result.1, rw k.if-e1-ne0.is at k.number-e1.ensures.io,
+        inr (k.number-e2.io, k.number-e2.result.1, rw k.if-e2-ne0.is at k.number-e2.ensures.io,
+        inr (k.number-e3.io, k.number-e3.result.1, rw k.if-e3-ne0.is at k.number-e3.ensures.io,
+        grind)))))) }
+
+
+pub group-run-returns-then-e5-ne0 {𝓁} : group-run-returns-then-e5-ne0-goal {𝓁}
+group-run-returns-then-e5-ne0 k =
+    record { plain = grind; io = inl ((0, 0, 0, 0, 0, 0), grind,
+        inr (k.expect-version.io, rw k.if-version-ne0.is at k.expect-version.ensures.io,
+        inr (k.expect-space.io, rw k.if-space-ne0.is at k.expect-space.ensures.io,
+        inr (k.number-e1.io, k.number-e1.result.1, rw k.if-e1-ne0.is at k.number-e1.ensures.io,
+        inr (k.number-e2.io, k.number-e2.result.1, rw k.if-e2-ne0.is at k.number-e2.ensures.io,
+        inr (k.number-e3.io, k.number-e3.result.1, rw k.if-e3-ne0.is at k.number-e3.ensures.io,
+        inr (k.number-e4.io, k.number-e4.result.1, rw k.if-e4-ne0.is at k.number-e4.ensures.io,
+        grind))))))) }
+
+
+pub group-run-returns-then-e6-ne0 {𝓁} : group-run-returns-then-e6-ne0-goal {𝓁}
+group-run-returns-then-e6-ne0 k =
+    record { plain = grind; io = inl ((0, 0, 0, 0, 0, 0), grind,
+        inr (k.expect-version.io, rw k.if-version-ne0.is at k.expect-version.ensures.io,
+        inr (k.expect-space.io, rw k.if-space-ne0.is at k.expect-space.ensures.io,
+        inr (k.number-e1.io, k.number-e1.result.1, rw k.if-e1-ne0.is at k.number-e1.ensures.io,
+        inr (k.number-e2.io, k.number-e2.result.1, rw k.if-e2-ne0.is at k.number-e2.ensures.io,
+        inr (k.number-e3.io, k.number-e3.result.1, rw k.if-e3-ne0.is at k.number-e3.ensures.io,
+        inr (k.number-e4.io, k.number-e4.result.1, rw k.if-e4-ne0.is at k.number-e4.ensures.io,
+        inr (k.number-e5.io, k.number-e5.result.1, rw k.if-e5-ne0.is at k.number-e5.ensures.io,
+        grind)))))))) }
+
+
+pub group-run-returns-then-right-ne0 {𝓁} : group-run-returns-then-right-ne0-goal {𝓁}
+group-run-returns-then-right-ne0 k =
+    record { plain = grind; io = inl ((0, 0, 0, 0, 0, 0), grind,
+        inr (k.expect-version.io, rw k.if-version-ne0.is at k.expect-version.ensures.io,
+        inr (k.expect-space.io, rw k.if-space-ne0.is at k.expect-space.ensures.io,
+        inr (k.number-e1.io, k.number-e1.result.1, rw k.if-e1-ne0.is at k.number-e1.ensures.io,
+        inr (k.number-e2.io, k.number-e2.result.1, rw k.if-e2-ne0.is at k.number-e2.ensures.io,
+        inr (k.number-e3.io, k.number-e3.result.1, rw k.if-e3-ne0.is at k.number-e3.ensures.io,
+        inr (k.number-e4.io, k.number-e4.result.1, rw k.if-e4-ne0.is at k.number-e4.ensures.io,
+        inr (k.number-e5.io, k.number-e5.result.1, rw k.if-e5-ne0.is at k.number-e5.ensures.io,
+        inr (k.number-e6.io, k.number-e6.result.1, rw k.if-e6-ne0.is at k.number-e6.ensures.io,
+        grind))))))))) }
+
+
+pub group-run-loop-tag-init {𝓁} : group-run-loop-tag-init-goal {𝓁}
+group-run-loop-tag-init k =
+    started _ _ (
+        inr (k.expect-version.io, rw k.if-version-ne0.is at k.expect-version.ensures.io,
+        inr (k.expect-space.io, rw k.if-space-ne0.is at k.expect-space.ensures.io,
+        inr (k.number-e1.io, k.number-e1.result.1, rw k.if-e1-ne0.is at k.number-e1.ensures.io,
+        inr (k.number-e2.io, k.number-e2.result.1, rw k.if-e2-ne0.is at k.number-e2.ensures.io,
+        inr (k.number-e3.io, k.number-e3.result.1, rw k.if-e3-ne0.is at k.number-e3.ensures.io,
+        inr (k.number-e4.io, k.number-e4.result.1, rw k.if-e4-ne0.is at k.number-e4.ensures.io,
+        inr (k.number-e5.io, k.number-e5.result.1, rw k.if-e5-ne0.is at k.number-e5.ensures.io,
+        inr (k.number-e6.io, k.number-e6.result.1, rw k.if-e6-ne0.is at k.number-e6.ensures.io,
+        grind)))))))))
+
+
+pub group-run-returns-then-save {𝓁} : group-run-returns-then-save-goal {𝓁}
+group-run-returns-then-save k =
+    record { plain = grind; io = inr ((k.loop-tag.seq, k.loop-tag.cap, k.loop-tag.used, k.loop-tag.clock, k.loop-tag.a, k.loop-tag.b),
+        k.loop-tag.io, k.loop-tag.invariant,
+        inl (k.get-tag.io, rw k.if-tag-eq256.is at k.get-tag.ensures.io, inl (refl, rw k.if-save.is at k.save.ensures.io))) }
+
+
+pub group-run-returns-then-tag-eq256 {𝓁} : group-run-returns-then-tag-eq256-goal {𝓁}
+group-run-returns-then-tag-eq256 k =
+    record { plain = grind; io = inr ((k.loop-tag.seq, k.loop-tag.cap, k.loop-tag.used, k.loop-tag.clock, k.loop-tag.a, k.loop-tag.b),
+        k.loop-tag.io, k.loop-tag.invariant,
+        inl (k.get-tag.io, rw k.if-tag-eq256.is at k.get-tag.ensures.io, inr (refl, rw k.if-save.is at k.save.ensures.io))) }
+
+
+pub group-run-returns-then-sep-ne0 {𝓁} : group-run-returns-then-sep-ne0-goal {𝓁}
+group-run-returns-then-sep-ne0 k =
+    record { plain = grind; io = inr ((k.loop-tag.seq, k.loop-tag.cap, k.loop-tag.used, k.loop-tag.clock, k.loop-tag.a, k.loop-tag.b),
+        k.loop-tag.io, k.loop-tag.invariant,
+        inr (inr (k.get-tag.io, k.get-tag.result, k.get-tag.ensures.io, grind, grind,
+        grind))) }
+
+
+pub group-run-returns-then-err-ne0 {𝓁} : group-run-returns-then-err-ne0-goal {𝓁}
+group-run-returns-then-err-ne0 k =
+    record { plain = grind; io = inr ((k.loop-tag.seq, k.loop-tag.cap, k.loop-tag.used, k.loop-tag.clock, k.loop-tag.a, k.loop-tag.b),
+        k.loop-tag.io, k.loop-tag.invariant,
+        inr (inr (k.get-tag.io, k.get-tag.result, k.get-tag.ensures.io, grind, grind,
+        inr (k.expect-sep.io, rw k.if-sep-ne0.is at k.expect-sep.ensures.io,
+        grind)))) }
+
+
+pub group-run-returns-then-next-seq {𝓁} : group-run-returns-then-next-seq-goal {𝓁}
+group-run-returns-then-next-seq k =
+    record { plain = grind; io = inr ((k.loop-tag.seq, k.loop-tag.cap, k.loop-tag.used, k.loop-tag.clock, k.loop-tag.a, k.loop-tag.b),
+        k.loop-tag.io, k.loop-tag.invariant,
+        inr (inr (k.get-tag.io, k.get-tag.result, k.get-tag.ensures.io, grind, grind,
+        inr (k.expect-sep.io, rw k.if-sep-ne0.is at k.expect-sep.ensures.io,
+        inr (k.number-err.io, k.number-err.result.1, rw k.if-err-ne0.is at k.number-err.ensures.io,
+        grind))))) }
+
+
+pub group-run-returns-then-problem-ne0 {𝓁} : group-run-returns-then-problem-ne0-goal {𝓁}
+group-run-returns-then-problem-ne0 k =
+    record { plain = grind; io = inr ((k.loop-tag.seq, k.loop-tag.cap, k.loop-tag.used, k.loop-tag.clock, k.loop-tag.a, k.loop-tag.b),
+        k.loop-tag.io, k.loop-tag.invariant,
+        inr (inr (k.get-tag.io, k.get-tag.result, k.get-tag.ensures.io, grind, grind,
+        inr (k.expect-sep.io, rw k.if-sep-ne0.is at k.expect-sep.ensures.io,
+        inr (k.number-err.io, k.number-err.result.1, rw k.if-err-ne0.is at k.number-err.ensures.io,
+        grind))))) }
+
+
+pub group-run-returns-then-status-eq0 {𝓁} : group-run-returns-then-status-eq0-goal {𝓁}
+group-run-returns-then-status-eq0 k =
+    record { plain = grind; io = inr ((k.loop-tag.seq, k.loop-tag.cap, k.loop-tag.used, k.loop-tag.clock, k.loop-tag.a, k.loop-tag.b),
+        k.loop-tag.io, k.loop-tag.invariant,
+        inr (inr (k.get-tag.io, k.get-tag.result, k.get-tag.ensures.io, grind, grind,
+        inr (k.expect-sep.io, rw k.if-sep-ne0.is at k.expect-sep.ensures.io,
+        inr (k.number-err.io, k.number-err.result.1, rw k.if-err-ne0.is at k.number-err.ensures.io,
+        inr (grind,
+        inr (k.number-problem.io, k.number-problem.result.1, rw k.if-problem-ne0.is at k.number-problem.ensures.io, grind))))))) }
+
+
+pub group-run-returns-then-not-report {𝓁} : group-run-returns-then-not-report-goal {𝓁}
+group-run-returns-then-not-report k =
+    record { plain = grind; io = inr ((k.loop-tag.seq, k.loop-tag.cap, k.loop-tag.used, k.loop-tag.clock, k.loop-tag.a, k.loop-tag.b),
+        k.loop-tag.io, k.loop-tag.invariant,
+        inr (inr (k.get-tag.io, k.get-tag.result, k.get-tag.ensures.io, grind, grind,
+        inr (k.expect-sep.io, rw k.if-sep-ne0.is at k.expect-sep.ensures.io,
+        inr (k.number-err.io, k.number-err.result.1, rw k.if-err-ne0.is at k.number-err.ensures.io,
+        inr (grind,
+        inr (k.number-problem.io, k.number-problem.result.1, rw k.if-problem-ne0.is at k.number-problem.ensures.io, grind))))))) }
+
+
+pub group-run-loop-tag-preserved {𝓁} : group-run-loop-tag-preserved-goal {𝓁}
+group-run-loop-tag-preserved k =
+    advanced _ _ _ _ k.loop-tag.invariant
+        (k.get-tag.io, k.get-tag.result, k.get-tag.ensures.io, grind, grind,
+        inr (k.expect-sep.io, rw k.if-sep-ne0.is at k.expect-sep.ensures.io,
+        inr (k.number-err.io, k.number-err.result.1, rw k.if-err-ne0.is at k.number-err.ensures.io,
+        inr (grind,
+        inr (k.number-problem.io, k.number-problem.result.1, rw k.if-problem-ne0.is at k.number-problem.ensures.io, grind)))))
+
+pub probes-emit-returns-then-n-gt0-2 {𝓁} : probes-emit-returns-then-n-gt0-2-goal {𝓁}
+probes-emit-returns-then-n-gt0-2 k =
+    record { plain = tt; io = inr (grind, inl (grind, grind, grind)) }
+
+
+pub probes-emit-returns-then-ceiling-gt0 {𝓁} : probes-emit-returns-then-ceiling-gt0-goal {𝓁}
+probes-emit-returns-then-ceiling-gt0 k =
+    record { plain = tt; io = inr (grind, inr (grind, inl (grind, grind, grind))) }
+
+
+pub probes-emit-returns-then-ceiling-gt0-2 {𝓁} : probes-emit-returns-then-ceiling-gt0-2-goal {𝓁}
+probes-emit-returns-then-ceiling-gt0-2 k =
+    record { plain = tt; io = inr (grind, inr (grind, inr (grind, inl (grind, grind, grind)))) }
+
+
+pub probes-compare-returns-then-e1-ne0 {𝓁} : probes-compare-returns-then-e1-ne0-goal {𝓁}
+probes-compare-returns-then-e1-ne0 k =
+    record { plain = grind; io = inr (k.expect-version.io, rw k.if-version-ne0.is at k.expect-version.ensures.io,
+        inr (k.expect-lf.io, rw k.if-lf-ne0.is at k.expect-lf.ensures.io,
+        (k.get-first.io, k.get-first.result, k.get-first.ensures.io,
+        inr (k.if-first.is, (k.start-e1.result.1, k.start-e1.result.2, k.start-e1.result.3, k.start-e1.result.4),
+        inl (grind, k.start-e1.ensures.io))))) }
+
+
+pub probes-compare-returns-then-second {𝓁} : probes-compare-returns-then-second-goal {𝓁}
+probes-compare-returns-then-second k =
+    record { plain = grind; io = inr (k.expect-version.io, rw k.if-version-ne0.is at k.expect-version.ensures.io,
+        inr (k.expect-lf.io, rw k.if-lf-ne0.is at k.expect-lf.ensures.io,
+        (k.get-first.io, k.get-first.result, k.get-first.ensures.io,
+        inr (k.if-first.is, (k.start-e1.result.1, k.start-e1.result.2, k.start-e1.result.3, k.start-e1.result.4),
+        inr (k.start-e1.io, rw k.if-e1-ne0.is at k.start-e1.ensures.io,
+        (k.get-second.io, k.get-second.result, k.get-second.ensures.io, inl grind)))))) }
+
+
+pub probes-compare-returns-then-e2-ne0 {𝓁} : probes-compare-returns-then-e2-ne0-goal {𝓁}
+probes-compare-returns-then-e2-ne0 k =
+    record { plain = grind; io = inr (k.expect-version.io, rw k.if-version-ne0.is at k.expect-version.ensures.io,
+        inr (k.expect-lf.io, rw k.if-lf-ne0.is at k.expect-lf.ensures.io,
+        (k.get-first.io, k.get-first.result, k.get-first.ensures.io,
+        inr (k.if-first.is, (k.start-e1.result.1, k.start-e1.result.2, k.start-e1.result.3, k.start-e1.result.4),
+        inr (k.start-e1.io, rw k.if-e1-ne0.is at k.start-e1.ensures.io,
+        (k.get-second.io, k.get-second.result, k.get-second.ensures.io,
+        inr (k.if-second.is, (k.start-e2.result.1, k.start-e2.result.2, k.start-e2.result.3, k.start-e2.result.4),
+        inl (grind, k.start-e2.ensures.io)))))))) }
+
+
+pub probes-compare-returns-then-last-cursor {𝓁} : probes-compare-returns-then-last-cursor-goal {𝓁}
+probes-compare-returns-then-last-cursor k =
+    record { plain = grind; io = inr (k.expect-version.io, rw k.if-version-ne0.is at k.expect-version.ensures.io,
+        inr (k.expect-lf.io, rw k.if-lf-ne0.is at k.expect-lf.ensures.io,
+        (k.get-first.io, k.get-first.result, k.get-first.ensures.io,
+        inr (k.if-first.is, (k.start-e1.result.1, k.start-e1.result.2, k.start-e1.result.3, k.start-e1.result.4),
+        inr (k.start-e1.io, rw k.if-e1-ne0.is at k.start-e1.ensures.io,
+        (k.get-second.io, k.get-second.result, k.get-second.ensures.io,
+        inr (k.if-second.is, (k.start-e2.result.1, k.start-e2.result.2, k.start-e2.result.3, k.start-e2.result.4),
+        inr (k.start-e2.io, rw k.if-e2-ne0.is at k.start-e2.ensures.io,
+        inl grind)))))))) }
+
+
+pub probes-compare-returns-then-end-ne256 {𝓁} : probes-compare-returns-then-end-ne256-goal {𝓁}
+probes-compare-returns-then-end-ne256 k =
+    record { plain = grind; io = inr (k.expect-version.io, rw k.if-version-ne0.is at k.expect-version.ensures.io,
+        inr (k.expect-lf.io, rw k.if-lf-ne0.is at k.expect-lf.ensures.io,
+        (k.get-first.io, k.get-first.result, k.get-first.ensures.io,
+        inr (k.if-first.is, (k.start-e1.result.1, k.start-e1.result.2, k.start-e1.result.3, k.start-e1.result.4),
+        inr (k.start-e1.io, rw k.if-e1-ne0.is at k.start-e1.ensures.io,
+        (k.get-second.io, k.get-second.result, k.get-second.ensures.io,
+        inr (k.if-second.is, (k.start-e2.result.1, k.start-e2.result.2, k.start-e2.result.3, k.start-e2.result.4),
+        inr (k.start-e2.io, rw k.if-e2-ne0.is at k.start-e2.ensures.io,
+        inr (k.if-last-cursor.is, k.get-end.io, k.get-end.result, k.get-end.ensures.io, inl grind))))))))) }
+
+
+pub probes-compare-returns {𝓁} : probes-compare-returns-goal {𝓁}
+probes-compare-returns k =
+    record { plain = grind; io = inr (k.expect-version.io, rw k.if-version-ne0.is at k.expect-version.ensures.io,
+        inr (k.expect-lf.io, rw k.if-lf-ne0.is at k.expect-lf.ensures.io,
+        (k.get-first.io, k.get-first.result, k.get-first.ensures.io,
+        inr (k.if-first.is, (k.start-e1.result.1, k.start-e1.result.2, k.start-e1.result.3, k.start-e1.result.4),
+        inr (k.start-e1.io, rw k.if-e1-ne0.is at k.start-e1.ensures.io,
+        (k.get-second.io, k.get-second.result, k.get-second.ensures.io,
+        inr (k.if-second.is, (k.start-e2.result.1, k.start-e2.result.2, k.start-e2.result.3, k.start-e2.result.4),
+        inr (k.start-e2.io, rw k.if-e2-ne0.is at k.start-e2.ensures.io,
+        inr (k.if-last-cursor.is, k.get-end.io, k.get-end.result, k.get-end.ensures.io, inr (k.if-end-ne256.is, grind)))))))))) }
+
+pub main-returns-then-first {𝓁} : main-returns-then-first-goal {𝓁}
+main-returns-then-first k _ ends = rw (only_own ends)
+    record { plain = k.compare.ensures.plain.value; io =
+        (k.get-first.io, k.get-first.result, k.get-first.ensures.io, inl (k.if-first.is, k.compare.ensures.io)) }
+
+
+pub main-returns-then-first-2 {𝓁} : main-returns-then-first-2-goal {𝓁}
+main-returns-then-first-2 k _ ends = rw (only_own ends)
+    record { plain = k.run.ensures.plain.value; io =
+        (k.get-first.io, k.get-first.result, k.get-first.ensures.io, inr (inl (k.if-first-2.is, k.run.ensures.io))) }
+
+
+pub main-returns-then-first-3 {𝓁} : main-returns-then-first-3-goal {𝓁}
+main-returns-then-first-3 k _ ends = rw (only_own ends)
+    record { plain = k.run-then-first.ensures.plain.value; io =
+        (k.get-first.io, k.get-first.result, k.get-first.ensures.io, inr (inr (inl (k.if-first-3.is, k.run-then-first.ensures.io)))) }
+
+
+pub main-returns {𝓁} : main-returns-goal {𝓁}
+main-returns k _ ends = rw (only_own ends)
+    record { plain = k.purchases.ensures.plain.value; io =
+        (k.get-first.io, k.get-first.result, k.get-first.ensures.io, inr (inr (inr ((k.if-first.is, k.if-first-2.is, k.if-first-3.is, k.purchases.ensures.io))))) }

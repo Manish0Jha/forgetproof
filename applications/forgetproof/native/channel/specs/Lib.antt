@@ -1,0 +1,183 @@
+from Rattle.std.specs.System.Io use bytes_read, count_of
+from RattleIntegers.Integer use pos, negsuc
+from native.Bool use eqb
+from native.List use get_or
+from std.Bool use Bool, cond
+from std.Path use ◌≡◌
+from Prim.Native.Nat use ℕ, ◌≤◌, ◌<◌, ◌-◌, ◌*◌, ◌+◌
+pub from Rattle.std.specs.System.Io use Own, all_calls
+from Rattle.std.specs.System.Io use Exchange, Reads, Writes
+from std.List use List, [], ◌∷◌
+from std.Logic use ◌⊎◌
+from Prim.Native.Nat use ◌/◌, ◌%◌
+from std.Bool use true, false
+
+-- Every new call is one byte on stdin or stdout, including failed calls.
+abbrev pub Step : List Exchange → Type 0
+Step calls = (before : List Exchange) ×
+    (Reads 0 1 before calls ⊎ ((byte : ℕ) × Writes 1 [ byte ] before calls))
+
+abbrev pub Input : List Exchange → List Exchange → ℕ → Type 0
+Input before after value =
+    (it : Reads 0 1 before after) ×
+    (value ≡ elim it.call.result [
+        pos count ↦ cond (eqb count 0) 256 (get_or (bytes_read it.call) 0 257)
+      | negsuc _ ↦ 257 ])
+
+abbrev pub Output : List Exchange → List Exchange → ℕ → Bool → Type 0
+Output before after byte ok =
+    (it : Writes 1 [ byte ] before after) × (ok ≡ eqb (count_of it.call) 1)
+
+abbrev pub Checked : List Exchange → List Exchange → ℕ → ℕ → Type 0
+Checked before after wanted status =
+    (value : ℕ) × Input before after value ×
+    (status ≡ cond (eqb value wanted) 0 (cond (eqb value 257) 1 2))
+
+pub data Acc (begin : List Exchange) (end : ℕ) : List Exchange → ℕ → Type 0 where
+  digit : (after : List Exchange) (c : ℕ) → Input begin after c →
+    (48 ≤ c) → (c ≤ 57) → Acc begin end after (c - 48)
+  more : (before after : List Exchange) (v c : ℕ) → Acc begin end before v →
+    Input before after c → (c ≡ end → ⊥) → (0 < v) → (48 ≤ c) → (c ≤ 57) →
+    (v * 10 + (c - 48) ≤ 18446744073709551615) →
+    Acc begin end after (v * 10 + (c - 48))
+
+abbrev pub Number : List Exchange → List Exchange → ℕ → ℕ → ℕ → Type 0
+Number begin after end status n =
+    ((c : ℕ) × Input begin after c × ((48 ≤ c) → (c ≤ 57) → ⊥) ×
+      (status ≡ cond (eqb c 257) 1 2) × (n ≡ 0)) ⊎
+    ((before : List Exchange) × (v c : ℕ) × Acc begin end before v × Input before after c ×
+     (((c ≡ end) × (status ≡ 0) × (n ≡ v)) ⊎
+      ((c ≡ end → ⊥) × ((0 < v) → (48 ≤ c) → (c ≤ 57) →
+        (v * 10 + (c - 48) ≤ 18446744073709551615) → ⊥) ×
+        (status ≡ cond (eqb c 257) 1 2) × (n ≡ 0))))
+
+
+-- A power of ten reached by skipping leading zeroes.
+pub data Place (n : ℕ) : ℕ → Type 0 where
+  top : Place n 10000000000000000000
+  skip : (p : ℕ) → Place n p → 1 < p → n < p → Place n (p / 10)
+
+pub data Printed (begin : List Exchange) (n : ℕ) : List Exchange → ℕ → Type 0 where
+  ready : (p : ℕ) → Place n p → ((1 < p) → (n < p) → ⊥) → Printed begin n begin p
+  sent : (before after : List Exchange) (p : ℕ) → Printed begin n before p →
+    0 < p → Output before after (48 + ((n / p) % 10)) true → Printed begin n after (p / 10)
+
+abbrev pub Decimal : List Exchange → List Exchange → ℕ → Bool → Type 0
+Decimal begin after n ok =
+    ((ok ≡ true) × Printed begin n after 0) ⊎
+    ((before : List Exchange) × (p : ℕ) × Printed begin n before p ×
+     (0 < p) × Output before after (48 + ((n / p) % 10)) false × (ok ≡ false))
+
+abbrev pub Writer : Type 1
+Writer = List Exchange → List Exchange → Bool → Type 0
+
+abbrev pub byte : ℕ → Writer
+byte c x y ok = Output x y c ok
+
+abbrev pub num : ℕ → Writer
+num n x y ok = Decimal x y n ok
+
+abbrev pub thenWrite : Writer → Writer → Writer
+thenWrite left right x y ok =
+    ((ok ≡ false) × left x y false) ⊎
+    ((mid : List Exchange) × left x mid true × right mid y ok)
+
+abbrev pub Word : Bool → Writer
+Word allowed = cond allowed
+        (thenWrite (byte 65) (thenWrite (byte 76) (thenWrite (byte 76) (thenWrite (byte 79) (byte 87)))))
+        (thenWrite (byte 68) (thenWrite (byte 69) (thenWrite (byte 78) (byte 89))))
+
+abbrev pub Report : ℕ → Bool → Writer
+Report seq allowed = thenWrite (Word allowed) (thenWrite (byte 32) (thenWrite (num seq) (byte 10)))
+
+
+
+abbrev pub Prefix : ℕ → ℕ → Writer
+Prefix kind version = thenWrite (byte kind) (thenWrite (byte version) (byte 32))
+
+abbrev pub Column : ℕ → Writer
+Column n = thenWrite (num n) (byte 32)
+
+abbrev pub Amounts : ℕ → ℕ → ℕ → Writer
+Amounts seq cap used = thenWrite (Column seq) (thenWrite (Column cap) (Column used))
+
+abbrev pub SaveF : ℕ → ℕ → ℕ → Bool → Writer
+SaveF last cap spent enabled = thenWrite (Prefix 70 49) (thenWrite (Amounts last cap spent)
+    (thenWrite (byte (cond enabled 49 48)) (byte 10)))
+
+abbrev pub SaveD : ℕ → ℕ → ℕ → Bool → Bool → Writer
+SaveD seq quota used consent delegate = thenWrite (Prefix 68 49) (thenWrite (Amounts seq quota used)
+    (thenWrite (byte (cond consent 49 48)) (thenWrite (byte 32)
+        (thenWrite (byte (cond delegate 49 48)) (byte 10)))))
+
+abbrev pub SaveG : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Writer
+SaveG i cap used clock a b = thenWrite (Prefix 71 50) (thenWrite (Amounts i cap used)
+    (thenWrite (Column clock) (thenWrite (Column a) (thenWrite (num b) (byte 10)))))
+
+abbrev pub Grant : ℕ → Writer
+Grant seq =
+    (thenWrite (byte 71) (thenWrite (byte 32) (thenWrite (num seq) (byte 10))))
+
+abbrev pub Priced : ℕ → ℕ → ℕ → Writer
+Priced kind seq cents =
+    (thenWrite (byte kind) (thenWrite (byte 32) (thenWrite (num seq) (thenWrite (byte 32) (thenWrite (num cents) (byte 10))))))
+
+-- Parse a field and continue at its actual post-read trace, or stop at its
+-- first failed read. The continuation carries the final exit code.
+abbrev pub Log : Type 0
+Log = List Exchange
+
+abbrev pub Reader : Type 1
+Reader = Log → Log → ℕ → Type 0
+
+abbrev pub literal : ℕ → Reader → Reader
+literal c rest x y rc =
+    ((0 < rc) × Checked x y c rc) ⊎
+    ((mid : Log) × Checked x mid c 0 × rest mid y rc)
+
+abbrev pub field : ℕ → (ℕ → Reader) → Reader
+field d rest x y rc =
+    ((0 < rc) × Number x y d rc 0) ⊎
+    ((mid : Log) × (v : ℕ) × Number x mid d 0 v × rest v mid y rc)
+
+abbrev pub stop : ℕ → Reader
+stop code x y rc = (x ≡ y) × (rc ≡ code)
+
+abbrev pub FHeader : ℕ → ℕ → ℕ → ℕ → Bool → Reader
+FHeader tag last cap used enabled x y rc =
+    ((tag ≡ 78) × literal 69 (literal 87 (literal 10 (stop 0))) x y rc ×
+      ((rc ≡ 0) → (last ≡ 0) × (cap ≡ 0) × (used ≡ 0) × (enabled ≡ false))) ⊎
+    ((tag ≡ 70) × literal 49 (literal 32 (field 32 λ i. field 32 λ q. field 32 λ u. field 10 λ f.
+       λ h k status. (h ≡ k) ×
+       (((f ≤ 1) × ((i ≡ 0) → (q ≡ 0) × (u ≡ 0) × (f ≡ 0)) ×
+         (status ≡ 0) × (last ≡ i) × (cap ≡ q) × (used ≡ u) × (enabled ≡ eqb f 1)) ⊎
+        (((f ≤ 1) → ((i ≡ 0) → (q ≡ 0) × (u ≡ 0) × (f ≡ 0)) → ⊥) × (status ≡ 2))))) x y rc) ⊎
+    ((tag ≡ 78 → ⊥) × (tag ≡ 70 → ⊥) × stop (cond (eqb tag 257) 1 2) x y rc)
+
+-- For a fixed mode an accepting header provides the base case. Only
+-- successful edits and fully reported decisions extend the prefix.
+pub data Progress (S : Type 0) (openBatch : S → Reader)
+    (turn : S → S → Log → Log → Type 0) (begin : Log) : S → Log → Type 0 where
+  started : (s : S) (h : Log) → openBatch s begin h 0 → Progress S openBatch turn begin s h
+  advanced : (s t : S) (h k : Log) → Progress S openBatch turn begin s h →
+    turn s t h k → Progress S openBatch turn begin t k
+
+abbrev pub Batch : (S : Type 0) → (S → Reader) → (S → S → Log → Log → Type 0) →
+    (S → Reader) → Reader
+Batch S openBatch turn finish begin after status =
+    ((s : S) × (0 < status) × openBatch s begin after status) ⊎
+    ((s : S) × (h : Log) × Progress S openBatch turn begin s h × finish s h after status)
+
+abbrev pub Announcement : ℕ → ℕ → Log → Log → Type 0
+Announcement seq status h k =
+    ((status ≡ 1) × (h ≡ k)) ⊎
+    ((2 ≤ status) × Report seq (eqb status 3) h k true)
+
+abbrev pub Completed : Writer → Reader
+Completed save x y status =
+    ((status ≡ 0) × save x y true) ⊎ ((status ≡ 1) × save x y false)
+
+abbrev pub Failed : ℕ → ℕ → Reader
+Failed seq status x y code =
+    ((status ≡ 0) × stop 2 x y code) ⊎
+    ((2 ≤ status) × (code ≡ 1) × Report seq (eqb status 3) x y false)

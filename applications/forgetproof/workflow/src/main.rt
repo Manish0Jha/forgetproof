@@ -1,0 +1,41 @@
+//! One synthetic workflow. The trusted host chooses role and initial checkpoint.
+#![targets("x86_64-linux")]
+ghost { from Rattle.channel.specs use Own, Step, all_calls };
+use channel::{get, put};
+
+#[total]
+fn advance(s: u8, op: u8) -> (u8, u8)
+    requires { s ≤ 6 }
+    ensures { result.0 ≡ specs.next s op }
+    ensures { result.1 ≡ specs.reply s op }
+    ensures { result.0 ≤ 6 }
+{
+    let t = if s < 5 && op == 5 { 6 }
+        else if s == 0 && op == 1 { 1 }
+        else if s == 0 && op == 2 { 2 }
+        else if s == 2 && op == 19 { 3 }
+        else if (s == 1 || s == 3) && op == 35 { 4 }
+        else if s == 4 && op == 52 { 5 }
+        else { s };
+    (t, if t == s { t } else { 16 + t })
+}
+
+#[never_panics]
+fn main() -> u8
+    always io { Own Step io.log }
+    ensures { result ≤ 2 }
+    ensures io { specs.Session result (all_calls io.log) }
+{
+    let start = get();
+    if start == 257 { return 1; }
+    if start > 6 { return 2; }
+    let mut state = start as u8;
+    loop {
+        let op = get();
+        if op == 256 { return 0; }
+        if op >= 257 { return 1; }
+        let (next, response) = advance(state, op as u8);
+        if !put(response) { return 1; }
+        state = next;
+    }
+}

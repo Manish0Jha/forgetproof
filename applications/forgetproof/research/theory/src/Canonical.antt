@@ -1,0 +1,50 @@
+from Prim.Native.Nat use ℕ
+from native.Bool use eqb, leb
+from std.Bool use Bool, true, false, not, ◌&&◌, ◌||◌
+from std.List use List, [], ◌∷◌
+from std.Path use refl, ◌≡◌
+from forgetproof use Account, account
+from Research.Codec use encode, decode, roundtrip
+
+abbrev pub same_bytes : List ℕ → List ℕ → Bool
+same_bytes [] [] = true
+same_bytes [] (_ ∷ _) = false
+same_bytes (_ ∷ _) [] = false
+same_bytes (x ∷ xs) (y ∷ ys) = eqb x y && same_bytes xs ys
+
+pub identical : (xs : List ℕ) → same_bytes xs xs ≡ true
+identical [] = refl
+identical (x ∷ xs) = grind (identical xs)
+
+pub exact : (xs ys : List ℕ) → same_bytes xs ys ≡ true → xs ≡ ys
+exact [] [] h = refl
+exact [] (y ∷ ys) h = grind
+exact (x ∷ xs) [] h = grind
+exact (x ∷ xs) (y ∷ ys) h =
+    let tail : same_bytes xs ys ≡ true = grind in
+    grind (exact xs ys tail)
+
+abbrev pub allowed : ℕ → Account → Bool
+allowed i s =
+    leb i 18446744073709551615 && leb s.cap 18446744073709551615 &&
+    leb s.spent 18446744073709551615 &&
+    (not (eqb i 0) || (eqb s.cap 0 && eqb s.spent 0 && not s.enabled))
+
+-- Accept only the canonical image, even if the permissive scan decoded junk.
+abbrev pub accepts : List ℕ → Bool
+accepts bytes =
+    let r = decode bytes in
+    allowed r.0 r.1 && same_bytes bytes (encode r.0 r.1)
+
+pub sound : (bytes : List ℕ) → accepts bytes ≡ true →
+    (allowed (decode bytes).0 (decode bytes).1 ≡ true) ×
+    (bytes ≡ encode (decode bytes).0 (decode bytes).1)
+sound bytes h =
+    let r = decode bytes in
+    (grind, exact bytes (encode r.0 r.1) grind)
+
+pub complete : (i c p : ℕ) (b : Bool) → allowed i (account c p b) ≡ true →
+    accepts (encode i (account c p b)) ≡ true
+complete i c p b h =
+    let back = roundtrip i c p b grind grind grind in
+    grind (back, identical (encode i (account c p b)))

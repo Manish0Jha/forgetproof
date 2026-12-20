@@ -1,0 +1,37 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+from Rattle.forgetproof.crate.given use group-run-given
+from Rattle.forgetproof.specs use G, openG, turnG
+from Rattle.channel.specs use Acc, Progress
+from Rattle.forgetproof.crate.given use disclosure-run-given, purchases-given
+from Rattle.forgetproof.specs use D, openD, turnD, F, openF, turnF
+from std.Path use ◌≡◌
+from Rattle.forgetproof.crate.given use number-given
+from Rattle.forgetproof.crate.given use decimal-given
+from Rattle.channel.specs use Place, Printed
+abbrev pub number {𝓁} : number-given {𝓁, _}
+number = record { loop-c = λ now. Acc now.io.old now.end now.io.now now.value }
+
+abbrev pub decimal {𝓁} : decimal-given {𝓁, _}
+decimal = record {
+  loop-place = λ now. Place now.value now.place;
+  loop-place-2 = λ now. Printed now.io.old now.value now.io.now now.place;
+}
+
+abbrev pub purchases {𝓁} : purchases-given {𝓁, _}
+purchases = record {
+    loop-kind = λ now. Progress F (openF now.first) turnF now.io.old
+        (now.last, now.cap, now.spent, now.enabled) now.io.now;
+}
+
+abbrev pub disclosure-run {𝓁} : disclosure-run-given {𝓁, _}
+disclosure-run = record {
+    loop-kind = λ now. Progress D openD turnD now.io.old
+        (now.seq, now.quota, now.used, now.consent, now.delegate) now.io.now;
+}
+
+abbrev pub group-run {𝓁} : group-run-given {𝓁, _}
+group-run = record {
+    loop-tag = λ now. Progress G openG turnG now.io.old
+        (now.seq, now.cap, now.used, now.clock, now.a, now.b) now.io.now;
+}

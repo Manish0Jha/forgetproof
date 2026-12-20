@@ -1,0 +1,12 @@
+//! Minimal language items for the standalone, allocation-free stage 0 build.
+//! ForgetProof uses only primitive words, booleans and tuples.
+#[lang = "drop"]
+pub trait Drop {
+    fn drop(&mut self);
+}
+
+#[lang = "copy"]
+pub trait Copy {}
+
+#[lang = "prelude"]
+pub mod prelude {}

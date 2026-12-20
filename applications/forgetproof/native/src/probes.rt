@@ -1,0 +1,132 @@
+//! W1 reads two checkpoints at the same cursor and emits a distinguishing
+//! sequence of ordinary events. It never changes either checkpoint.
+ghost { from Rattle.policy.specs use account };
+ghost { from Rattle.channel.specs use Own, Step, thenWrite, Priced, Grant };
+use channel::{get, put};
+use crate::{EOF, bad, decimal, expect, start};
+use policy::{capacity, gap};
+
+const MAX: u64 = 18446744073709551615;
+
+#[never_panics]
+fn grant(seq: u64) -> bool
+    always io { Own Step io.log }
+    ensures io { Grant seq io.old io.new result }
+{
+    if !put(b'G') { return false; }
+    if !put(b' ') { return false; }
+    if !decimal(seq) { return false; }
+    put(b'\n')
+}
+
+#[never_panics]
+fn priced(kind: u8, seq: u64, cents: u64) -> bool
+    always io { Own Step io.log }
+    ensures io { Priced kind seq cents io.old io.new result }
+{
+    if !put(kind) { return false; }
+    if !put(b' ') { return false; }
+    if !decimal(seq) { return false; }
+    if !put(b' ') { return false; }
+    if !decimal(cents) { return false; }
+    put(b'\n')
+}
+
+#[never_panics]
+fn emit(
+    last: u64, cap: u64, spent: u64, enabled: bool,
+    other_cap: u64, other_spent: u64, other_enabled: bool,
+) -> bool
+    always io { Own Step io.log }
+    ensures io { specs.Emit last (account cap spent enabled) (account other_cap other_spent other_enabled) io.old io.new result }
+{
+    if last < MAX {
+        let n = gap(capacity(cap, spent, enabled), capacity(other_cap, other_spent, other_enabled));
+        if n > 0 { return priced(b'B', last + 1, n); }
+    }
+    if last <= MAX - 2 {
+        // A grant tests the unmasked balances. A limit edit tests spending
+        // without changing authorization. MAX means no cap can enable a cent.
+        let n = gap(capacity(cap, spent, true), capacity(other_cap, other_spent, true));
+        if n > 0 {
+            return regrant(last + 1, last + 2, n);
+        }
+        let left = if enabled { spent } else { MAX };
+        let right = if other_enabled { other_spent } else { MAX };
+        let ceiling = gap(left, right);
+        if ceiling > 0 {
+            return lower(last + 1, last + 2, ceiling);
+        }
+    }
+    if last <= MAX - 3 {
+        // Equal headroom and revoked permission can hide a different spend.
+        let ceiling = gap(spent, other_spent);
+        if ceiling > 0 {
+            return both(last + 1, last + 2, last + 3, ceiling);
+        }
+    }
+    none()
+}
+
+#[never_panics]
+fn none() -> bool
+    always io { Own Step io.log }
+    ensures io { specs.unknown io.old io.new result }
+{
+    if !put(b'N') { return false; }
+    if !put(b'O') { return false; }
+    if !put(b'N') { return false; }
+    if !put(b'E') { return false; }
+    put(b'\n')
+}
+
+#[never_panics]
+pub fn compare() -> u8
+    always io { Own Step io.log }
+    ensures { result ≤ 2 }
+    ensures io { specs.runW io.old io.new result }
+{
+    let version = expect(b'1');
+    if version != 0 { return version; }
+    let lf = expect(b'\n');
+    if lf != 0 { return lf; }
+    let first = get();
+    if first != b'F' as u16 { return bad(first); }
+    let (e1, last, cap, spent, enabled) = start(first);
+    if e1 != 0 { return e1; }
+    let second = get();
+    if second != b'F' as u16 { return bad(second); }
+    let (e2, cursor, limit, used, active) = start(second);
+    if e2 != 0 { return e2; }
+    if last != cursor { return 2; }
+    let end = get();
+    if end != EOF { return bad(end); }
+    if emit(last, cap, spent, enabled, limit, used, active) { 0 } else { 1 }
+}
+
+#[never_panics]
+fn regrant(i: u64, j: u64, n: u64) -> bool
+    always io { Own Step io.log }
+    ensures io { thenWrite (Grant i) (Priced 66 j n) io.old io.new result }
+{
+    if !grant(i) { return false; }
+    priced(b'B', j, n)
+}
+
+#[never_panics]
+fn lower(i: u64, j: u64, n: u64) -> bool
+    always io { Own Step io.log }
+    ensures io { thenWrite (Priced 76 i n) (Priced 66 j 1) io.old io.new result }
+{
+    if !priced(b'L', i, n) { return false; }
+    priced(b'B', j, 1)
+}
+
+#[never_panics]
+fn both(i: u64, j: u64, k: u64, n: u64) -> bool
+    always io { Own Step io.log }
+    ensures io { thenWrite (Grant i) (thenWrite (Priced 76 j n) (Priced 66 k 1)) io.old io.new result }
+{
+    if !grant(i) { return false; }
+    lower(j, k, n)
+}

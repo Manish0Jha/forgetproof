@@ -1,0 +1,26 @@
+-- Adapted from rattle/tests/programs/cat/proofs/Guarantee.antt
+-- Copyright 2026 Anthropic PBC
+-- SPDX-License-Identifier: Apache-2.0
+from RattleGenerated.Prelude use ThisTarget
+mod Guarantee ⦃this_target : ThisTarget⦄ where
+
+from Rattle.workflow.contracts use main-guarantee
+from Rattle.workflow.specs use Session
+from Rattle.channel.specs use Step
+from Rattle.std.specs.Lemmas.Claims use AlwaysOfCalls, EndsOfCalls
+from RattleGenerated.Logic.Special use Both
+from Prim.Native.Nat use ◌≤◌
+from std.Bool use false, true
+from std.Option use none
+from std.Path use refl, ◌≡◌
+
+-- Pin the generated entry contract, including confinement and panic behavior.
+its_claim {𝓁} : main-guarantee {𝓁} ≡ λ _. record {
+  always = AlwaysOfCalls Step;
+  ensures = EndsOfCalls Step λ status calls. Both {𝓁, _, _} (status ≤ 2) (Session status calls);
+  may_panic = false;
+  total = none;
+  detaches = true;
+  limit = none;
+}
+its_claim = refl

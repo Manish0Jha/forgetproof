@@ -1,0 +1,93 @@
+//! D1 is a record-release simulation for one fixed subject, delegate and purpose.
+//! C and D change independent gates. L edits the record quota, X requests release.
+//! A trusted host authenticates records and keeps different scopes separate.
+ghost { from Rattle.channel.specs use Own, Step, SaveD };
+use channel::{get, put};
+use crate::{prefix, amounts, EOF, IO_ERROR, LF, SPACE, bad, expect, number, report};
+
+
+#[never_panics]
+fn save(seq: u64, quota: u64, used: u64, consent: bool, delegate: bool) -> bool
+    always io { Own Step io.log }
+    ensures io { SaveD seq quota used consent delegate io.old io.new result }
+{
+    if !prefix(b'D', b'1') { return false; }
+    if !amounts(seq, quota, used) { return false; }
+    if !put(if consent { b'1' } else { b'0' }) { return false; }
+    if !put(b' ') { return false; }
+    if !put(if delegate { b'1' } else { b'0' }) { return false; }
+    put(b'\n')
+}
+
+#[total]
+fn transition(quota: u64, used: u64, consent: bool, delegate: bool, kind: u16, n: u64)
+    -> (u64, u64, bool, bool, u8)
+    ensures { result ≡ specs.disclosure quota used consent delegate kind n }
+{
+    if kind == b'C' as u16 && n <= 1 {
+        return (quota, used, n == 1, delegate, 1);
+    }
+    if kind == b'D' as u16 && n <= 1 {
+        return (quota, used, consent, n == 1, 1);
+    }
+    if kind == b'L' as u16 { return (n, used, consent, delegate, 1); }
+    if kind == b'X' as u16 && n > 0 {
+        if policy::purchase(quota, used, consent && delegate, n) {
+            return (quota, used + n, consent, delegate, 3);
+        }
+        return (quota, used, consent, delegate, 2);
+    }
+    (quota, used, consent, delegate, 0)
+}
+
+#[never_panics]
+pub fn run() -> u8
+    always io { Own Step io.log }
+    ensures { result ≤ 2 }
+    ensures io { specs.runD io.old io.new result }
+{
+    let v = expect(b'1');
+    if v != 0 { return v; }
+    let sp = expect(b' ');
+    if sp != 0 { return sp; }
+    let (e1, first) = number(SPACE);
+    if e1 != 0 { return e1; }
+    let (e2, ceiling) = number(SPACE);
+    if e2 != 0 { return e2; }
+    let (e3, records) = number(SPACE);
+    if e3 != 0 { return e3; }
+    let (e4, c) = number(SPACE);
+    if e4 != 0 { return e4; }
+    let (e5, d) = number(LF);
+    if e5 != 0 { return e5; }
+    if !crate::valid_header(first, ceiling, records, c, d) { return 2; }
+    let mut seq = first;
+    let mut quota = ceiling;
+    let mut used = records;
+    let mut consent = c == 1;
+    let mut delegate = d == 1;
+    loop {
+        let kind = get();
+        if kind == EOF {
+            if save(seq, quota, used, consent, delegate) { return 0; }
+            return 1;
+        }
+        if kind == IO_ERROR { return bad(kind); }
+        let sep = expect(b' ');
+        if sep != 0 { return sep; }
+        let (err, next) = number(SPACE);
+        if err != 0 { return err; }
+        if next == 0 || next - 1 != seq { return 2; }
+        let (issue, n) = number(LF);
+        if issue != 0 { return issue; }
+        let (cap, charged, permitted, delegated, status) =
+            transition(quota, used, consent, delegate, kind, n);
+        if status == 0 { return 2; }
+        if status >= 2 && !report(next, status == 3) { return 1; }
+        quota = cap;
+        used = charged;
+        consent = permitted;
+        delegate = delegated;
+        seq = next;
+    }
+}

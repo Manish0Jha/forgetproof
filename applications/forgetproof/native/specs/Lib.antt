@@ -1,0 +1,153 @@
+from std.List use []
+from Rattle.channel.specs use Writer, Grant, Priced, thenWrite, byte
+from Rattle.policy.specs use account, capacity, gap, Account
+pub mod Model
+pub from Rattle.forgetproof.specs.Model use first, extend, valid_header, bad, disclosure, group_step, ascii, GroupReply
+from Rattle.channel.specs use SaveD, SaveG, Log, Reader, Input, Checked, Number, FHeader, SaveF, literal, field, stop, Announcement, Completed, Failed, Progress, Batch
+from Rattle.policy.specs use transact
+from std.Path use ◌≡◌
+from std.Logic use ◌⊎◌
+from native.Bool use eqb, leb
+from Prim.Native.Nat use ℕ, ◌+◌, ◌≤◌, ◌<◌
+from std.Bool use ◌&&◌, Bool, true, false, cond, ◌||◌
+
+abbrev pub F : Type 0
+F = ℕ × ℕ × ℕ × Bool
+
+abbrev pub openF : ℕ → F → Reader
+openF tag s = FHeader tag s.0 s.1 s.2 s.3
+
+abbrev pub priced : ℕ → Bool
+priced tag = eqb tag 76 || eqb tag 66
+
+abbrev pub valid : ℕ → Bool
+valid tag = priced tag || eqb tag 71 || eqb tag 82
+
+abbrev pub eventF : (ℕ → ℕ → ℕ → Reader) → Reader
+eventF done x y rc =
+    (h : Log) × (tag : ℕ) × Input x h tag × (valid tag ≡ true) ×
+    literal 32 (field (cond (priced tag) 32 10) λ seq.
+       cond (priced tag) (field 10 (done tag seq)) (done tag seq 0)) h y rc
+
+abbrev pub turnF : F → F → Log → Log → Type 0
+turnF s t x y = eventF (λ tag seq n h k _.
+    let r = transact s.0 s.1 s.2 s.3 seq tag n in
+    (t ≡ (r.0, r.1, r.2, r.3)) × Announcement r.0 r.4 h k) x y 0
+
+abbrev pub finishF : F → Reader
+finishF s x y status =
+    ((h : Log) × Input x h 256 × Completed (SaveF s.0 s.1 s.2 s.3) h y status) ⊎
+    (Input x y 257 × (status ≡ 1)) ⊎
+    ((tag : ℕ) × Input x y tag × (tag ≡ 256 → ⊥) × (tag ≡ 257 → ⊥) ×
+        (valid tag ≡ false) × (status ≡ 2)) ⊎
+    eventF (λ tag seq n. let r = transact s.0 s.1 s.2 s.3 seq tag n in Failed r.0 r.4) x y status
+
+abbrev pub runF : ℕ → Reader
+runF tag = Batch F (openF tag) turnF finishF
+
+abbrev pub update : ℕ → (ℕ → ℕ → ℕ → Reader) → Reader
+update i done x y rc =
+    (h : Log) × (tag : ℕ) × Input x h tag × (tag ≡ 256 → ⊥) × (tag ≡ 257 → ⊥) ×
+    literal 32 (field 32 λ seq. λ j k code.
+        (((seq ≡ i + 1 → ⊥) × stop 2 j k code) ⊎
+         ((seq ≡ i + 1) × field 10 (done tag seq) j k code))) h y rc
+
+abbrev pub D : Type 0
+D = ℕ × ℕ × ℕ × Bool × Bool
+
+abbrev pub openD : D → Reader
+openD s = literal 49 (literal 32 (field 32 λ i. field 32 λ q. field 32 λ u. field 32 λ c. field 10 λ d.
+    λ x y rc. (x ≡ y) ×
+    (((valid_header i q u c d ≡ true) × (rc ≡ 0) × (s ≡ (i, q, u, eqb c 1, eqb d 1))) ⊎
+     ((valid_header i q u c d ≡ false) × (rc ≡ 2)))))
+
+abbrev pub turnD : D → D → Log → Log → Type 0
+turnD s t x y = update s.0 (λ tag seq n h k _.
+    let r = disclosure s.1 s.2 s.3 s.4 tag n in
+    (t ≡ (seq, r.0, r.1, r.2, r.3)) × Announcement seq r.4 h k) x y 0
+
+abbrev pub finishD : D → Reader
+finishD s x y rc =
+    ((h : Log) × Input x h 256 × Completed (SaveD s.0 s.1 s.2 s.3 s.4) h y rc) ⊎
+    (Input x y 257 × (rc ≡ 1)) ⊎
+    update s.0 (λ tag seq n. let r = disclosure s.1 s.2 s.3 s.4 tag n in Failed seq r.4) x y rc
+
+abbrev pub runD : Reader
+runD = Batch D openD turnD finishD
+
+abbrev pub group_header : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool
+group_header i q u t a b = leb 1 i || (eqb q 0 && eqb u 0 && eqb t 0 && eqb a 0 && eqb b 0)
+
+abbrev pub G : Type 0
+G = ℕ × ℕ × ℕ × ℕ × ℕ × ℕ
+
+abbrev pub openG : G → Reader
+openG s = literal 50 (literal 32 (field 32 λ i. field 32 λ q. field 32 λ u. field 32 λ t. field 32 λ a. field 10 λ b.
+    λ x y rc. (x ≡ y) ×
+    (((group_header i q u t a b ≡ true) × (rc ≡ 0) × (s ≡ (i, q, u, t, a, b))) ⊎
+     ((group_header i q u t a b ≡ false) × (rc ≡ 2)))))
+
+abbrev pub turnG : G → G → Log → Log → Type 0
+turnG s t x y = update s.0 (λ tag seq n h k _.
+    let r = group_step s.1 s.2 s.3 s.4 s.5 tag n in
+    (t ≡ (seq, r.0, r.1, r.2, r.3, r.4)) × Announcement seq r.5 h k) x y 0
+
+abbrev pub finishG : G → Reader
+finishG s x y rc =
+    ((h : Log) × Input x h 256 × Completed (SaveG s.0 s.1 s.2 s.3 s.4 s.5) h y rc) ⊎
+    (Input x y 257 × (rc ≡ 1)) ⊎
+    update s.0 (λ tag seq n. let r = group_step s.1 s.2 s.3 s.4 s.5 tag n in Failed seq r.5) x y rc
+
+abbrev pub runG : Reader
+runG = Batch G openG turnG finishG
+
+
+
+abbrev pub maximum : ℕ
+maximum = 18446744073709551615
+
+abbrev pub unknown : Writer
+unknown = thenWrite (byte 78) (thenWrite (byte 79) (thenWrite (byte 78) (thenWrite (byte 69) (byte 10))))
+
+abbrev pub Emit : ℕ → Account → Account → Writer
+Emit i s t x y ok =
+    let a = gap (capacity s) (capacity t) in
+    let b = gap (capacity (account s.cap s.spent true)) (capacity (account t.cap t.spent true)) in
+    let c = gap (cond s.enabled s.spent maximum) (cond t.enabled t.spent maximum) in
+    let d = gap s.spent t.spent in
+    ((i + 1 ≤ maximum) × (0 < a) × Priced 66 (i + 1) a x y ok) ⊎
+    (((i + 1 ≤ maximum) → a ≡ 0) ×
+     (((i + 2 ≤ maximum) × (0 < b) × thenWrite (Grant (i + 1)) (Priced 66 (i + 2) b) x y ok) ⊎
+      (((i + 2 ≤ maximum) → b ≡ 0) ×
+       (((i + 2 ≤ maximum) × (0 < c) × thenWrite (Priced 76 (i + 1) c) (Priced 66 (i + 2) 1) x y ok) ⊎
+        (((i + 2 ≤ maximum) → c ≡ 0) ×
+         (((i + 3 ≤ maximum) × (0 < d) × thenWrite (Grant (i + 1))
+            (thenWrite (Priced 76 (i + 2) d) (Priced 66 (i + 3) 1)) x y ok) ⊎
+          (((i + 3 ≤ maximum) → d ≡ 0) × unknown x y ok)))))))
+
+abbrev pub ending : ℕ → Reader
+ending kind x y rc = (kind ≡ 70 → ⊥) × stop (cond (eqb kind 257) 1 2) x y rc
+
+abbrev pub pairHeader : (F → Reader) → Reader
+pairHeader rest x y rc =
+    (h : Log) × (tag : ℕ) × Input x h tag ×
+    (ending tag h y rc ⊎ ((tag ≡ 70) × (s : F) ×
+     (((0 < rc) × openF tag s h y rc) ⊎ ((k : Log) × openF tag s h k 0 × rest s k y rc))))
+
+abbrev pub comparePair : F → F → Reader
+comparePair s t x y rc =
+    ((s.0 ≡ t.0 → ⊥) × stop 2 x y rc) ⊎
+    ((s.0 ≡ t.0) × (h : Log) × (end : ℕ) × Input x h end ×
+     (((end ≡ 256 → ⊥) × stop (cond (eqb end 257) 1 2) h y rc) ⊎
+      ((end ≡ 256) × Completed (Emit s.0 (account s.1 s.2 s.3) (account t.1 t.2 t.3)) h y rc)))
+
+abbrev pub runW : Reader
+runW = literal 49 (literal 10 (pairHeader λ s. pairHeader (comparePair s)))
+
+abbrev pub Session : ℕ → Log → Type 0
+Session rc calls =
+    (h : Log) × (tag : ℕ) × Input [] h tag ×
+    (((tag ≡ 87) × runW h calls rc) ⊎
+     ((tag ≡ 68) × runD h calls rc) ⊎
+     ((tag ≡ 71) × runG h calls rc) ⊎
+     ((tag ≡ 87 → ⊥) × (tag ≡ 68 → ⊥) × (tag ≡ 71 → ⊥) × runF tag h calls rc))

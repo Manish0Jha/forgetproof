@@ -1,0 +1,26 @@
+//! The regular Rattle build uses the standard library for all I/O.
+#![targets("x86_64-linux")]
+
+#[never_panics]
+pub fn get() -> u16
+    always io { specs.Own specs.Step io.log }
+    ensures io { specs.Input io.old io.new result }
+{
+    let mut byte = [0u8; 1];
+    match std::io::read(0, &mut byte) {
+        Ok(0) => 256,
+        Ok(1) => byte[0] as u16,
+        _ => 257,
+    }
+}
+
+#[never_panics]
+pub fn put(byte: u8) -> bool
+    always io { specs.Own specs.Step io.log }
+    ensures io { specs.Output io.old io.new byte result }
+{
+    match std::io::write(1, &[byte]) {
+        Ok(1) => true,
+        _ => false,
+    }
+}

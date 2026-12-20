@@ -1,0 +1,7 @@
+[
+  {"sequence":1, "kind":"grant"},
+  {"sequence":2, "kind":"limit", "cents":1000000},
+  {"sequence":3, "kind":"limit", "cents":500000},
+  {"sequence":4, "kind":"buy", "cents":300000},
+  {"sequence":5, "kind":"revoke"}
+]

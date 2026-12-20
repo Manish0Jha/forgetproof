@@ -1,0 +1,2 @@
+// Same interface as the checked build's std::io adapter.
+pub use os::{get, put};

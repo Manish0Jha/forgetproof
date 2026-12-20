@@ -1,0 +1,121 @@
+from FPWire.Model use extend, ascii, first
+from std.Bool use true
+-- On the image of the encoder, consume exactly one number and the following
+-- delimiter. This is a left inverse, not a validator of arbitrary byte streams.
+from Prim.Native.Nat use ℕ, suc, zero, ◌+◌, ◌*◌, ◌-◌, ◌%◌, ◌/◌, ◌<◌, ◌≤◌
+from std.Bool use Bool, cond, false
+from native.Bool use ltb, eqb
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Path use refl, ap, ◌∙◌, ◌≡◌
+from forgetproof use Account, account, initial, fold, replay, codes, run, restart, Event, ValidStream
+
+abbrev pub bound : ℕ → ℕ
+bound zero = 10
+bound (suc k) = 10 * bound k
+
+abbrev pub digits : ℕ → ℕ → List ℕ → List ℕ
+digits zero n tail = (48 + n) ∷ tail
+digits (suc k) n tail =
+    cond (ltb n 10) ((48 + n) ∷ tail) (digits k (n / 10) ((48 + (n % 10)) ∷ tail))
+
+-- Space and LF are less than 48. Inputs to scan are serialized fields.
+abbrev pub scan : ℕ → List ℕ → ℕ × List ℕ
+scan a [] = (a, [])
+scan a (c ∷ cs) = cond (ltb c 48) (a, cs) (scan (10 * a + (c - 48)) cs)
+
+pub next : (a n : ℕ) (tail : List ℕ)
+    → scan a ((48 + n) ∷ tail) ≡ scan (10 * a + n) tail
+next a n tail = grind
+
+pub single : (n : ℕ) (tail : List ℕ)
+    → scan 0 ((48 + n) ∷ tail) ≡ scan n tail
+single n tail = grind (next 0 n tail)
+
+pub number : (k n : ℕ) (tail : List ℕ) → n < bound k
+    → scan 0 (digits k n tail) ≡ scan n tail
+number zero n tail h = single n tail
+number (suc k) n tail h =
+    let small : n / 10 < bound k = omega in
+    let ih = number k (n / 10) ((48 + (n % 10)) ∷ tail) small in
+    grind (ih, single n tail, next (n / 10) (n % 10) tail)
+
+abbrev pub field : ℕ → List ℕ → List ℕ
+field value tail = digits 19 value (32 ∷ tail)
+
+pub read_field : (n : ℕ) (tail : List ℕ) → n ≤ 18446744073709551615
+    → scan 0 (field n tail) ≡ (n, tail)
+read_field n tail h = rw (number 19 n (32 ∷ tail) omega) refl
+
+abbrev pub encode : ℕ → Account → List ℕ
+encode i s =
+    70 ∷ 49 ∷ 32 ∷ field i (field s.cap (field s.spent [ cond s.enabled 49 48, 10 ]))
+
+abbrev pub decode : List ℕ → ℕ × Account
+decode (_ ∷ _ ∷ _ ∷ bytes) =
+    let a = scan 0 bytes in
+    let b = scan 0 a.1 in
+    let c = scan 0 b.1 in
+    (a.0, account b.0 c.0 (eqb (scan 0 c.1).0 1))
+decode _ = (0, account 0 0 false)
+
+pub roundtrip : (i cap spent : ℕ) (enabled : Bool) → i ≤ 18446744073709551615
+    → cap ≤ 18446744073709551615 → spent ≤ 18446744073709551615
+    → decode (encode i (account cap spent enabled)) ≡ (i, account cap spent enabled)
+roundtrip i cap spent enabled hi hc hs =
+    let tail = [ cond enabled 49 48, 10 ] in
+    rw (read_field i (field cap (field spent tail)) hi, read_field cap (field spent tail) hc,
+        read_field spent tail hs) grind
+
+abbrev pub resume : List ℕ → List Event → List ℕ × Account
+resume bytes future = run (decode bytes).0 (decode bytes).1 future
+
+pub serialized_restart : (past future : List Event) (last : ℕ)
+    → last ≤ 18446744073709551615
+    → (fold initial past).cap ≤ 18446744073709551615
+    → (fold initial past).spent ≤ 18446744073709551615
+    → ValidStream future
+    → resume (encode last (fold initial past)) future ≡
+        (codes (replay past future), fold initial (past ++ future))
+serialized_restart past future last hi hc hs valid =
+    let s = fold initial past in
+    ap (λ r. run r.0 r.1 future) (roundtrip last s.cap s.spent s.enabled hi hc hs)
+    ∙ restart past future last valid
+
+-- The native parser checks the first digit separately. Subsequent digits
+-- pass through the very same extend contract used by the Rattle code.
+abbrev pub more : ℕ → List ℕ → Bool × ℕ × List ℕ
+more a [] = (false, 0, [])
+more a (c ∷ cs) =
+    let r = extend a c in
+    cond (eqb c 32) (true, a, cs)
+        (cond r.0 (more r.1 cs) (false, 0, []))
+
+abbrev pub parse : List ℕ → Bool × ℕ × List ℕ
+parse [] = (false, 0, [])
+parse (c ∷ cs) =
+    cond (first c).0 (more (first c).1 cs) (false, 0, [])
+
+pub first_digit : (n : ℕ) (tail : List ℕ) → n < 10 →
+    parse ((48 + n) ∷ tail) ≡ more n tail
+first_digit n tail h = grind
+
+pub append_digit : (n : ℕ) (tail : List ℕ) → 10 ≤ n → n ≤ 18446744073709551615 →
+    more (n / 10) ((48 + (n % 10)) ∷ tail) ≡ more n tail
+append_digit n tail lo hi = grind
+
+pub strict_number : (k n : ℕ) (tail : List ℕ) → n < bound k → n ≤ 18446744073709551615
+    → parse (digits k n tail) ≡ more n tail
+strict_number zero n tail h hi = first_digit n tail h
+strict_number (suc k) n tail h hi =
+    let ih = strict_number k (n / 10) ((48 + (n % 10)) ∷ tail) omega omega in
+    let small : n < 10 → parse ((48 + n) ∷ tail) ≡ more n tail = first_digit n tail in
+    let big : 10 ≤ n → more (n / 10) ((48 + (n % 10)) ∷ tail) ≡ more n tail =
+        λ lo. append_digit n tail lo hi in
+    grind (ih, small, big)
+
+pub strict_field : (n : ℕ) (tail : List ℕ) → n ≤ 18446744073709551615
+    → parse (field n tail) ≡ (true, n, tail)
+strict_field n tail hi = rw (strict_number 19 n (32 ∷ tail) omega hi) refl
+
+pub last_digit : (n : ℕ) → ascii n 1 ≡ 48 + (n % 10)
+last_digit n = grind

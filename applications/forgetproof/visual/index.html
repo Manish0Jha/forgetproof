@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ForgetProof · Replay lab</title><link rel="stylesheet" href="/style.css"><script defer src="/demo.js"></script></head>
+<body>
+<header><div><strong><span class="logo">↳</span> ForgetProof</strong><span class="badge">RESEARCH DEMO</span><span class="right">Synthetic data · Local execution</span></div></header>
+<main>
+<section class="intro"><p class="eyebrow">01 &nbsp; / &nbsp; THE MEMORY EXPERIMENT</p>
+<h1>What survives a restart?</h1>
+<p id="story"></p></section>
+<nav aria-label="Scenarios"><button data-case="permission">Lost permission</button><button data-case="headroom">Forgotten spending</button><button data-case="consent">Withdrawn consent</button><button data-case="group">Shared budget</button></nav>
+<section class="panel">
+<div class="strip"><h2>Saved checkpoint</h2><button id="restart">↻ &nbsp;Restart from checkpoint</button></div>
+<div id="fields"></div><div class="code"><code id="bytes"></code><span id="size"></span></div>
+<details id="history"><summary>Inspect omitted history</summary><pre id="events"></pre></details>
+</section>
+<section class="grid">
+<div class="panel editor"><p class="eyebrow">02 &nbsp; / &nbsp; FUTURE INPUT</p>
+<label for="future">Edit the continuation</label>
+<textarea id="future" rows="4" spellcheck="false"></textarea>
+<small id="syntax"></small>
+<div class="strip"><button id="reset">Reset</button><button class="primary" id="run">Run requests →</button></div>
+<p id="error" role="alert"></p>
+</div>
+<div class="panel results" aria-live="polite"><p class="eyebrow">03 &nbsp; / &nbsp; OBSERVED DECISIONS</p>
+<div id="answers"></div>
+<p id="compare"></p><p id="witness"></p>
+</div></section>
+<div class="strip actions"><label><input id="oracle" type="checkbox" checked> Also run isolated full-history replay</label>
+<button id="download">↓ &nbsp;Export synthetic case</button></div>
+<section class="proof"><h2>What the proof covers</h2>
+<p id="claim"></p><p>The Session theorem covers normal returns in the modeled OS. The host must authenticate checkpoints and reject failed batches. Discarding the event list from a decision process gives no physical erasure guarantee.</p>
+<small>LIVE RATTLE · SHA-256</small><code id="hash"></code></section>
+</main></body></html>

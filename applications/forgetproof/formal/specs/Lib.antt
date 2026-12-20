@@ -1,0 +1,192 @@
+-- Ordered, already validated events for one account. Money is in cents.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌≤◌, ◌<◌
+from native.Bool use eqb, leb, ltb
+from std.Bool use Bool, cond, true, false, ◌&&◌
+from std.List use List, [], ◌∷◌, ◌++◌
+from std.Option use Option, none, some
+from std.Path use refl, ◌≡◌
+
+pub data Event : Type 0 where
+  grant revoke : Event
+  limit buy : ℕ → Event
+
+pub record Account : Type 0 where
+  pub cap : ℕ
+  pub spent : ℕ
+  pub enabled : Bool
+
+abbrev pub initial : Account
+initial = record { cap = 0; spent = 0; enabled = false }
+
+abbrev pub permits : Account → ℕ → Bool
+permits s amount = s.enabled && leb (s.spent + amount) s.cap
+
+abbrev pub decision : Account → Event → Option Bool
+decision s grant = none
+decision s revoke = none
+decision s (limit n) = none
+decision s (buy n) = some (permits s n)
+
+abbrev pub step : Account → Event → Account
+step s grant = record s { enabled = true }
+step s revoke = record s { enabled = false }
+step s (limit n) = record s { cap = n }
+step s (buy n) = cond (permits s n) (record s { spent = s.spent + n }) s
+
+abbrev pub fold : Account → List Event → Account
+fold s [] = s
+fold s (e ∷ es) = fold (step s e) es
+
+-- A full replayer reprocesses the past before every new event.
+abbrev pub replay : List Event → List Event → List (Option Bool)
+replay past [] = []
+replay past (e ∷ es) =
+    decision (fold initial past) e ∷ replay (past ++ [ e ]) es
+
+abbrev pub stream : Account → List Event → List (Option Bool)
+stream s [] = []
+stream s (e ∷ es) = decision s e ∷ stream (step s e) es
+
+pub append_one : (past : List Event) (s : Account) (e : Event)
+    → fold s (past ++ [ e ]) ≡ step (fold s past) e
+append_one [] s e = refl
+append_one (x ∷ xs) s e = append_one xs (step s x) e
+
+pub same_decisions : (future past : List Event)
+    → replay past future ≡ stream (fold initial past) future
+same_decisions [] past = refl
+same_decisions (e ∷ es) past =
+    rw (same_decisions es (past ++ [ e ]), append_one past initial e) refl
+
+pub revoked : decision (fold initial [ grant, limit 500000, buy 300000, revoke ]) (buy 100)
+    ≡ some false
+revoked = refl
+
+-- Executable interface. ASCII tags are G=71, R=82, L=76 and B=66.
+abbrev pub account : ℕ → ℕ → Bool → Account
+account cap spent enabled = record { cap = cap; spent = spent; enabled = enabled }
+
+abbrev pub Reply : Type 0
+Reply = ℕ × ℕ × ℕ × Bool × ℕ
+
+abbrev pub reply : ℕ → Account → ℕ → Reply
+reply seq s code = (seq, s.cap, s.spent, s.enabled, code)
+
+abbrev pub status : Option Bool → ℕ
+status none = 1
+status (some allowed) = cond allowed 3 2
+
+abbrev pub success : ℕ → Account → Event → Reply
+success seq s e = reply seq (step s e) (status (decision s e))
+
+abbrev pub transact : ℕ → ℕ → ℕ → Bool → ℕ → ℕ → ℕ → Reply
+transact last cap spent enabled seq kind cents =
+    let s = account cap spent enabled in
+    let reject = reply last s 0 in
+    cond (eqb seq (last + 1))
+        (cond (eqb kind 71 && eqb cents 0) (success seq s grant)
+        (cond (eqb kind 82 && eqb cents 0) (success seq s revoke)
+        (cond (eqb kind 76) (success seq s (limit cents))
+        (cond (eqb kind 66 && ltb 0 cents) (success seq s (buy cents)) reject)))) reject
+
+-- The executable can test an affordable purchase without forming a potentially
+-- overflowing sum. If the test succeeds the final addition fits in the cap.
+pub room : (c n a : ℕ) (b : Bool)
+    → (b && leb n c && leb a (c - n)) ≡ permits (account c n b) a
+room c n a b = grind
+
+pub fits : (c n a : ℕ) (b : Bool) → permits (account c n b) a ≡ true → n + a ≤ c
+fits c n a b h = grind
+
+-- For a well-formed, contiguous event the wire contract emits exactly the
+-- decisions of the history model. A denial still advances the cursor.
+abbrev pub tag : Event → ℕ
+tag grant = 71
+tag revoke = 82
+tag (limit n) = 76
+tag (buy n) = 66
+
+abbrev pub amount : Event → ℕ
+amount grant = 0
+amount revoke = 0
+amount (limit n) = n
+amount (buy n) = n
+
+abbrev pub Valid : Event → Type 0
+Valid grant = Unit
+Valid revoke = Unit
+Valid (limit n) = Unit
+Valid (buy n) = 0 < n
+
+abbrev pub advance : ℕ → Account → Event → Reply
+advance last s e =
+    transact last s.cap s.spent s.enabled (last + 1) (tag e) (amount e)
+
+pub accepted_event : (last : ℕ) (s : Account) (e : Event) → Valid e
+    → advance last s e ≡ success (last + 1) s e
+accepted_event last s grant h = grind
+accepted_event last s revoke h = grind
+accepted_event last s (limit n) h = grind
+accepted_event last s (buy n) h = grind
+
+pub wrong_cursor : (last seq k n : ℕ) (s : Account) → eqb seq (last + 1) ≡ false
+    → transact last s.cap s.spent s.enabled seq k n ≡ reply last s 0
+wrong_cursor last seq k n s h = rw h refl
+
+abbrev pub ValidStream : List Event → Type 0
+ValidStream [] = Unit
+ValidStream (e ∷ es) = Valid e × ValidStream es
+
+abbrev pub state_of : Reply → Account
+state_of r = account r.1 r.2 r.3
+
+abbrev pub run : ℕ → Account → List Event → List ℕ × Account
+run last s [] = ([], s)
+run last s (e ∷ es) =
+    let r = advance last s e in
+    let tail = run r.0 (state_of r) es in
+    (r.4 ∷ tail.0, tail.1)
+
+abbrev pub codes : List (Option Bool) → List ℕ
+codes [] = []
+codes (x ∷ xs) = status x ∷ codes xs
+
+pub run_correct : (es : List Event) (last : ℕ) (s : Account) → ValidStream es
+    → run last s es ≡ (codes (stream s es), fold s es)
+run_correct [] last s h = refl
+run_correct (e ∷ es) last s h =
+    rw (accepted_event last s e h.0, run_correct es (last + 1) (step s e) h.1) refl
+
+pub fold_append : (xs ys : List Event) (s : Account)
+    → fold s (xs ++ ys) ≡ fold (fold s xs) ys
+fold_append [] ys s = refl
+fold_append (x ∷ xs) ys s = fold_append xs ys (step s x)
+
+pub restart : (past future : List Event) (last : ℕ) → ValidStream future
+    → run last (fold initial past) future ≡
+        (codes (replay past future), fold initial (past ++ future))
+restart past future last valid =
+    rw (same_decisions future past, fold_append past future initial)
+        (run_correct future last (fold initial past) valid)
+
+-- Diagnostic probes use the fact that positive purchase decisions form an
+-- initial segment. Above the smaller capacity, one cent separates the accounts.
+abbrev pub capacity : Account → ℕ
+capacity s = cond s.enabled (s.cap - s.spent) 0
+
+abbrev pub gap : ℕ → ℕ → ℕ
+gap x y = cond (ltb x y) (x + 1) (cond (ltb y x) (y + 1) 0)
+
+pub by_capacity : (s : Account) (n : ℕ) → 0 < n
+    → permits s n ≡ leb n (capacity s)
+by_capacity s n positive = grind
+
+pub separates : (s t : Account) (n : ℕ) → n ≡ gap (capacity s) (capacity t)
+    → 0 < n → permits s n ≡ permits t n → ⊥
+separates s t n found positive same =
+    grind (by_capacity s n positive, by_capacity t n positive)
+
+pub smallest : (s t : Account) (n : ℕ) → 0 < n
+    → n < gap (capacity s) (capacity t) → permits s n ≡ permits t n
+smallest s t n positive smaller =
+    grind (by_capacity s n positive, by_capacity t n positive)
