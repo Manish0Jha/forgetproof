@@ -85,7 +85,10 @@ def numbered(lines, cursor):
 
 
 def experiment(binary, journals):
-    engine = Engine(binary)
+    return score(Engine(binary), journals)
+
+
+def score(engine, journals):
     stats = defaultdict(Counter)
     bootstrap = defaultdict(list)
     for seed in SEEDS:
