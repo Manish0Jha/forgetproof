@@ -102,3 +102,6 @@ article table{table-layout:fixed}
 .paper-tools p{margin:10px 0 0}
 .paper-tools a{display:inline-block;margin:10px 16px 0 0}
 @media print{.paper-tools{display:none}}
+.find-copy{border:1px solid var(--teal);border-radius:8px;padding:8px 14px;background:white;margin:0 12px 8px 0}
+#copy-status{font-size:15px;margin-right:12px}
+@media print{.find-copy,#copy-status{display:none}}

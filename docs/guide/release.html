@@ -63,8 +63,8 @@
 <a href="changes.html">Change history</a>
 <a href="pages.html">Website guide</a></aside>
 <main id="main">
-<div class="crumb"><a href="index.html">Docs</a> / Reproduction &amp; project · 2 min read</div>
-<details class="outline"><summary>On this page</summary><a class="h2" href="#before-publication">Before publication</a><a class="h2" href="#local-artifacts">Local artifacts</a></details>
+<div class="crumb"><a href="index.html">Docs</a> / Reproduction &amp; project · 3 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#before-publication">Before publication</a><a class="h2" href="#local-artifacts">Local artifacts</a><a class="h2" href="#standalone-validation-record">Standalone validation record</a></details>
 <article><h1>Open research preview review checklist</h1>
 <p>The candidate is source-first. Preserve the exact revision and run evidence in a separate release record. Historical measurements are in <a href="progress.html">PROGRESS.md</a>. A successful walkthrough alone covers only Python.</p>
 <div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
@@ -104,10 +104,47 @@
 <p>The host must provide current authenticated state and discard failed batches. There is no atomic external effect, physical erasure or production assurance. The study uses synthetic cases on one workstation. Independent hardware reproduction, external proof review and robustness to alternate model prompts remain open.</p>
 <h2 id="local-artifacts">Local artifacts</h2>
 <p>Run <code>python3 tools/source_package.py</code> on Linux from a reviewed clean Git checkout. It creates a ZIP under the root .build directory, includes REVISION and SHA256SUMS, extracts it and runs public validation. Compare the external archive hash before extraction and run <code>sha256sum -c SHA256SUMS</code> inside. Run <code>python3 quickstart.py</code> or open docs/index.html. Use a Git checkout of REVISION for native builds because the wrapper checks Git provenance. The <a href="operations.html">evaluation kit</a> separately binds a local executable hash and tests extraction with that executable supplied privately. Neither package redistributes binaries.</p>
+<h2 id="standalone-validation-record">Standalone validation record</h2>
+<p>On 20 December 2026 the standalone website and application at <a href="https://github.com/Manish0Jha/forgetproof/commit/baedf884a97b7712d3fc3935063ba1216fd2780f">baedf884a97b</a> passed a fresh clone on Ubuntu 24.04 WSL2 x86-64. The earlier 31-step result in the historical record describes an earlier suite. This run completed <strong>32 of 32 steps</strong>, including the recovery demo. Later documentation edits have their own revision-specific evidence alongside the local release archives.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Observed result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Offline walkthrough and validation</td>
+<td>Eight unit tests, 1,024 histories, 8,192 decisions and 40,008 rank checks passed</td>
+</tr>
+<tr>
+<td>Isolated setup</td>
+<td>Fresh dependencies, caches, SDK and Chromium. Reused the validated compiler after pinned source, stage and digest comparisons</td>
+</tr>
+<tr>
+<td>Native and formal</td>
+<td>Rebuilt AnTT, reference and proof-enabled programs and ordered workflow. Both executable/verdict pairs matched. Six negative controls were rejected</td>
+</tr>
+<tr>
+<td>Replay</td>
+<td>4,316 synthetic sessions per native mode matched independent replay</td>
+</tr>
+<tr>
+<td>Website</td>
+<td>Chromium passed six widths each offline and under a local project path. All 37 HTML pages and local links checked at two widths</td>
+</tr>
+<tr>
+<td>Packaging</td>
+<td>Both source archives matched a second build byte for byte and passed extraction checks</td>
+</tr>
+</tbody>
+</table></div>
+<p>The suite rescored existing synthetic journals. It did not regenerate the model answers or establish independent reproduction. See the <a href="../reproduce.txt">reproduction guide</a> and <a href="progress.html#original-artifact-identities">historical artifact identities</a>. For any new evaluation, record the exact commit separately from the version number.</p>
 </article>
 <div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/RELEASE_READINESS.md">Markdown on GitHub ↗</a><a href="dependencies.html">Next · Dependencies &amp; notices →</a></div>
 </main>
-<aside class="contents"><b>On this page</b><a class="h2" href="#before-publication">Before publication</a><a class="h2" href="#local-artifacts">Local artifacts</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+<aside class="contents"><b>On this page</b><a class="h2" href="#before-publication">Before publication</a><a class="h2" href="#local-artifacts">Local artifacts</a><a class="h2" href="#standalone-validation-record">Standalone validation record</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
 </div>
 <footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
 </body></html>

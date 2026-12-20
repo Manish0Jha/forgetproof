@@ -69,7 +69,7 @@
 <p><strong>Verified policy memory for AI agents</strong> · Research preview v0.2.0</p>
 <p><strong>What can an AI agent safely forget?</strong> ForgetProof studies which facts a policy must retain to make the same decisions after restart as it would with full history.</p>
 <p>An AI purchasing agent spends $3,000 of a $5,000 budget. The owner revokes permission. After a restart the agent still has $2,000 left. <strong>Should it be allowed to spend $1?</strong></p>
-<p>ForgetProof denies the purchase. It carries the revocation forward in a small checkpoint and can explain exactly which future decisions would change if a fact were lost.</p>
+<p>ForgetProof denies the purchase. It keeps the revocation in a compact checkpoint. Given two valid purchasing checkpoints at the same event position, ForgetProof can construct a sequence of up to three events that exposes a difference in future decisions, or report that no legal continuation can distinguish them.</p>
 <p><a href="../index.html">Browser simulation</a> · <a href="../guide/index.html">HTML documentation</a> · <a href="#try-it-in-one-minute">Quick start</a> · <a href="build.html">Build with Rattle</a> · <a href="paper.html">Paper</a> · <a href="final-results.html">Experiments</a> · <a href="proof-map.html">Proof map</a> · <a href="agents.html">Coding agents</a></p>
 <h2 id="try-it-in-one-minute">Try it in one minute</h2>
 <p>With Python 3.11 or newer, run these commands. No compiler, model, API key or package installation is needed.</p>
@@ -148,6 +148,8 @@ After restart: DENY 6  /  DENY 8  /  ALLOW 10  /  DENY 11  /  F1 11 600000 60000
 <p>Independent research built with Rattle and AnTT. No affiliation with or endorsement by Anthropic is implied. See <a href="https://github.com/Manish0Jha/forgetproof/blob/main/LICENSE">LICENSE</a> and <a href="https://github.com/Manish0Jha/forgetproof/blob/main/NOTICE">NOTICE</a> for licensing and upstream attribution.</p>
 <h2 id="contribute-and-cite">Contribute and cite</h2>
 <p>See <a href="contributing.html">contribution checks</a>, <a href="security.html">security reports</a>, <a href="dependencies.html">dependencies</a> and the <a href="release.html">release checklist</a>. Cite <a href="https://github.com/Manish0Jha/forgetproof/blob/main/CITATION.cff">the software</a> with the commit, compiler mode and experiment you evaluated.</p>
+<p><a href="../forgetproof.pdf">Download the working paper</a> · <a href="../forgetproof.bib">BibTeX</a> · <a href="../reproduce.txt">Reproduction guide</a> · <a href="release.html#standalone-validation-record">Standalone validation record</a></p>
+<p>Independent replications and counterexamples are welcome. Try a different machine or find two histories that challenge a stated equivalence. Include the observer, smallest synthetic input and exact revision in a <a href="https://github.com/Manish0Jha/forgetproof/blob/main/.github/ISSUE_TEMPLATE/reproduction.md">reproduction report</a>.</p>
 </article>
 <div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/README.md">Markdown on GitHub ↗</a><a href="build.html">Next · Installation &amp; verification →</a></div>
 </main>

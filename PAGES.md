@@ -52,3 +52,20 @@ python3 -m venv .venv
 ```
 
 Review the generated diff, then run the browser regression. Add new guides to the chapter list in the generator. Keep private notes outside the published source folders. The canonical URLs, structured data, social preview and [sitemap](docs/sitemap.xml) target the future GitHub Pages project path. Update them if hosting changes. Local preview does not submit URLs for indexing.
+
+## Reader downloads and publication checks
+
+The paper page offers the [draft PDF](docs/forgetproof.pdf), [BibTeX](docs/forgetproof.bib) and [reproduction guide](docs/reproduce.txt). After changing the paper, regenerate the HTML and run the following in the browser environment above. Review the PDF pagination and links before committing. PDF generation uses the installed Playwright Chromium and system fonts.
+
+```bash
+export LD_LIBRARY_PATH="$b/runtime/usr/lib/x86_64-linux-gnu"
+export PLAYWRIGHT_BROWSERS_PATH="$b/binaries"
+"$b/bin/python" tools/print_paper.py
+"$b/bin/python" tools/site_check.py --native
+"$b/bin/python" -m playwright install firefox
+"$b/bin/python" tools/site_check.py --browser firefox
+```
+
+The [robots file](docs/robots.txt) is a template for the host root. A GitHub project subdirectory cannot set crawler policy for the entire host. The sitemap URL is also available in the homepage metadata. No crawler setting protects private content.
+
+After publication approval, confirm the live site before setting the repository homepage. Use the existing social preview image. Check the private vulnerability reporting channel, branch rules and the links in the public site. The offline validator is suitable for a future automated check. Running it locally requires no hosted runners.

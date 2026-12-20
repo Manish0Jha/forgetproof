@@ -1,4 +1,4 @@
-"""Chromium smoke and parity tests for the offline and project Pages layouts."""
+"""Browser smoke and parity tests for the offline and project Pages layouts."""
 import argparse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -59,6 +59,8 @@ def exercise(page, native):
         n = counts["valid"] * 8
         expect(bar.locator("span")).to_have_text(f"{counts['errors']} / {n}")
         assert abs(float(bar.locator("strong").inner_text()[:-1]) - 100*counts["errors"]/n) < .0051
+    expect(loc("#experiment")).to_contain_text("Balance + permission")
+    assert not loc("img:not([alt])").count()
     press("#experiment summary")
     expect(loc("#wire")).to_have_text("F1 5 500000 300000 0")
     for case in ("permission", "spent"):
@@ -67,6 +69,8 @@ def exercise(page, native):
         press("#restart")
         expect(loc("#exact")).to_have_text("DENY")
         expect(loc("#lossy")).to_have_text("ALLOW")
+        expect(loc("#lossyName")).to_have_text(
+            "Balance only" if case == "permission" else "Balance + permission")
         if case == "permission":
             if native:
                 raw = (APP/"fixtures/revoked.fp").read_bytes() + b"B 6 100\n"
@@ -135,6 +139,11 @@ def library(page, url, width, capture):
     expect(page.locator("article h1")).to_contain_text("preserving purchase decisions")
     if capture:
         page.screenshot(path=SHOTS/f"paper-{width}.png")
+    expect(page.locator("#bibtex")).to_have_text((ROOT/"docs/forgetproof.bib").read_text())
+    expect(page.locator(".paper-tools a[download]")).to_have_count(2)
+    page.locator(".find-copy").press("Enter")
+    expect(page.locator("#copy-status")).to_contain_text("Citation")
+    page.evaluate("window.scrollTo(0,0)")
     if width < 1121:
         page.locator(".outline summary").press("Enter")
         page.locator(".outline .h2").first.press("Enter")
@@ -169,7 +178,11 @@ def library(page, url, width, capture):
         expect(page.locator("link[rel=canonical]")).to_have_attribute("href", absolute[name])
         assert page.locator('meta[name="description"]').get_attribute("content")
         json.loads(page.locator('script[type="application/ld+json"]').text_content())
+        assert not page.locator("img:not([alt])").count()
+        assert page.locator("html").get_attribute("lang") == "en"
+        expect(page.locator("main")).to_have_count(1)
         anchors[name] = page.locator("[id]").evaluate_all("els=>els.map(e=>e.id)")
+        assert len(anchors[name]) == len(set(anchors[name])), name
         for link in page.locator("a").evaluate_all("els=>els.map(e=>e.href)"):
             if link.startswith(root):
                 links.append(link[len(root):])
@@ -184,7 +197,11 @@ def library(page, url, width, capture):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--native", action="store_true")
+    parser.add_argument("--browser", choices=("chromium", "firefox"), default="chromium")
     args = parser.parse_args()
+    assert (ROOT/"docs/forgetproof.pdf").read_bytes().startswith(b"%PDF-")
+    assert "Sitemap: https://manish0jha.github.io/forgetproof/sitemap.xml" in (
+        ROOT/"docs/robots.txt").read_text()
     if not __debug__:
         raise SystemExit("Disable Python optimization to run assertions")
     with tempfile.TemporaryDirectory() as temp, sync_playwright() as pw:
@@ -192,7 +209,7 @@ def main():
         handler = partial(SimpleHTTPRequestHandler, directory=temp)
         with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
             Thread(target=server.serve_forever, daemon=True).start()
-            browser = pw.chromium.launch()
+            browser = getattr(pw, args.browser).launch()
             for mode, url in (("file", (ROOT/"docs/index.html").as_uri()),
                               ("http", f"http://127.0.0.1:{server.server_port}/forgetproof/")):
                 for w,h in SIZES:

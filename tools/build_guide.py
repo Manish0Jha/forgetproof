@@ -117,6 +117,8 @@ def template(slug, title, desc, content):
     citation = ""
     if slug == "paper":
         citation = """<meta name="citation_title" content="ForgetProof: preserving purchase decisions after discarding event history">
+<meta name="citation_pdf_url" content="https://manish0jha.github.io/forgetproof/forgetproof.pdf">
+<meta name="citation_publication_date" content="2026/12">
 <meta name="citation_author" content="Manish_o">
 <meta name="citation_abstract_html_url" content="https://manish0jha.github.io/forgetproof/guide/paper.html#abstract">"""
         schema.update({"@type": "ScholarlyArticle", "headline": "ForgetProof: preserving purchase decisions after discarding event history",
@@ -176,9 +178,17 @@ def build():
 <p><b>Observer</b> means what we compare, here the future approval and denial sequence. <b>Cursor</b> means the last event number. <b>Horizon</b> means how many more events fit before that number runs out. A <b>witness</b> is a sequence that produces different answers.</p>
 <p>For the experiments, jump to the closing study. For the mathematical argument, start with the model. The executable has its own contract and trusted assumptions.</p>
 </details>
+<a href="../forgetproof.pdf" download>Download PDF</a><a href="#cite">BibTeX</a><a href="../reproduce.txt" download>Reproduction guide</a><br>
 <a href="#model-and-claim">Model</a><a href="#closing-study">Closing study</a><a href="proof-map.html">Proof scope</a><a href="{REPO}/blob/main/CITATION.cff">Cite software ↗</a>
 </div>"""
                 body = body.replace("</h1>", "</h1>" + helper, 1)
+                bib = escape((DOCS/"forgetproof.bib").read_text(encoding="utf-8"))
+                body += f"""<h2 id="cite">Cite the working draft</h2>
+<pre><code id="bibtex">{bib}</code></pre>
+<button class="find-copy" type="button" hidden>Copy BibTeX</button>
+<span id="copy-status" role="status"></span>
+<a href="../forgetproof.bib" download>Download .bib</a>"""
+                toc += '<a class="h2" href="#cite">Cite the working draft</a>'
             source = f"{REPO}/blob/main/{path.relative_to(ROOT).as_posix()}"
             jump = f'<details class="outline"><summary>On this page</summary>{toc}</details>' if toc else ""
             next_slug = list(PAGES)[len(search) % len(PAGES)]

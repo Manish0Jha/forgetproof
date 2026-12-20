@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /forgetproof/
+Sitemap: https://manish0jha.github.io/forgetproof/sitemap.xml
