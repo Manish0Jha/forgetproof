@@ -83,6 +83,7 @@ def main():
     run("authority", PY+["-m", "unittest", MODULE+"research.authority_check",
                          MODULE+"research.group_check"], env={"TMPDIR":"/tmp"})
     run("sdk", [BUILD/"sdk-env/bin/python", "-B", APP/"research/sdk_check.py"])
+    run("recovery-demo", PY+["-m", MODULE+"research.recovery_demo"])
     run("agent-replay", PY+["-m", MODULE+"research.agent", "--replay", APP/"research/agent_trace.json"])
     if args.live:
         if not os.environ.get("FP_GGUF") or not Path(os.environ["FP_GGUF"]).is_file():
