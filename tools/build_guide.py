@@ -119,10 +119,10 @@ def template(slug, title, desc, content):
         citation = """<meta name="citation_title" content="ForgetProof: preserving purchase decisions after discarding event history">
 <meta name="citation_pdf_url" content="https://manish0jha.github.io/forgetproof/forgetproof.pdf">
 <meta name="citation_publication_date" content="2026/12">
-<meta name="citation_author" content="Manish_o">
+<meta name="citation_author" content="Manish Ojha">
 <meta name="citation_abstract_html_url" content="https://manish0jha.github.io/forgetproof/guide/paper.html#abstract">"""
         schema.update({"@type": "ScholarlyArticle", "headline": "ForgetProof: preserving purchase decisions after discarding event history",
-                       "author": {"@type": "Person", "name": "Manish_o", "url": "https://github.com/Manish0Jha"}})
+                       "author": {"@type": "Person", "name": "Manish Ojha", "url": "https://github.com/Manish0Jha"}})
     if slug == "index":
         schema["@type"] = "CollectionPage"
     return f'''<!doctype html>
@@ -172,7 +172,7 @@ def build():
             cards.append(f'<a href="{slug}.html"><b>{escape(title)} →</b><small>{escape(desc)}</small></a>')
             if slug == "paper":
                 helper = f"""<div class="paper-tools">
-<strong>Manish_o</strong> · Open Research Release · Working draft
+<a href="{REPO}/blob/main/paper/main.tex">LaTeX source ↗</a>
 <details><summary>New to formal verification? Start here</summary>
 <p>Imagine two accounts that both show $2,000 left. One owner has withdrawn permission. A $1 request tells the accounts apart. The paper asks which other differences can become visible after future edits.</p>
 <p><b>Observer</b> means what we compare, here the future approval and denial sequence. <b>Cursor</b> means the last event number. <b>Horizon</b> means how many more events fit before that number runs out. A <b>witness</b> is a sequence that produces different answers.</p>
@@ -181,7 +181,14 @@ def build():
 <a href="../forgetproof.pdf" download>Download PDF</a><a href="#cite">BibTeX</a><a href="../reproduce.txt" download>Reproduction guide</a><br>
 <a href="#model-and-claim">Model</a><a href="#closing-study">Closing study</a><a href="proof-map.html">Proof scope</a><a href="{REPO}/blob/main/CITATION.cff">Cite software ↗</a>
 </div>"""
-                body = body.replace("</h1>", "</h1>" + helper, 1)
+                # Give each bibliography entry a stable target in the reading edition.
+                before, marker, refs = body.partition('<h2 id="references">')
+                if not marker:
+                    raise ValueError("Paper bibliography missing")
+                numbers = iter(range(1, refs.count("<li>") + 1))
+                refs = re.sub("<li>", lambda _: f'<li id="ref-{next(numbers)}">', refs)
+                before = re.sub(r"\[(\d+)\]", r'<a href="#ref-\1">[\1]</a>', before)
+                body = before.replace("</p>", "</p>" + helper, 1) + marker + refs
                 bib = escape((DOCS/"forgetproof.bib").read_text(encoding="utf-8"))
                 body += f"""<h2 id="cite">Cite the working draft</h2>
 <pre><code id="bibtex">{bib}</code></pre>

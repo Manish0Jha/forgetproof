@@ -3,7 +3,8 @@ message: "Cite the ForgetProof Open Research Release and include your exact sour
 title: "ForgetProof: Verified Policy Memory for AI Agents"
 type: software
 authors:
-  - name: "Manish_o"
+  - family-names: "Ojha"
+    given-names: "Manish"
     website: "https://github.com/Manish0Jha"
 version: "0.2.0"
 license: Apache-2.0

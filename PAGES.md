@@ -55,12 +55,14 @@ Review the generated diff, then run the browser regression. Add new guides to th
 
 ## Reader downloads and publication checks
 
-The paper page offers the [draft PDF](docs/forgetproof.pdf), [BibTeX](docs/forgetproof.bib) and [reproduction guide](docs/reproduce.txt). After changing the paper, regenerate the HTML and run the following in the browser environment above. Review the PDF pagination and links before committing. PDF generation uses the installed Playwright Chromium and system fonts.
+The paper page offers the [draft PDF](docs/forgetproof.pdf), [BibTeX](docs/forgetproof.bib) and [reproduction guide](docs/reproduce.txt). The [LaTeX manuscript](paper/main.tex) is the typeset edition. Its numbered bibliography is embedded. Keep the [Markdown reading edition](applications/forgetproof/research/PAPER.md) in sync with the argument, citations and tables. Regenerate the HTML as above.
+
+With pdfLaTeX on PATH (tested with TeX Live 2023, Latin Modern and the recommended LaTeX packages), run the first command below. It compiles the source in a temporary directory with shell escape disabled and writes the PDF and a source-only archive at .build/forgetproof-arxiv.zip. The single file main.tex also compiles directly with repeated pdfLaTeX passes. Inspect the result and check the browser editions before committing. Building does not submit the paper.
 
 ```bash
+python3 tools/print_paper.py
 export LD_LIBRARY_PATH="$b/runtime/usr/lib/x86_64-linux-gnu"
 export PLAYWRIGHT_BROWSERS_PATH="$b/binaries"
-"$b/bin/python" tools/print_paper.py
 "$b/bin/python" tools/site_check.py --native
 "$b/bin/python" -m playwright install firefox
 "$b/bin/python" tools/site_check.py --browser firefox
