@@ -1,6 +1,6 @@
-# Research preview history
+# ForgetProof release history
 
-## 0.2.0 · Release candidate
+## v0.2.0 · Open Research Release
 
 The standalone layout fetches the pinned Rattle dependencies separately. The Python walkthrough, public deterministic validation, interactive browser comparisons and source packaging support evaluation without local model journals.
 

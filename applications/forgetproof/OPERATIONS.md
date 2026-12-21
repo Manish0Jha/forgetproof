@@ -37,9 +37,9 @@ Assume the compiler front end, kernels, OS model, trusted checkout, cache owner,
 
 Keep receipts, keys and databases private. Retry receipts grow with committed operations. No automatic deletion or bounded deduplication window is assumed. A checkpoint still reveals derived state. Test fixtures, synthetic scores and sanitized agent calls remain in Git. Local model responses, build logs, caches, test exports and archives remain local. To clean up, stop the viewer and remove only reviewed disposable suite directories or exported cases. Keep compiler receipts, isolated toolchain, study journal and authoritative storage. Deleting files does not guarantee erasure.
 
-## Preview changes
+## Open Research Release changes
 
-Since the initial F1 simulator, this branch adds D1, W1, G2, canonical model proofs, native trace contracts, local authority recovery, MCP and model evaluation, independent replay, visual comparison and a source evaluation kit. [Results](RESULTS.md) contains historical evidence. [Current proof scope](PROOF_MAP.md) takes precedence over historical limitations.
+Since the initial F1 simulator, this release adds D1, W1, G2, canonical model proofs, native trace contracts, local authority recovery, MCP and model evaluation, independent replay, visual comparison and a source evaluation kit. [Results](RESULTS.md) contains historical evidence. [Current proof scope](PROOF_MAP.md) takes precedence over historical limitations.
 
 ## Independent decoder in the private kit
 

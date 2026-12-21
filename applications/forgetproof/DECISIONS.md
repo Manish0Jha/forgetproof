@@ -6,7 +6,7 @@
 - Treat an entire failed stream as invalid. Never expose a provisional decision as a committed result.
 - Separate a restorable application copy from an authoritative host database. A valid old MAC alone cannot establish freshness. Use a single SQLite transaction across the pair and refuse diverging copies until explicit host recovery. This moves the rollback assumption to a separately protected file. It does not supply hardware-backed monotonic storage.
 
-## Revised preview boundary
+## Scope of the Open Research Release
 
 The original study used same-host isolated reproduction, separate process identities and local inference. A fresh compiler build tests reproducibility under shared hardware and kernel assumptions. A separately credentialed local authority can reject rollback of application state while its own head survives. A common administrator can restore or modify both domains. Independent physical validation and third-party review remain future work.
 

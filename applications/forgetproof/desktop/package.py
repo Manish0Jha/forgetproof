@@ -65,8 +65,11 @@ case "${1:-}" in
     *) echo "Usage: bash run.sh [--sessions|--minimality]" >&2; exit 2 ;;
 esac
 """
-    payload["README.txt"] = b"""ForgetProof v0.2.0 Research Validation | Synthetic evaluation only
+    payload["README.txt"] = b"""ForgetProof v0.2.0 Open Research Release | Synthetic evaluation only
 Source companion for local review. See LICENSE and NOTICE.
+Provided as is, without warranty, subject to applicable law and any
+written agreement. You assess suitability and assume the risks of use.
+No support, maintenance or fixes are promised. See LICENSE sections 7-9.
 This kit contains selected project sources and recorded synthetic evidence.
 Some evidence comes from the earlier preview. Its hashes identify the measured programs.
 The original benchmark JSON omits the mode-dependent binary digest.

@@ -37,7 +37,7 @@ def main():
           const title = article.querySelector('h1');
           document.title = title.textContent;
           title.insertAdjacentHTML('afterend',
-            '<p class="byline">Manish_o · Independent research · ForgetProof v0.2.0</p>');
+            '<p class="byline">Manish_o · ForgetProof v0.2.0 · Open Research Release</p>');
           for (const a of article.querySelectorAll('a[href]'))
             a.href = new URL(a.getAttribute('href'), base + 'paper.html');
           document.body.replaceChildren(article);

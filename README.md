@@ -1,6 +1,6 @@
 # ForgetProof
 
-**Verified policy memory for AI agents** · Research preview v0.2.0
+**Verified policy memory for AI agents** · v0.2.0 · Open Research Release
 
 **What can an AI agent safely forget?** ForgetProof studies which facts a policy must retain to make the same decisions after restart as it would with full history.
 
@@ -9,6 +9,12 @@ An AI purchasing agent spends $3,000 of a $5,000 budget. The owner revokes permi
 ForgetProof denies the purchase. It keeps the revocation in a compact checkpoint. Given two valid purchasing checkpoints at the same event position, ForgetProof can construct a sequence of up to three events that exposes a difference in future decisions, or report that no legal continuation can distinguish them.
 
 [Browser simulation](docs/index.html) · [HTML documentation](docs/guide/index.html) · [Quick start](#try-it-in-one-minute) · [Build with Rattle](BUILD.md) · [Paper](applications/forgetproof/research/PAPER.md) · [Experiments](applications/forgetproof/research/FINAL_RESULTS.md) · [Proof map](applications/forgetproof/PROOF_MAP.md) · [Coding agents](AGENTS.md)
+
+## Use and support
+
+ForgetProof is provided **as is, without warranty**, subject to applicable law and any written agreement. You are responsible for evaluating its suitability and the risks of using or redistributing it. Use synthetic data for evaluation. The proofs cover specific models and assumptions. They do not certify a deployment.
+
+Bug reports and independent replications are welcome. This release includes no commitment to provide support, maintenance, fixes or a response by a particular date. See [Apache License 2.0](LICENSE), sections 7–9, for the warranty and liability terms. Follow [SECURITY.md](SECURITY.md) for sensitive reports.
 
 ## Try it in one minute
 
