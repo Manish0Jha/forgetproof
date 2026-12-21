@@ -70,4 +70,4 @@ export PLAYWRIGHT_BROWSERS_PATH="$b/binaries"
 
 The [robots file](docs/robots.txt) is a template for the host root. A GitHub project subdirectory cannot set crawler policy for the entire host. The sitemap URL is also available in the homepage metadata. No crawler setting protects private content.
 
-After publication approval, confirm the live site before setting the repository homepage. Use the existing social preview image. Check the private vulnerability reporting channel, branch rules and the links in the public site. The offline validator is suitable for a future automated check. Running it locally requires no hosted runners.
+After publication approval, confirm the live site before setting the repository homepage. Use the existing social preview image. Verify that only the owner has write access, pull requests are limited to collaborators, and Issues, Discussions, Projects and the Wiki are off. Check branch rules and the links on the public site. The offline validator is suitable for a future automated check. Running it locally requires no hosted runners.

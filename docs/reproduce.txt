@@ -37,8 +37,8 @@ commit and compiler mode before comparing results.
    Read applications/forgetproof/PROOF_MAP.md for the assumptions.
    Model generation is optional and requires separate local resources.
 
-5. Share a reproducible result
+5. Record your results locally
 
    See CONTRIBUTING.md. Include the revision, commands, expected and
    observed results and the smallest synthetic input. Identify any
-   untested steps. Follow SECURITY.md for sensitive reports.
+   untested steps. Follow SECURITY.md for sensitive findings.
