@@ -1,4 +1,4 @@
-# ForgetProof · v0.2.0 research validation
+# ForgetProof · v0.2.0 · Open Research Release
 
 The [final results](research/FINAL_RESULTS.md) compare exact checkpoints, recent history, balance summaries and two local models. Start with the [paper](research/PAPER.md) for the claim, [internal review](research/REVIEW.md) for counterexamples and [operations guide](OPERATIONS.md) for reproduction. The frozen scope covers synthetic evaluation only.
 
@@ -38,4 +38,4 @@ local model → bounded MCP arguments → host checks → Rattle process
 test prefix → independent replay oracle → comparison only
 ```
 
-F1 covers purchases, W1 probes F1 pairs, D1 simulates record counts and G2 shares a budget across two accounts. The [MCP adapter](AGENT_DEMO.md) uses D1 and a local protected-head assumption. The separately permissioned [authority](AUTHORITY.md) is an additional host integration. The visual comparator intentionally retains synthetic prefixes outside the checkpoint process. Read the [operating guide](OPERATIONS.md) before interpreting results. This preview provides no production access, erasure or compliance assurance.
+F1 covers purchases, W1 probes F1 pairs, D1 simulates record counts and G2 shares a budget across two accounts. The [MCP adapter](AGENT_DEMO.md) uses D1 and a local protected-head assumption. The separately permissioned [authority](AUTHORITY.md) is an additional host integration. The visual comparator intentionally retains synthetic prefixes outside the checkpoint process. Read the [operating guide](OPERATIONS.md) before interpreting results. This release provides no production access, erasure or compliance assurance.

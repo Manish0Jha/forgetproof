@@ -56,7 +56,7 @@ CHAPTERS = {
         ("contributing", "CONTRIBUTING", "Contributing", "Prepare a regression case and choose the right checks for a contribution."),
         ("security", "SECURITY", "Security reports", "Learn how to handle a suspected vulnerability without disclosing sensitive details publicly."),
         ("conduct", "CODE_OF_CONDUCT", "Code of conduct", "Read the participation and moderation expectations for the project."),
-        ("changes", "CHANGELOG", "Change history", "Review the scope of the v0.2.0 research preview."),
+        ("changes", "CHANGELOG", "Change history", "Review the scope of the v0.2.0 Open Research Release."),
         ("pages", "PAGES", "Website guide", "Preview the website, regenerate the documentation and test the browser simulations."),
     ],
 }
@@ -172,7 +172,7 @@ def build():
             cards.append(f'<a href="{slug}.html"><b>{escape(title)} →</b><small>{escape(desc)}</small></a>')
             if slug == "paper":
                 helper = f"""<div class="paper-tools">
-<strong>Manish_o</strong> · Independent research · Working draft
+<strong>Manish_o</strong> · Open Research Release · Working draft
 <details><summary>New to formal verification? Start here</summary>
 <p>Imagine two accounts that both show $2,000 left. One owner has withdrawn permission. A $1 request tells the accounts apart. The paper asks which other differences can become visible after future edits.</p>
 <p><b>Observer</b> means what we compare, here the future approval and denial sequence. <b>Cursor</b> means the last event number. <b>Horizon</b> means how many more events fit before that number runs out. A <b>witness</b> is a sequence that produces different answers.</p>
@@ -207,7 +207,7 @@ def build():
         cards.append("</div></section>")
     intro = "Read the research paper, run the walkthrough or trace a native decision from input bytes to a verified contract."
     content = f'''<main class="wrap catalog" id="main">
-<span class="label">ForgetProof / v0.2.0</span><h1>Documentation</h1><p class="intro">{intro}</p>
+<span class="label">Open Research Release / v0.2.0</span><h1>Documentation</h1><p class="intro">{intro}</p>
 <div class="actions"><a class="button" href="build.html">Start the walkthrough →</a>
 <a class="link" href="paper.html">Read the paper</a><a class="link" href="enterprise.html">Evaluate a use case</a></div>
 {"".join(cards)}</main>'''

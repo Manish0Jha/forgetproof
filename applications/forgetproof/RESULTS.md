@@ -1,6 +1,6 @@
 # ForgetProof results
 
-> Historical record. Use [current instructions](README.md), [the acceptance table](PROGRESS.md) and [the verified trace contract](PROOF_MAP.md) for this preview.
+> Historical record. Use [current instructions](README.md), [the acceptance table](PROGRESS.md) and [the verified trace contract](PROOF_MAP.md) for the Open Research Release.
 
 [Quick start and stream format](README.md) · [Policy](formal/src/lib.rt) · [Command-line program](native/src/main.rt) · [AnTT](formal/specs/Lib.antt) · [Native tests](native/check.py)
 

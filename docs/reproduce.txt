@@ -1,4 +1,5 @@
-ForgetProof 0.2.0  /  Independent reproduction guide
+ForgetProof v0.2.0  /  Open Research Release
+Independent reproduction guide
 ====================================================
 
 Use synthetic data only. Record the operating system, Python version,

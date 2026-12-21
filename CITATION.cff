@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite the research preview and include your exact source commit and compiler mode."
+message: "Cite the ForgetProof Open Research Release and include your exact source commit and compiler mode."
 title: "ForgetProof: Verified Policy Memory for AI Agents"
 type: software
 authors:

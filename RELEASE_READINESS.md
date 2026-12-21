@@ -1,6 +1,6 @@
-# Open research preview review checklist
+# Open Research Release · Review checklist
 
-The candidate is source-first. Preserve the exact revision and run evidence in a separate release record. Historical measurements are in [PROGRESS.md](applications/forgetproof/PROGRESS.md). A successful walkthrough alone covers only Python.
+ForgetProof v0.2.0 is a source-first Open Research Release. Preserve the exact revision and run evidence in a separate release record. Historical measurements are in [PROGRESS.md](applications/forgetproof/PROGRESS.md). A successful walkthrough alone covers only Python.
 
 | Evaluation | Environment and procedure |
 |---|---|
@@ -8,6 +8,10 @@ The candidate is source-first. Preserve the exact revision and run evidence in a
 | Browser simulation | Open [the site](docs/index.html) locally. [Chromium regression](PAGES.md#browser-regression) covers six sizes from 375 to 1920 pixels, file and project paths. JavaScript simulates policy transitions. |
 | Proof-enabled application | Ubuntu 24.04 x86-64 with AVX2, at least 32 GiB RAM and hours for bootstrap. Follow [the build](BUILD.md#native-build) and [native regression matrix](BUILD.md#native-regression-matrix) sequentially. Original testing used WSL2. |
 | Research | [Full study](BUILD.md#full-study) requires additional local dependencies, WSL identities and either three private journals for rescoring or compatible CPU models for generation. Preserve invalid results. |
+
+## Distribution terms
+
+Distribute the source with [LICENSE](LICENSE) and [NOTICE](NOTICE). The Open Research Release is provided as is, without warranty, subject to applicable law and any written agreement. Users assess suitability and assume the risks of use. No support service, fixes or maintenance schedule are promised. See sections 7–9 of the license and the [security reporting process](SECURITY.md).
 
 ## Before publication
 

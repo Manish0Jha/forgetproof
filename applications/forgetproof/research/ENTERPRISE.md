@@ -6,4 +6,4 @@ Have the operator cancel delegation, restart, submit a stale token and retry a p
 
 Keep model access separate from policy edits, storage, clock and identity. A shared administrator can restore the entire host. A retained retry table grows with usage. Checkpoints preserve sensitive derived facts. Removing history from the decision path provides no guarantee about backups or model training.
 
-Do not deploy this preview for real effects. Open requirements include independent audit of the stream grammar, external review, independent infrastructure, durable time, retention governance and atomic integration with the target service. Record a no-go if a stale client can authorize, a retry charges twice or any failed batch causes an effect.
+Do not deploy this release for real effects. Open requirements include independent audit of the stream grammar, external review, independent infrastructure, durable time, retention governance and atomic integration with the target service. Record a no-go if a stale client can authorize, a retry charges twice or any failed batch causes an effect.

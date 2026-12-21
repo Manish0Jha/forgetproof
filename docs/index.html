@@ -11,7 +11,7 @@
 <meta name="description" content="How can an AI agent forget transaction history without forgetting revoked permissions? Read the paper, try a restart and inspect verified policy contracts.">
 <meta name="theme-color" content="#f7f7f0">
 <meta property="og:title" content="ForgetProof · What can an AI agent safely forget?">
-<meta property="og:description" content="An interactive experiment in preserving policy decisions after discarding transaction history.">
+<meta property="og:description" content="Open Research Release v0.2.0 · Explore which policy decisions survive when an agent discards transaction history.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://manish0jha.github.io/forgetproof/">
 <meta property="og:image" content="https://manish0jha.github.io/forgetproof/preview.png">
@@ -33,7 +33,7 @@
 </div></header>
 <main id="main">
 <section class="wrap hero">
-<div><span class="label signal">Independent research &nbsp; / &nbsp; v0.2.0</span>
+<div><span class="label signal">Open Research Release &nbsp; / &nbsp; v0.2.0</span>
 <h1>What can an<br>AI agent <em>safely<br>forget?</em></h1>
 <p class="lead">After you revoke spending permission, an agent with $2,000 left should still deny a $1 purchase. ForgetProof shows which facts must survive a restart so the agent can decide correctly without replaying every invoice.</p>
 <div class="actions"><a class="button" href="guide/paper.html">Read the paper <span aria-hidden="true">→</span></a><a class="link" href="#experiment">Try the $1 test ↓</a></div>
@@ -187,6 +187,7 @@
 <details><summary>Is the system ready to authorize real payments?</summary><p>No. This is independent synthetic research, reproduced on one workstation. It assumes authenticated, current state and a trusted host. External review, testing on unrelated hardware and safe integration with real effects remain open. <a href="guide/questions.html">Open research questions</a>.</p></details>
 </section>
 <section class="band"><div class="wrap section" id="start"><span class="label">04 &nbsp; / &nbsp; Reproduce it</span><h2>Start with a clean checkout.</h2><p class="intro">Python 3.11 or later is enough for the model, restart comparison and unit tests. Use the build guide for native verification.</p>
+<p class="fine"><b>Research use and support.</b> Evaluate with synthetic data. You assess suitability and assume the risks of use. ForgetProof comes as is, without warranty, subject to applicable law and any written agreement. No support or fixes are promised. <a href="guide/overview.html#use-and-support">Read the terms and reporting guidance →</a></p>
 <div class="cmd"><pre><code id="commands">git clone https://github.com/Manish0Jha/forgetproof.git
 cd forgetproof
 python3 quickstart.py</code></pre><button id="copy" type="button" hidden>Copy</button></div>
