@@ -14,7 +14,7 @@ ForgetProof denies the purchase. It keeps the revocation in a compact checkpoint
 
 ForgetProof is provided **as is, without warranty**, subject to applicable law and any written agreement. You are responsible for evaluating its suitability and the risks of using or redistributing it. Use synthetic data for evaluation. The proofs cover specific models and assumptions. They do not certify a deployment.
 
-Bug reports and independent replications are welcome. This release includes no commitment to provide support, maintenance, fixes or a response by a particular date. See [Apache License 2.0](LICENSE), sections 7–9, for the warranty and liability terms. Follow [SECURITY.md](SECURITY.md) for sensitive reports.
+**Owner-maintained repository.** You can download, fork and reproduce this release. Only the owner publishes updates. The issue tracker is disabled and external pull requests are closed. This release includes no commitment to provide support, maintenance, fixes or a response by a particular date. See [Apache License 2.0](LICENSE), sections 7–9, for the warranty and liability terms. Follow [SECURITY.md](SECURITY.md) for handling sensitive findings.
 
 ## Try it in one minute
 
@@ -86,10 +86,10 @@ Use fictional transactions. The proofs assume the stated event grammar, policy a
 
 Independent research built with Rattle and AnTT. No affiliation with or endorsement by Anthropic is implied. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for licensing and upstream attribution.
 
-## Contribute and cite
+## Reproduce and cite
 
-See [contribution checks](CONTRIBUTING.md), [security reports](SECURITY.md), [dependencies](DEPENDENCIES.md) and the [release checklist](RELEASE_READINESS.md). Cite [the software](CITATION.cff) with the commit, compiler mode and experiment you evaluated.
+See [checks for independent work](CONTRIBUTING.md), [security guidance](SECURITY.md), [dependencies](DEPENDENCIES.md) and the [release checklist](RELEASE_READINESS.md). Cite [the software](CITATION.cff) with the commit, compiler mode and experiment you evaluated.
 
 **Manish Ojha** · [Download the working paper](docs/forgetproof.pdf) · [LaTeX source](paper/main.tex) · [BibTeX](docs/forgetproof.bib) · [Reproduction guide](docs/reproduce.txt) · [Standalone validation record](RELEASE_READINESS.md#standalone-validation-record)
 
-Independent replications and counterexamples are welcome. Try a different machine or find two histories that challenge a stated equivalence. Include the observer, smallest synthetic input and exact revision in a [reproduction report](.github/ISSUE_TEMPLATE/reproduction.md).
+Try a different machine or find two histories that challenge a stated equivalence. Include the observer, smallest synthetic input and exact revision in your own reproduction notes.

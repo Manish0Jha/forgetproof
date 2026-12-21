@@ -57,13 +57,13 @@
 <a href="results.html">Historical results</a>
 <a href="release.html">Release checklist</a>
 <a href="dependencies.html">Dependencies &amp; notices</a>
-<a href="contributing.html">Contributing</a>
-<a href="security.html">Security reports</a>
+<a href="contributing.html">Independent work</a>
+<a href="security.html">Security guidance</a>
 <a href="conduct.html">Code of conduct</a>
 <a href="changes.html">Change history</a>
 <a href="pages.html" aria-current="page">Website guide</a></aside>
 <main id="main">
-<div class="crumb"><a href="index.html">Docs</a> / Reproduction &amp; project · 3 min read</div>
+<div class="crumb"><a href="index.html">Docs</a> / Reproduction &amp; project · 4 min read</div>
 <details class="outline"><summary>On this page</summary><a class="h2" href="#local-preview">Local preview</a><a class="h2" href="#github-pages">GitHub Pages</a><a class="h2" href="#browser-regression">Browser regression</a><a class="h2" href="#research-library">Research library</a><a class="h2" href="#reader-downloads-and-publication-checks">Reader downloads and publication checks</a></details>
 <article><h1>Preview and publish the site</h1>
 <p>The frontend is plain HTML, CSS, SVG and JavaScript. All assets are local. The interactive purchase example uses a small deterministic browser model. The research links point to this repository.</p>
@@ -111,7 +111,7 @@ export PLAYWRIGHT_BROWSERS_PATH=&quot;$b/binaries&quot;
 &quot;$b/bin/python&quot; tools/site_check.py --browser firefox
 </code></pre>
 <p>The <a href="../robots.txt">robots file</a> is a template for the host root. A GitHub project subdirectory cannot set crawler policy for the entire host. The sitemap URL is also available in the homepage metadata. No crawler setting protects private content.</p>
-<p>After publication approval, confirm the live site before setting the repository homepage. Use the existing social preview image. Check the private vulnerability reporting channel, branch rules and the links in the public site. The offline validator is suitable for a future automated check. Running it locally requires no hosted runners.</p>
+<p>After publication approval, confirm the live site before setting the repository homepage. Use the existing social preview image. Verify that only the owner has write access, pull requests are limited to collaborators, and Issues, Discussions, Projects and the Wiki are off. Check branch rules and the links on the public site. The offline validator is suitable for a future automated check. Running it locally requires no hosted runners.</p>
 </article>
 <div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/PAGES.md">Markdown on GitHub ↗</a><a href="overview.html">Next · Project overview →</a></div>
 </main>

@@ -11,7 +11,7 @@ ForgetProof v0.2.0 is a source-first Open Research Release. Preserve the exact r
 
 ## Distribution terms
 
-Distribute the source with [LICENSE](LICENSE) and [NOTICE](NOTICE). The Open Research Release is provided as is, without warranty, subject to applicable law and any written agreement. Users assess suitability and assume the risks of use. No support service, fixes or maintenance schedule are promised. See sections 7–9 of the license and the [security reporting process](SECURITY.md).
+Distribute the source with [LICENSE](LICENSE) and [NOTICE](NOTICE). The Open Research Release is provided as is, without warranty, subject to applicable law and any written agreement. Users assess suitability and assume the risks of use. No support service, fixes or maintenance schedule are promised. See sections 7–9 of the license and the [security guidance](SECURITY.md).
 
 ## Before publication
 
