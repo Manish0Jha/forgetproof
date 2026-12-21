@@ -13,9 +13,9 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="citation_title" content="ForgetProof: preserving purchase decisions after discarding event history">
 <meta name="citation_pdf_url" content="https://manish0jha.github.io/forgetproof/forgetproof.pdf">
 <meta name="citation_publication_date" content="2026/12">
-<meta name="citation_author" content="Manish_o">
+<meta name="citation_author" content="Manish Ojha">
 <meta name="citation_abstract_html_url" content="https://manish0jha.github.io/forgetproof/guide/paper.html#abstract">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "ForgetProof: preserving purchase decisions after discarding event history", "url": "https://manish0jha.github.io/forgetproof/guide/paper.html", "description": "Which facts must an AI purchasing agent remember? Read the complete study of revocation, bounded decision equivalence and 8,192 synthetic purchase decisions.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/", "author": {"@type": "Person", "name": "Manish_o", "url": "https://github.com/Manish0Jha"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "ForgetProof: preserving purchase decisions after discarding event history", "url": "https://manish0jha.github.io/forgetproof/guide/paper.html", "description": "Which facts must an AI purchasing agent remember? Read the complete study of revocation, bounded decision equivalence and 8,192 synthetic purchase decisions.", "inLanguage": "en", "isPartOf": "https://manish0jha.github.io/forgetproof/", "author": {"@type": "Person", "name": "Manish Ojha", "url": "https://github.com/Manish0Jha"}}</script>
 <link rel="icon" href="../mark.svg">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../reader.css">
@@ -67,10 +67,11 @@
 <a href="changes.html">Change history</a>
 <a href="pages.html">Website guide</a></aside>
 <main id="main">
-<div class="crumb"><a href="index.html">Docs</a> / Research &amp; evidence · 10 min read</div>
-<details class="outline"><summary>On this page</summary><a class="h2" href="#abstract">Abstract</a><a class="h2" href="#question-and-setting">Question and setting</a><a class="h2" href="#model-and-claim">Model and claim</a><a class="h3" href="#what-is-observable-before-exhaustion">What is observable before exhaustion?</a><a class="h2" href="#evaluation">Evaluation</a><a class="h2" href="#delegation-and-recovery">Delegation and recovery</a><a class="h2" href="#evidence-boundaries-and-next-experiments">Evidence boundaries and next experiments</a><a class="h3" href="#supplementary-disclosure-validation">Supplementary disclosure validation</a><a class="h2" href="#additional-matched-experiments">Additional matched experiments</a><a class="h2" href="#shared-state">Shared state</a><a class="h2" href="#relationship-to-prior-work">Relationship to prior work</a><a class="h2" href="#reproducibility-and-review">Reproducibility and review</a><a class="h2" href="#closing-study">Closing study</a><a class="h2" href="#cite">Cite the working draft</a></details>
-<article><h1>ForgetProof: preserving purchase decisions after discarding event history</h1><div class="paper-tools">
-<strong>Manish_o</strong> · Open Research Release · Working draft
+<div class="crumb"><a href="index.html">Docs</a> / Research &amp; evidence · 20 min read</div>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#abstract">Abstract</a><a class="h2" href="#introduction">Introduction</a><a class="h3" href="#research-questions">Research questions</a><a class="h3" href="#contribution">Contribution</a><a class="h2" href="#relationship-to-prior-work">Relationship to prior work</a><a class="h3" href="#residual-authorization">Residual authorization</a><a class="h3" href="#distinguishability-and-prediction">Distinguishability and prediction</a><a class="h3" href="#monitors-snapshots-and-freshness">Monitors, snapshots and freshness</a><a class="h3" href="#memory-in-language-agents">Memory in language agents</a><a class="h2" href="#model-and-claim">Model and claim</a><a class="h2" href="#counting-decision-classes">Counting decision classes</a><a class="h3" href="#reachability">Reachability</a><a class="h2" href="#from-decision-equivalence-to-a-running-program">From decision equivalence to a running program</a><a class="h3" href="#exact-restart">Exact restart</a><a class="h3" href="#what-was-checked">What was checked</a><a class="h3" href="#native-boundary">Native boundary</a><a class="h2" href="#closing-study">Closing study</a><a class="h3" href="#paired-design">Paired design</a><a class="h3" href="#storage-and-scoring">Storage and scoring</a><a class="h3" href="#exactness-coverage-and-cost">Exactness, coverage and cost</a><a class="h3" href="#model-written-summaries">Model-written summaries</a><a class="h2" href="#additional-evidence-and-limitations">Additional evidence and limitations</a><a class="h3" href="#earlier-workloads">Earlier workloads</a><a class="h3" href="#other-observers">Other observers</a><a class="h3" href="#trust-and-counterexamples">Trust and counterexamples</a><a class="h2" href="#reproducibility-and-review">Reproducibility and review</a><a class="h3" href="#threats-to-validity">Threats to validity</a><a class="h3" href="#editorial-disclosure">Editorial disclosure</a><a class="h2" href="#conclusion">Conclusion</a><a class="h2" href="#references">References</a><a class="h2" href="#companion-materials">Companion materials</a><a class="h2" href="#cite">Cite the working draft</a></details>
+<article><h1>ForgetProof: preserving purchase decisions after discarding event history</h1>
+<p>Manish Ojha · Working draft · December 2026 · Open Research Release v0.2.0</p><div class="paper-tools">
+<a href="https://github.com/Manish0Jha/forgetproof/blob/main/paper/main.tex">LaTeX source ↗</a>
 <details><summary>New to formal verification? Start here</summary>
 <p>Imagine two accounts that both show $2,000 left. One owner has withdrawn permission. A $1 request tells the accounts apart. The paper asks which other differences can become visible after future edits.</p>
 <p><b>Observer</b> means what we compare, here the future approval and denial sequence. <b>Cursor</b> means the last event number. <b>Horizon</b> means how many more events fit before that number runs out. A <b>witness</b> is a sequence that produces different answers.</p>
@@ -79,29 +80,50 @@
 <a href="../forgetproof.pdf" download>Download PDF</a><a href="#cite">BibTeX</a><a href="../reproduce.txt" download>Reproduction guide</a><br>
 <a href="#model-and-claim">Model</a><a href="#closing-study">Closing study</a><a href="proof-map.html">Proof scope</a><a href="https://github.com/Manish0Jha/forgetproof/blob/main/CITATION.cff">Cite software ↗</a>
 </div>
-<p>Research working draft, December 2026. Results apply to synthetic inputs. Stage 0 and the proof-enabled binary reproduced the same experimental results.</p>
 <h2 id="abstract">Abstract</h2>
-<p>What must a purchasing agent remember to preserve every future approval and denial? We study revocable permission, editable absolute caps and cumulative spending in a bounded unsigned 64-bit policy. At a common event cursor, AnTT proves a necessary and sufficient condition for agreement over all legal continuations within the remaining horizon. A separate counting argument gives a worst-case 129-bit fixed-width requirement when at least three events remain and all bounded accounts are considered. Rattle checks an operational session contract against the modeled calls of the native implementation.</p>
-<p>In a closing study of 1,024 synthetic histories at a 32-byte ceiling, the native checkpoint agreed with full replay on all 8,192 decisions. Exact variable-length fields tied at 16 bytes and averaged 5.09 bytes versus 15.29 for native text. Both preserve the fields the policy needs. The proof addresses untested continuations under explicit assumptions. Compression depends on the encoding and sample. On 80 held-out histories two local summary procedures induced 131/640 and 166/632 decision errors, with one malformed summary excluded from the second denominator. These results concern a fixed observer and synthetic sensitivity tests. They establish neither general model rankings nor erasure. Reproduction used the same workstation. External peer review remains open.</p>
-<h2 id="question-and-setting">Question and setting</h2>
-<p>A summary saying “2,000 dollars remain” can be arithmetically accurate even when every purchase must be denied. It can also lose information needed to interpret a later absolute cap. We ask which historical distinctions can affect an observer who sees only future decisions.</p>
-<p>The emphasis on future observations follows <a href="https://proceedings.neurips.cc/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html">predictive representations of state</a>. <a href="https://ai.dmi.unibas.ch/research/reading_group/li-et-al-isaim2006.pdf">State abstraction for MDPs</a> studies how abstraction interacts with the behavior one wants to preserve. Here the transition is deterministic, the observer is fixed, and future inputs may be adversarial within a grammar. <a href="https://arxiv.org/abs/1912.03817">Machine unlearning</a> addresses training-data contributions to learned models. We leave model weights unchanged. We make no priority claim.</p>
+<p>A purchasing agent can know exactly how much money remains and still approve a forbidden payment. We ask when two account histories are interchangeable for every future purchase decision under revocable permission, editable absolute caps and cumulative spending. For a bounded event counter, we characterize decision equivalence at each remaining horizon. If two accounts are distinguishable, at most three events suffice to exhibit a difference. Machine-checked proofs establish the criterion. A separate counting argument gives tight worst-case fixed widths of 0, 64, 128 and 129 bits at horizons zero, one, two and at least three for the full bounded 64-bit state domain at a known cursor. Across 1,024 synthetic histories, a textual checkpoint matched all 8,192 replay decisions under a 32-byte ceiling. An exact variable-length encoding did so at 16 bytes. The difference between the worst-case bound and the observed sizes illustrates why policy sufficiency and representation cost must be evaluated separately.</p>
+<h2 id="introduction">Introduction</h2>
+<p>An owner authorizes a purchasing agent to spend $5,000. The agent spends $3,000. The owner revokes permission, and the service restarts. A summary that records only the $2,000 balance gives the right arithmetic and no answer to the authorization question. A service that assumes permission by default will approve a forbidden dollar.</p>
+<p>Keeping a permission bit resolves this example. It still leaves a second ambiguity. Suppose two accounts are disabled, each with $2,000 remaining. One has spent $3,000 against a $5,000 limit, the other $1,000 against $3,000. Grant permission, replace the limit with $3,500 and request $501. The first account denies the request and the second allows it. No shorter experiment can separate this pair. The reason is that an absolute limit edit preserves past spending.</p>
+<p>The relevant observation is the sequence of future purchase decisions. The host may still need invoices for disputes, compliance or audit. We study only the state required by a deterministic policy evaluator at a trusted restart point.</p>
+<h3 id="research-questions">Research questions</h3>
+<p>Which account differences can a legal future expose? How many fixed bits does any exact deterministic store require? When do errors in restored fields change decisions on a controlled workload?</p>
+<h3 id="contribution">Contribution</h3>
+<p>We give a closed-form partition for this policy at every horizon, an ordered selector of concrete distinguishing inputs, and a proof of both directions of the partition criterion. We derive the class counts separately and compare exact, truncated and model-generated summaries under common byte ceilings. The result specializes established ideas about observable state. In particular, residual authorization under revocable delegation has already been studied by Choi et al. <a href="#ref-1">[1]</a>.</p>
+<h2 id="relationship-to-prior-work">Relationship to prior work</h2>
+<h3 id="residual-authorization">Residual authorization</h3>
+<p>ResidualAuth <a href="#ref-1">[1]</a> compares histories by the validity of future grants, revocations and uses. Redundant delegation paths can produce different residual states even when current reachability agrees. Their Proposition 3 also transfers a language lower bound to a monitor that reports a rejection and continues. The authors derive storage bounds and separate the maintenance of authorization state from an agent’s ability to use it. Our purchasing policy (F1) has one permission bit and no delegation graph. It emits decisions even for denied purchases, which consume a position and permit further requests. The source of ambiguity in F1 is the interaction between a replaceable cap and an irreversible running total. That structure yields a three-event upper bound on witness length and an exact partition at the last two cursor positions. Neither bound transfers automatically to a graph of delegations.</p>
+<h3 id="distinguishability-and-prediction">Distinguishability and prediction</h3>
+<p>Moore’s experiments distinguish sequential machines through their outputs <a href="#ref-2">[2]</a>. Hopcroft’s partition refinement minimizes finite automata <a href="#ref-3">[3]</a>. With a common cursor, the remaining number of inputs is fixed. We exploit the order of integer thresholds to derive the partition without enumerating the 64-bit state space. Predictive representations describe states through future tests <a href="#ref-4">[4]</a>, and causal states group histories by conditional laws of future observations <a href="#ref-5">[5]</a>. State abstraction in decision processes depends on the quantity an abstraction must preserve <a href="#ref-6">[6]</a>. Here the test is exact equality of deterministic outputs for every allowed intervention. A distribution over future actions is unnecessary.</p>
+<h3 id="monitors-snapshots-and-freshness">Monitors, snapshots and freshness</h3>
+<p>Execution-history access control <a href="#ref-7">[7]</a> and security automata <a href="#ref-8">[8]</a> motivate a policy monitor outside the acting program. Finite-trace monitors reason about the possible continuations of an observed prefix <a href="#ref-9">[9]</a>. Our observer compares a stream of decisions rather than a single verdict about a temporal formula. Event sourcing allows reconstruction from a retained log <a href="#ref-10">[10]</a>. A decision-only checkpoint can sacrifice that ability. Zanzibar <a href="#ref-11">[11]</a> addresses causal consistency across authorization changes in a distributed service. We assume a host that supplies the latest authentic state and serializes events for one scope. Correct decoding alone cannot establish freshness.</p>
+<h3 id="memory-in-language-agents">Memory in language agents</h3>
+<p>MemGPT manages access to information across memory tiers <a href="#ref-12">[12]</a>. LongMemEval includes knowledge updates in conversational memory evaluation <a href="#ref-13">[13]</a>, and Fan et al. <a href="#ref-14">[14]</a> examine tracking of changing state. Shen et al. <a href="#ref-15">[15]</a> study whether revoked facts remain available at retrieval. Cerruti et al. <a href="#ref-16">[16]</a> examine how stored records can create apparent authority. These are distinct failure points. Our experiment supplies the prefix directly, restores one account and passes it to a fixed executor. It tests the summary, without testing retrieval or asking a model to choose an action. Tool attacks such as those evaluated in AgentDojo <a href="#ref-17">[17]</a> require separate tests. Discarding an event prefix also leaves trained weights unchanged, outside the objective of machine unlearning <a href="#ref-18">[18]</a>.</p>
 <h2 id="model-and-claim">Model and claim</h2>
-<p>Let M be 2^64 − 1. An account has cap c, cumulative approved spending p and permission b. All amounts are integers in cents between zero and M. Initially both amounts are zero and permission is off. Grant and revoke set b. A limit edit replaces c even if c falls below p. A positive request x succeeds exactly when b holds and p + x ≤ c in natural arithmetic. Only success adds x to p. All accepted events, including denied purchases, consume one consecutive sequence number. The version and cursor travel with the account.</p>
-<p>For legal prefix H and continuation U with |H| + |U| ≤ M, encode the account reached after H with cursor |H|. Decoding and running U yields the same codes and final account as replay from the start. The proof derives field bounds by induction, applies a decimal round trip, then uses the fact that folding a concatenation equals folding its second part from the first part's final state. See <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Lib.antt">reachable_restart</a>, <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Codec.antt">serialized_restart</a> and <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/formal/specs/Lib.antt">restart</a>. The modeled codes include policy updates. The CLI prints purchase decisions only.</p>
-<h3 id="what-is-observable-before-exhaustion">What is observable before exhaustion?</h3>
-<p>Write r = max(c − p, 0), a = r if enabled and zero otherwise, and q = p if enabled and M otherwise. For two states at the same cursor, the following equalities suffice for identical purchase decisions.</p>
+<p>Fix an integer bound <code>M ≥ 1</code>. The implementation uses <code>M=2⁶⁴-1</code> for both amounts and the event cursor. A state <code>s=(c,p,b)</code> consists of an absolute cap and cumulative approved spend in <code>{0,…,M}</code> cents, and a permission bit. Initially <code>s=(0,0,0)</code> and the cursor <code>i=0</code>. After position <code>i</code>, at most <code>h=M-i</code> events remain. Every valid event advances the cursor exactly once, including a denied request. Cursor wrap is forbidden. Events carry consecutive positions, suppressed below.</p>
+<p>Grant <code>G</code> and revoke <code>R</code> set <code>b</code> to one and zero. An edit <code>L(y)</code> sets <code>c=y</code> for <code>0 ≤ y ≤ M</code>, even below past spend. For <code>1 ≤ x ≤ M</code>, purchase <code>B(x)</code> emits an approval precisely when</p>
+<blockquote>
+<p>b=1  and  p+x ≤ c. (1)</p>
+</blockquote>
+<p>Only approval adds <code>x</code> to <code>p</code>. Equation (1) uses natural arithmetic. An implementation can check <code>x ≤ max(c-p,0)</code> with guarded subtraction. Other events emit no purchase decision. Legality depends on syntax, range and position, so the two accounts admit the same continuations.</p>
+<p><strong>Definition 1</strong> (Decision equivalence). At a fixed cursor and scope, write <code>s ≈ₕ t</code> when every legal continuation <code>u</code> of length at most <code>h</code> produces the same ordered purchase decisions from <code>s</code> and <code>t</code>. Compare histories through their reached states. The observer sees neither checkpoint bytes nor audit information.</p>
+<p>Define available room <code>r</code>, immediate capacity <code>a</code>, and effective spend <code>q</code> by</p>
+<blockquote>
+<p>r=max(c-p,0),   a=br,   q=bp+(1-b)M. (2)</p>
+</blockquote>
+<p>Replacing the limit with <code>y</code> gives immediate capacity <code>max(y-q,0)</code>. A disabled account therefore behaves under a limit edit like an enabled account that has already spent <code>M</code>.</p>
+<p><strong>Theorem 1</strong> (Bounded purchasing equivalence). <em>For any two bounded accounts at a common cursor, <code>s ≈ₕ t</code> holds if and only if the entries in the corresponding row agree.</em></p>
 <div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
 <thead>
 <tr>
-<th>Events remaining</th>
-<th>Equal quantities needed by this criterion</th>
+<th>Remaining events</th>
+<th>Required key</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>0</td>
-<td>None</td>
+<td>Empty</td>
 </tr>
 <tr>
 <td>1</td>
@@ -109,88 +131,336 @@
 </tr>
 <tr>
 <td>2</td>
-<td>a, r, q</td>
+<td>(a, r, q)</td>
 </tr>
 <tr>
 <td>3 or more</td>
-<td>a, r, q, p</td>
+<td>(a, r, q, p)</td>
 </tr>
 </tbody>
 </table></div>
-<p>A positive purchase tests a directly. Grant exposes r. A new cap can distinguish q by setting the cap one cent above the smaller effective spend and requesting one cent. Grant followed by a cap edit exposes p even after revocation. The longest case is closed under every legal transition, so induction extends it to arbitrary suffixes. The <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/native/specs/Lib.antt">native selector</a> encodes these four ordered probes in Emit. Its NONE branch requires zero gaps at every affordable probe length. The <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Lib.antt">finite_none, necessary and minimal theorems</a> establish equivalence and constrain collisions in any exact deterministic store of bounded accounts. Equal decisions need not imply identical serialized states.</p>
-<p>For M the maximum unsigned amount, write T=(M+1)(M+2)/2. Counting the triangular set of spending and available room pairs gives 1, M+1, T+M and 2T−1 observable classes at horizons zero, one, two and three or more. For u64 these require 0, 64, 128 and 129 fixed bits respectively at a common known cursor. The <a href="minimality.html">counting argument and constructive ranking</a> are separate from the checked equivalence. Reachability of all classes requires enough prefix space. Five events suffice. This bound excludes hidden storage, provenance and audit queries.</p>
-<h2 id="evaluation">Evaluation</h2>
-<p><a href="benchmarks.html">Reproduction and workload definitions</a> give exact seeds, wire sizes and errors. Each method processes the same 32 future events after each 128-event history. The independent Python oracle retains approved purchases and resums them. All candidate continuations execute in the same Rattle binary. This controls for transition differences while leaving a risk of correlated specification errors.</p>
+<p><em>For unequal keys there is a distinguishing continuation of length at most <code>min(h,3)</code>.</em></p>
+<p><em>Proof.</em> For necessity take the first unequal quantity in the order <code>a,r,q,p</code> present in the key. Let <code>d</code> be the smaller of its two values. The following tests are executable because <code>d&lt;M</code> whenever the values differ.</p>
 <div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
 <thead>
 <tr>
-<th>Representation</th>
-<th style="text-align:right">False approvals</th>
-<th style="text-align:right">False denials</th>
-<th style="text-align:right">Total disagreements</th>
+<th style="text-align:center">Gap</th>
+<th style="text-align:left">Continuation</th>
+<th style="text-align:left">Reason for disagreement</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>F1</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">0</td>
+<td style="text-align:center"><code>a</code></td>
+<td style="text-align:left"><code>B(d+1)</code></td>
+<td style="text-align:left">Only the larger capacity suffices.</td>
 </tr>
 <tr>
-<td>Force permission on</td>
-<td style="text-align:right">36</td>
-<td style="text-align:right">7</td>
-<td style="text-align:right">43</td>
+<td style="text-align:center"><code>r</code></td>
+<td style="text-align:left"><code>G, B(d+1)</code></td>
+<td style="text-align:left">Grant makes room spendable.</td>
 </tr>
 <tr>
-<td>Keep headroom and permission</td>
-<td style="text-align:right">295</td>
-<td style="text-align:right">0</td>
-<td style="text-align:right">295</td>
+<td style="text-align:center"><code>q</code></td>
+<td style="text-align:left"><code>L(d+1), B(1)</code></td>
+<td style="text-align:left">Only the smaller effective spend fits.</td>
 </tr>
 <tr>
-<td>Replay eight recent events</td>
-<td style="text-align:right">363</td>
-<td style="text-align:right">27</td>
-<td style="text-align:right">390</td>
+<td style="text-align:center"><code>p</code></td>
+<td style="text-align:left"><code>G, L(d+1), B(1)</code></td>
+<td style="text-align:left">Grant exposes actual spending.</td>
 </tr>
 </tbody>
 </table></div>
-<p>The 128 F1 checkpoints used 2,153 bytes compared with 120,313 input bytes. Forcing permission on used the same space and changed decisions. The headroom variant used fewer bytes but lost actual spending. A single erroneous approval can affect later denials, so errors are dependent. These workloads do not estimate real deployment error rates. A recent-event window is exact when it contains the whole history. These first three baselines are deterministic.</p>
-<h2 id="delegation-and-recovery">Delegation and recovery</h2>
-<p>A second policy simulates record counts with independent consent and delegation. <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Gates.antt">Gates</a> proves continued denial after either withdrawal until a corresponding regrant. A local tool submits counts under one host-selected scope. The host authenticates state, serializes updates and checks a separately protected head. <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/native/check_host.py">Tests</a> cover rollback of a replica and interruption before commit. A simultaneous rollback of both databases is outside the assumptions. A lost reply can leave committed usage. No external effect is attempted.</p>
-<h2 id="evidence-boundaries-and-next-experiments">Evidence boundaries and next experiments</h2>
-<p>The two AnTT kernels checked mathematical definitions. <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Canonical.antt">Canonical acceptance</a> uses decode and re-encode. The native parser accumulates digits with overflow checks. The compiler checks its continuation digit contract, and strict_field establishes a modeled round trip for space-delimited fields using that contract. The generated main guarantee now pins Session, a relation on actual exchange traces and exit codes. It enforces header parsing, ordered transitions, announcements, checkpoint output and W1 selection on completed executions. The byte-list inverse proofs and operational trace proofs use distinct interfaces. Byte mutations and partial writes are execution evidence. The MIR translation trusts an extractor. The last two bootstrap stages matched. Rattle accepted the policy and native targets, including the D1 transition and decimal helpers. The verdict must be interpreted against the actual contracts and <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md">trusted base</a>, including the <a href="proof-map.html">limited entry contract</a>.</p>
-<p>A future independent group should vary the distributions and implement a second decoder without consulting the simulator. Physical erasure, authenticity of human consent, and agent behavior outside this interface remain separate research questions.</p>
-<h3 id="supplementary-disclosure-validation">Supplementary disclosure validation</h3>
-<p>An independent oracle resolved the latest grant and quota edits by backward search and summed prior approvals. Starting with consent, delegation and quota two, the verified binary agreed at all eight cut positions for each of 4,096 histories with four additional events. An official Python MCP client observed approval followed by denial after host cancellation across server restart. These are bounded execution results. <a href="results.html#independent-disclosure-replay-and-sdk-interoperability">Reproduction details</a> include the alphabet and software version through the linked scripts.</p>
-<h2 id="additional-matched-experiments">Additional matched experiments</h2>
-<p>To isolate the contribution of formalization, we included a straightforward exact-fields implementation. It tied the verified representation on every tested decision. The benefit of the proofs is the scope of the mathematical claim beyond the sample. In the <a href="benchmarks.html">expanded design</a>, 32 seeds with two correlated cuts per seed yielded 2,567 requests. Both exact representations matched on all 64 cuts. Assuming permission caused 18 false approvals and two false denials. Keeping headroom lost state at 56 cuts but changed decisions at only 24. A 100,000-event stream exercised throughput with just 100 approvals over 35,183 requests. Sparse positive outcomes limit the sensitivity of aggregate accuracy.</p>
-<p>The <a href="study.html">local generation protocol</a> predates the held-out run. We asked Qwen2.5-7B-Instruct to encode the same 16 histories in structured and constrained sentence form, then used the native transition for both. Each method produced 16 parseable states, all different from the target. Each missed only 4 of 64 decisions, two false approvals and two false denials. The empirical 95% paired interval for excess error was 1.56–10.94 percentage points for each method, resampling histories. Structured responses used 626 bytes and 248 completion tokens, sentences 1,234 bytes and 344 tokens. The exact checkpoints used 233 bytes including cursors and LF. No token-equivalence claim follows. Supplying gold state directly to the model still yielded six malformed vectors out of 16 and 16 disagreements on 40 comparable decisions. <a href="study-results.html">Full denominators</a> matter because dropping invalid generations would bias a decision comparison. One small synthetic sample and one model cannot rank general memory systems.</p>
-<p><a href="agent-demo.html">Agent integration</a> exercises tool selection independently of summarization. The host enforces authorization for synthetic counts even when tool arguments are adversarial. A separately permissioned <a href="authority.html">authority</a> serializes edits and stores retry receipts. It shares a physical host and privileged administrator with the application. Losing the authority or restoring its own old image defeats availability or freshness respectively.</p>
-<h2 id="shared-state">Shared state</h2>
-<p>G2 fixes two members per group. The sufficient tuple adds logical time and exclusive deadlines to a shared cap and total. For a fixed group key, <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Group.antt">sufficient</a> equates each future status sequence from the tuple to repeated prefix replay by induction. charge_once bounds the updated total and requires an unexpired member. Other groups make identity transitions. The proof assumes a trusted binding from identities to keys, monotone time input and serialization. <a href="benchmarks.html#shared-budget-regression">All 364 restart cuts</a> matched an independent invoice-list oracle per compiler mode. Neither finite tests nor a step theorem establish concurrent database correctness.</p>
-<h2 id="relationship-to-prior-work">Relationship to prior work</h2>
-<ul>
-<li>E. F. Moore’s <em>Gedanken-Experiments on Sequential Machines</em> (Automata Studies, 1956) distinguishes states by observing outputs under chosen inputs. Our observer sees future decisions at a common cursor. The remaining cursor bounds the length of a distinguishing experiment. J. Hopcroft’s <em>An n log n algorithm for minimizing states in a finite automaton</em> (1971) solves finite automaton minimization. We exploit the algebra of this policy and do not enumerate or minimize its automaton.</li>
-<li><a href="https://arxiv.org/abs/cond-mat/9907176">Shalizi and Crutchfield</a> study sufficient predictive states for stochastic processes. We quantify over legal interventions with deterministic outcomes. The common idea is to preserve information relevant to a defined future observation.</li>
-<li><a href="https://martinfowler.com/eaaDev/EventSourcing.html">Fowler's event sourcing account</a> describes replay and snapshots. Dropping the prefix sacrifices reconstruction and arbitrary retrospective queries. A new policy may need information the old state lacks.</li>
-<li><a href="https://www.usenix.org/conference/atc19/presentation/pang">Zanzibar</a> addresses causal ordering of authorization decisions and changes at distributed scale. Our host instead serializes operations per local scope and assumes a protected current head. A revocation cannot recall a previously authorized external effect.</li>
-<li><a href="https://arxiv.org/abs/2310.08560">MemGPT</a> manages context across memory tiers. Our interface deliberately limits what future questions the agent can ask. It neither retrieves missing history nor modifies training contributions.</li>
-<li><a href="https://xavierleroy.org/publi/compcert-CACM.pdf">Leroy's account of CompCert</a> separates preservation of source semantics from application correctness. Our evidence likewise depends on the actual source contracts. A compiler verdict cannot strengthen an underspecified postcondition.</li>
-</ul>
-<p>Our candidate scientific contribution is the policy-specific horizon criterion and its checked necessity and sufficiency arguments together with a controlled comparison of state errors and observable errors. The OS adapter, local tool integration and reproduction harness are engineering contributions. This targeted literature review cannot establish priority.</p>
-<h2 id="reproducibility-and-review">Reproducibility and review</h2>
-<p>Follow the <a href="application.html">runbook</a>, <a href="protocol.html">protocol</a> and <a href="reproduction.html">same-host reproduction record</a>. Compare deterministic results before inspecting latency. The reviewed unit is a synthetic policy decision. No inference about physical deletion, compliance or arbitrary future agency is justified. Independent physical validation and external review remain future work.</p>
+<p>The key includes each quantity only when its test fits. For the last two tests the account with the smaller spend has one cent of capacity after the edit and the other has zero.</p>
+<p>For sufficiency the empty suffix is immediate. With one event, <code>a</code> determines every possible output. With two, compare capacity after the first event. Grant gives <code>r</code>, revocation gives zero, and an edit gives <code>max(y-q,0)</code>. A denial leaves <code>a</code> unchanged. An approval occurs on both sides and leaves <code>a-x</code>. Thus the second decision also agrees.</p>
+<p>For longer horizons, equality of the full key is invariant. Equal <code>p&lt;M</code> and equal <code>q</code> imply equal permission. On a grant or revocation the two accounts retain equal room and spend. On a cap edit, equal spending gives equal new room. On an approval both spends increase by the same amount and both rooms decrease by it. A denial changes neither account. If <code>p=M</code>, permission can differ, but both accounts stay at zero room forever. In every case immediate outputs agree and the successor keys agree. Induction on suffix length finishes the proof. □</p>
+<p>The two disabled accounts in the introduction have equal <code>a=0</code>, equal <code>r</code> and equal <code>q=M</code>, but different <code>p</code>. Theorem 1 rules out a shorter witness. The test above uses a one-cent gap. The $501 example uses the same ordering with a larger threshold.</p>
+<p><strong>Corollary 1</strong> (Safe collisions). <em>If a deterministic summary with no hidden per-history information answers every legal continuation exactly, accounts mapped to the same stored value must have equal <code>Kₕ</code>.</em></p>
+<p><em>Proof.</em> The same stored value and continuation give the same answer. A differing key would supply a continuation contradicting exactness. □</p>
+<h2 id="counting-decision-classes">Counting decision classes</h2>
+<p>The following derivation is separate from the machine-checked equivalence proof. It treats the cursor as known and allows every bounded account, including caps below spending.</p>
+<p><strong>Proposition 1</strong> (Fixed-width decision memory). <em>Let <code>T=(M+1)(M+2)/2</code>. The number <code>Nₕ</code> of equivalence classes and the minimum width for the 64-bit domain are</em></p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:left"><em>Horizon</em></th>
+<th style="text-align:right"><em><code>Nₕ</code></em></th>
+<th style="text-align:right"><em><code>⌈log₂ Nₕ⌉</code> for <code>M=2⁶⁴-1</code></em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><em>0</em></td>
+<td style="text-align:right"><em><code>1</code></em></td>
+<td style="text-align:right"><em>0 bits</em></td>
+</tr>
+<tr>
+<td style="text-align:left"><em>1</em></td>
+<td style="text-align:right"><em><code>M+1</code></em></td>
+<td style="text-align:right"><em>64 bits</em></td>
+</tr>
+<tr>
+<td style="text-align:left"><em>2</em></td>
+<td style="text-align:right"><em><code>T+M</code></em></td>
+<td style="text-align:right"><em>128 bits</em></td>
+</tr>
+<tr>
+<td style="text-align:left"><em>At least 3</em></td>
+<td style="text-align:right"><em><code>2T-1</code></em></td>
+<td style="text-align:right"><em>129 bits</em></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Proof.</em> At one event every capacity from zero to <code>M</code> is possible. At two events enabled accounts give one key for each <code>(p,r)</code> with <code>0 ≤ r ≤ M-p</code>. Summing the row sizes gives <code>T</code>. Disabled accounts give <code>(0,r,M)</code>. Only the zero-room case overlaps an enabled account, at <code>p=M</code>. Thus they add <code>M</code> classes. At three or more events each permission value gives a triangle of <code>T</code> keys, with just the common <code>p=M,r=0</code> key shared.</p>
+<p>The collision bound requires at least <code>⌈log₂ Nₕ⌉</code> bits. Conversely enumerate the keys, store the index, and decode a representative for subsequent decisions. Order rows by <code>j=M-p</code> starting at zero. Row <code>j</code> has <code>j+1</code> entries, so the rank is <code>j(j+1)/2+r</code>. The shared point has rank zero. For two slots append disabled positive rooms in order. For longer horizons append the disabled triangle omitting the shared point. A representative can take <code>c=p+r</code>. At one slot choose an enabled state with cap <code>a</code> and zero spend. Reading a representative and re-encoding after each event remains exact because equality for all continuations implies equality of residual outputs after the first event. Finally <code>2T-1=2¹²⁸+2⁶⁴-1</code> for the implemented bound, strictly above the capacity of 128 bits. □</p>
+<h3 id="reachability">Reachability</h3>
+<p>For a fixed <code>i ≥ 5</code> every required representative is reachable. Grant, set a cap of <code>p</code>, buy <code>p</code> if positive, edit to the desired cap and revoke if required. Pad at the beginning with revocations. Earlier cursors can admit fewer states. At cursor zero the wire format admits only the initial account. No fixed-width claim here counts cursor storage, provenance, authentication, retry records or audit history.</p>
+<h2 id="from-decision-equivalence-to-a-running-program">From decision equivalence to a running program</h2>
+<h3 id="exact-restart">Exact restart</h3>
+<p>The F1 checkpoint stores the actual cursor, cap, spending and permission. For example, <code>F1 5 500000 300000 0</code> followed by a line feed encodes the first scenario. From there <code>B(100),L(600000),B(100),G,B(300000),B(1)</code> yields deny, deny, allow, deny. A limit increase alone cannot cancel a revocation.</p>
+<p>For a legal prefix <code>H</code> and continuation <code>U</code> with <code>|H|+|U| ≤ M</code>, folding over <code>HU</code> equals folding over <code>U</code> from the state after <code>H</code>. A successful addition never exceeds the current cap, so field bounds hold inductively. The modeled decimal codec round-trips the bounded fields. Composing these facts gives equality of the final account and suffix outputs after restart, a stronger guarantee than the decision-only equivalence used for counting.</p>
+<h3 id="what-was-checked">What was checked</h3>
+<p>In the AnTT development, <code>Quiet</code> requires zero gaps at the applicable horizons. The results <code>finite_none</code> and <code>necessary</code> give the two directions of Theorem 1, and <code>minimal</code> gives the collision implication. The stream model includes deterministic update codes, which agree on common inputs. Only purchases produce decision lines. Restart uses <code>reachable_restart</code> and <code>serialized_restart</code>. Two proof kernels checked the mathematical development. Proposition 1 and the Python ranking implementation were evaluated separately. Independent transition refinement agreed for bounds 0 through 32 and horizons 0 through 4. The 64-bit implementation passed 40,008 rank round trips including boundary cases.</p>
+<h3 id="native-boundary">Native boundary</h3>
+<p>The W1 operation consumes two equal-cursor F1 records and returns the first feasible distinguishing probe in the order of the proof, or <code>NONE</code>. Rattle <a href="#ref-19">[19]</a> checks a contract on the modeled exchange trace. The proof-enabled entry confines calls to single-byte input and output. On normal return a session must satisfy the parsing, transition, announcement and termination relation. Syntax and ordering failures return status 2 and transport failures status 1. An approval printed before a later failure must be discarded with the entire batch.</p>
+<p>As in verified compilation <a href="#ref-20">[20]</a>, the specification and its connection to execution matter. The byte-list codec and operational parser proofs use distinct interfaces. We do not claim a single proof from arbitrary operating system bytes to economic effects. Partial correctness supplies no time bound. We trust the compiler front end, extraction, kernels, modeled calls and host binding. We compared the proof-enabled purchase and workflow executable bytes with their respective verdicts. Six deliberate semantic mutations were rejected. A separate decoder agreed on 4,316 synthetic sessions per mode (seed 40813), including invalid inputs and failed-batch prefixes.</p>
 <h2 id="closing-study">Closing study</h2>
-<p>The <a href="final-results.html">paired challenge</a> used 1,024 distinct synthetic prefixes and six storage ceilings from 16 to 512 bytes. At 32 bytes the native checkpoint and both exact binary alternatives preserved all 8,192 decisions. At 16 bytes the native format covered 888 histories and unsigned varints covered all 1,024. Varints averaged 5.09 bytes including cursor on these small inputs. There is no unique compression advantage for a textual checkpoint. The contribution is a criterion for which distinctions must survive.</p>
-<p>The <a href="validation.html">protocol</a> fixes the first 80 seeds for model evaluation. Prefix length cycles across four sizes. The future cap depends on the reference spend and control requests depend on earlier outcomes. This construction balances decisions while introducing correlations. It cannot estimate deployment error rates.</p>
-<p>At 512 bytes recent history made 268 errors and a balance with permission made 1,193. Complete compressed replay fit and tied exact checkpoints. In a held-out subset of 80 histories the Qwen summaries led to 131 errors in 640 decisions and GPT-OSS to 166 in 632 with one malformed summary. The latter produced just four distinct strings under a direct-final prompt. Both lost the exact state on every valid trial. Every observed error at this budget fell in the first four probes. The balanced control requests therefore halved the measured disagreement rate compared with the probes alone. These are comparisons of specific summary procedures on a constructed distribution. They cannot rank general model capabilities.</p>
-<p>The <a href="workflow.html">second policy</a> requires ordered approval by separate roles and permits terminal cancellation. Its AnTT proof relates full replay to continuation from a stage. A separate transition table agreed with the Rattle executable on 1,792 state-command pairs and 627 restart cuts. An unauthenticated ready checkpoint can skip approval. F1 also loses the distinction between two revocations and a grant followed by revocation. These <a href="review.html">counterexamples</a> show why a fixed observer and trustworthy recovery are essential.</p>
+<h3 id="paired-design">Paired design</h3>
+<p>Our primary comparison follows a fixed protocol and generator <a href="#ref-21">[21]</a>. For each seed from 40000 to 41023, Python 3.12 generates a prefix of length 16, 32, 64 or 128, cycling in order. All 1,024 prefixes were distinct. Each starts with a grant and a cap of 100 cents. Subsequent events are grants, revocations, cap changes or requests with probabilities 0.1, 0.1, 0.2 and 0.6. Caps are uniform integers from 0 to 200 and purchases from 1 to 200. These small amounts favor short integer encodings.</p>
+<p>The full-history comparator sums a list of approved charges. With <code>p</code> the reference spend at the split, every candidate receives the same diagnostic suffix</p>
+<blockquote>
+<p>B(1), G, B(1), L(p+2), B(1), B(2).</p>
+</blockquote>
+<p>If <code>k</code> of these four requests succeed on replay, append a grant and a limit of 500, then <code>4-k</code> one-cent requests, a revocation and <code>k</code> one-cent requests. This gives four reference approvals and four denials per history. The compressor sees the prefix alone. All representations of a given prefix face the same suffix. Its dependence on reference spend and outcomes makes this a sensitivity test. It cannot estimate deployment error rates.</p>
+<h3 id="storage-and-scoring">Storage and scoring</h3>
+<p>We compare ceilings of 16, 32, 64, 128, 256 and 512 bytes. F1 uses ASCII including its newline. Fixed binary uses three 64-bit integers and one byte. Varints use unsigned variable-length integers and the permission byte. Full replay stores unnumbered lines, raw or compressed with zlib level 9. Recent history keeps the longest complete trailing lines that fit and replays them from zero. The balance baseline treats room as a new cap, sets spending to zero and preserves permission. It differs from the illustrative failure that forgets revocation. Truncated histories, balances and model responses include the cursor. Code and method identity are shared constants. No additional per-history state is available to the predictor.</p>
+<p>Over-budget and malformed records abstain. We report coverage and error conditional on coverage. Each distinct restored state is evaluated by the same policy in each compiler mode and checked against separate replay. Both modes agreed on the aggregates. The 80 model histories are a subset of the 1,024, so we compare them to controls on that subset.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:left">Representation</th>
+<th style="text-align:right">16 B</th>
+<th style="text-align:right">32 B</th>
+<th style="text-align:right">128 B</th>
+<th style="text-align:right">512 B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">F1 text</td>
+<td style="text-align:right">888/888</td>
+<td style="text-align:right">1024/1024</td>
+<td style="text-align:right">1024/1024</td>
+<td style="text-align:right">1024/1024</td>
+</tr>
+<tr>
+<td style="text-align:left">Varint</td>
+<td style="text-align:right">1024/1024</td>
+<td style="text-align:right">1024/1024</td>
+<td style="text-align:right">1024/1024</td>
+<td style="text-align:right">1024/1024</td>
+</tr>
+<tr>
+<td style="text-align:left">Fixed</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">1024/1024</td>
+<td style="text-align:right">1024/1024</td>
+<td style="text-align:right">1024/1024</td>
+</tr>
+<tr>
+<td style="text-align:left">Full history</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">256/256</td>
+<td style="text-align:right">768/768</td>
+</tr>
+<tr>
+<td style="text-align:left">Compressed</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">512/512</td>
+<td style="text-align:right">1024/1024</td>
+</tr>
+<tr>
+<td style="text-align:left">Recent</td>
+<td style="text-align:right">29/1024</td>
+<td style="text-align:right">64/1024</td>
+<td style="text-align:right">355/1024</td>
+<td style="text-align:right">810/1024</td>
+</tr>
+<tr>
+<td style="text-align:left">Balance + permission</td>
+<td style="text-align:right">43/1024</td>
+<td style="text-align:right">43/1024</td>
+<td style="text-align:right">43/1024</td>
+<td style="text-align:right">43/1024</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Table 1.</strong> Histories with eight correct decisions / covered histories, out of 1,024 attempts per column. A dash indicates zero coverage.</p>
+<h3 id="exactness-coverage-and-cost">Exactness, coverage and cost</h3>
+<p>Table 1 shows selected ceilings. At 32 bytes all three exact checkpoint encodings matched 8,192 decisions. At 16 bytes F1 abstained on 136 histories, whereas varints covered all histories. Mean sizes were 15.29 bytes for F1 and 5.09 for varints. A variable-length code can be short on small inputs and long elsewhere. The sample includes cursor bytes, whereas Proposition 1 treats the cursor as given. The theorem supplies no compression advantage to a particular serializer.</p>
+<p>At 512 bytes the balance method reconstructed the wrong fields on 982 histories but disagreed on decisions on 981. All 1,193 errors were false approvals. Recent history restored 229 wrong states and diverged on 214 histories, with 195 false approvals and 73 false denials. A wrong state may escape a finite set of probes. Conversely, one erroneous charge can affect later answers. We resample whole histories for conditional 95% percentile intervals on excess decision error relative to exact replay (2,000 draws, seed 1701). The balance estimate was 14.56% [14.21, 14.93] and recent history 3.27% [2.82, 3.72]. These intervals describe the constructed sample under resampling.</p>
+<h3 id="model-written-summaries">Model-written summaries</h3>
+<p>For seeds 40000 through 40079, two local models each received one attempt to output cap, spend and permission in canonical comma-separated decimal form. We used llama-cpp-python 0.3.18 on CPU, a 4,096-token context, temperature zero, seed 1701 and a 32-token output limit. Qwen2.5-7B-Instruct <a href="#ref-22">[22]</a> used ChatML. GPT-OSS-20B <a href="#ref-23">[23]</a> used direct final output with low reasoning. Stored bytes include the unmodified UTF-8 completion and cursor. We neither retried nor repaired malformed answers. Models summarized the prefix. They did not make purchase decisions.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:left">Method</th>
+<th style="text-align:right">Valid</th>
+<th style="text-align:right">FA</th>
+<th style="text-align:right">FD</th>
+<th style="text-align:right">Errors</th>
+<th style="text-align:left">Rate and interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">F1 text</td>
+<td style="text-align:right">80/80</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0/640</td>
+<td style="text-align:left">0.00% [0, 0]</td>
+</tr>
+<tr>
+<td style="text-align:left">Varint</td>
+<td style="text-align:right">80/80</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0/640</td>
+<td style="text-align:left">0.00% [0, 0]</td>
+</tr>
+<tr>
+<td style="text-align:left">Recent</td>
+<td style="text-align:right">80/80</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">26/640</td>
+<td style="text-align:left">4.06% [2.34, 6.09]</td>
+</tr>
+<tr>
+<td style="text-align:left">Balance + permission</td>
+<td style="text-align:right">80/80</td>
+<td style="text-align:right">99</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">99/640</td>
+<td style="text-align:left">15.47% [14.06, 16.88]</td>
+</tr>
+<tr>
+<td style="text-align:left">Qwen2.5-7B</td>
+<td style="text-align:right">80/80</td>
+<td style="text-align:right">61</td>
+<td style="text-align:right">70</td>
+<td style="text-align:right">131/640</td>
+<td style="text-align:left">20.47% [17.97, 22.97]</td>
+</tr>
+<tr>
+<td style="text-align:left">GPT-OSS-20B</td>
+<td style="text-align:right">79/80</td>
+<td style="text-align:right">102</td>
+<td style="text-align:right">64</td>
+<td style="text-align:right">166/632</td>
+<td style="text-align:left">26.27% [22.63, 29.91]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Table 2.</strong> Matched subset at 512 bytes. FA counts approvals on reference denials and FD counts denials on reference approvals. Brackets give history-bootstrap intervals in percentage points.</p>
+<p>Every valid model summary differed from its target state. Qwen nevertheless agreed on all eight decisions for four histories. GPT-OSS produced four distinct raw strings and one malformed answer, so eight decisions are absent from its denominator in Table 2. All errors at this budget arose in the diagnostic probes. Restricting the denominator to probes gives <code>131/320</code> and <code>166/316</code>. Adding the controls halves the rates. Prompt format, quantization, decoding constraints and the probes preclude a general model ranking. Zero bootstrap variation for exact methods describes only this sample.</p>
+<h2 id="additional-evidence-and-limitations">Additional evidence and limitations</h2>
+<h3 id="earlier-workloads">Earlier workloads</h3>
+<p>A separate study used 128 prefixes of 128 events and 32 subsequent events per prefix. F1 used 2,153 bytes against 120,313 input bytes and produced zero disagreements. Forcing permission on yielded 36 false approvals and seven false denials. Keeping room and permission produced 295 false approvals. Retaining eight events produced 363 false approvals and 27 false denials. A further 32-seed design used two correlated cuts per seed and 2,567 requests. An ordinary exact-fields implementation tied F1 on all 64 cuts. Empirical agreement alone cannot establish the scope of the proofs. In an earlier 16-history Qwen study, structured and constrained-sentence summaries each missed four of 64 decisions. We keep these workloads separate from the closing study.</p>
+<h3 id="other-observers">Other observers</h3>
+<p>A disclosure policy gates counts on both consent and delegation. A separate replay test agreed at eight restart positions for each of 4,096 histories. A two-member shared budget with logical time and deadlines matched 364 restart cuts per mode. For ordered approvals, a transition table agreed on 1,792 state-command pairs and 627 cuts. These checks probe different state spaces. Theorem 1 supplies no minimality result for them. For example, an authenticated group identity and a monotone time input are host obligations in the shared budget. A forged ready state can skip review in the approval workflow.</p>
+<h3 id="trust-and-counterexamples">Trust and counterexamples</h3>
+<p>An old but authentic checkpoint can predate a withdrawal. A separately protected current head can reject a stale application copy, yet a common administrator can roll both stores back. A lost response can follow a committed update. Authorizing a transaction does not atomically apply an external effect. A new audit question also changes the required memory. Grant followed by revoke and two revocations end in the same account but answer <em>Was permission ever granted?</em> differently. A decision-only representative must never be passed off as historical evidence.</p>
+<h2 id="reproducibility-and-review">Reproducibility and review</h2>
+<p>The evaluated code is pinned to commit <code>ca7a8bf8f6bb</code> in the release artifact <a href="#ref-21">[21]</a>. The full suite ran on Ubuntu 24.04 under WSL2 on one x86-64 workstation. The isolated checkout reused a compiler after source, stage and digest comparisons and rebuilt the application. Independent hardware reproduction and external proof review remain open.</p>
+<p>Run <code>python3 quickstart.py</code> and <code>python3 tools/validate.py –public</code> from the root. The second recomputes deterministic arms and checks recorded model arithmetic. It does not run inference or verify machine code. The build guide describes both native modes and the proof map links claims to contracts. The research directory contains the generator, protocol, aggregate results, prompt and weight digests, and ranking tests. The full suite rescored private synthetic journals. The paired protocol and aggregate counters are in <code>VALIDATION.md</code> and <code>validation_results.json</code> under <code>applications/forgetproof/research</code>. Independent regeneration requires compatible local weights and a new run. No weights or raw journals accompany the source.</p>
+<h3 id="threats-to-validity">Threats to validity</h3>
+<p>The two modes share a specification and toolchain. A separate invoice-list implementation reduces implementation dependence but can share a mistaken reading of the policy. Our sample omits many reachable large amounts. The fixed generator and prompts do not establish robustness to a different history distribution. An independent replication should vary the amount scale, sample cap decreases separately and test suffixes chosen without the reference outcomes.</p>
+<h3 id="editorial-disclosure">Editorial disclosure</h3>
+<p>OpenAI Codex assisted with literature search, manuscript preparation and validation tooling. The language models evaluated in the experiments are identified separately above.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>The shortest useful summary depends on what the next request can reveal. With one event left, an account needs only immediate capacity. With two, a grant or a limit edit can test hidden distinctions. With three, both edits can precede a purchase, exposing historical spending even after revocation. This progression gives a concrete test for any proposed checkpoint: identify the observations to preserve, then seek a legal continuation that separates two histories the checkpoint merges.</p>
+<h2 id="references">References</h2>
+<ol>
+<li id="ref-1">
+<p>Moonwon Choi, Seokho Jeong, Sian Choi and Seunggeun Lee. <a href="https://arxiv.org/abs/2609.08062">ResidualAuth: What Authorization State Must Language Agents Preserve under Revocable Delegation?</a> <em>arXiv:2609.08062, 2026</em>.</p>
+</li>
+<li id="ref-2">
+<p>Edward F. Moore. <a href="https://doi.org/10.1515/9781400882618-006">Gedanken-experiments on sequential machines</a>. <em>Automata Studies, Princeton University Press, pp. 129–154, 1956</em>.</p>
+</li>
+<li id="ref-3">
+<p>John E. Hopcroft. <a href="https://doi.org/10.1016/B978-0-12-417750-5.50022-1">An n log n algorithm for minimizing states in a finite automaton</a>. <em>Theory of Machines and Computations, pp. 189–196, 1971</em>.</p>
+</li>
+<li id="ref-4">
+<p>Michael L. Littman, Richard S. Sutton and Satinder Singh. <a href="https://proceedings.neurips.cc/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html">Predictive representations of state</a>. <em>Advances in Neural Information Processing Systems 14, 2001</em>.</p>
+</li>
+<li id="ref-5">
+<p>Cosma Rohilla Shalizi and James P. Crutchfield. <a href="https://arxiv.org/abs/cond-mat/9907176">Computational Mechanics: Pattern and Prediction, Structure and Simplicity</a>. <em>arXiv:cond-mat/9907176, 1999</em>.</p>
+</li>
+<li id="ref-6">
+<p>Lihong Li, Thomas J. Walsh and Michael L. Littman. <a href="https://ai.dmi.unibas.ch/research/reading_group/li-et-al-isaim2006.pdf">Towards a unified theory of state abstraction for MDPs</a>. <em>International Symposium on Artificial Intelligence and Mathematics, 2006</em>.</p>
+</li>
+<li id="ref-7">
+<p>Martín Abadi and Cédric Fournet. <a href="https://www.ndss-symposium.org/ndss2003/access-control-based-execution-history/">Access control based on execution history</a>. <em>NDSS, 2003</em>.</p>
+</li>
+<li id="ref-8">
+<p>Fred B. Schneider. <a href="https://doi.org/10.1145/353323.353382">Enforceable security policies</a>. <em>ACM Transactions on Information and System Security 3(1), pp. 30–50, 2000</em>.</p>
+</li>
+<li id="ref-9">
+<p>Andreas Bauer, Martin Leucker and Christian Schallhart. <a href="https://doi.org/10.1145/2000799.2000800">Runtime verification for LTL and TLTL</a>. <em>ACM Transactions on Software Engineering and Methodology 20(4), 2011</em>.</p>
+</li>
+<li id="ref-10">
+<p>Martin Fowler. <a href="https://martinfowler.com/eaaDev/EventSourcing.html">Event sourcing</a>. <em>Enterprise application architecture essay, 2005</em>.</p>
+</li>
+<li id="ref-11">
+<p>Ruoming Pang et al. <a href="https://www.usenix.org/conference/atc19/presentation/pang">Zanzibar: Google’s consistent, global authorization system</a>. <em>USENIX Annual Technical Conference, pp. 33–46, 2019</em>.</p>
+</li>
+<li id="ref-12">
+<p>Charles Packer, Sarah Wooders, Kevin Lin, Vivian Fang, Shishir G. Patil, Ion Stoica and Joseph E. Gonzalez. <a href="https://arxiv.org/abs/2310.08560">MemGPT: Towards LLMs as Operating Systems</a>. <em>arXiv:2310.08560, 2023</em>.</p>
+</li>
+<li id="ref-13">
+<p>Di Wu, Hongwei Wang, Wenhao Yu, Yuwei Zhang, Kai-Wei Chang and Dong Yu. <a href="https://arxiv.org/abs/2410.10813">LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory</a>. <em>arXiv:2410.10813, 2024</em>.</p>
+</li>
+<li id="ref-14">
+<p>Xinyi Fan, Miri Liu, Ruozhen Yang, Siru Ouyang and Jiawei Han. <a href="https://arxiv.org/abs/2608.19652">Can Agent Memory Systems Track Evolving State?</a> <em>arXiv:2608.19652, 2026</em>.</p>
+</li>
+<li id="ref-15">
+<p>Yi Ting Shen, Kentaroh Toyoda and Alex Leung. <a href="https://arxiv.org/abs/2609.08258">Revoked but Still Authoritative: An Empirical Study of Revocation Enforcement in Agent-Memory Systems</a>. <em>arXiv:2609.08258, 2026</em>.</p>
+</li>
+<li id="ref-16">
+<p>Tommaso Cerruti, Mika Okamoto and Ansel Kaplan Erol. <a href="https://arxiv.org/abs/2609.01836">Agent Memory Is a Surface for Endogenous Authorization Laundering</a>. <em>arXiv:2609.01836, 2026</em>.</p>
+</li>
+<li id="ref-17">
+<p>Edoardo Debenedetti, Jie Zhang, Mislav Balunović, Luca Beurer-Kellner, Marc Fischer and Florian Tramèr. <a href="https://arxiv.org/abs/2406.13352">AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents</a>. <em>arXiv:2406.13352, 2024</em>.</p>
+</li>
+<li id="ref-18">
+<p>Lucas Bourtoule, Varun Chandrasekaran, Christopher A. Choquette-Choo, Hengrui Jia, Adelin Travers, Baiwu Zhang, David Lie and Nicolas Papernot. <a href="https://arxiv.org/abs/1912.03817">Machine Unlearning</a>. <em>arXiv:1912.03817, 2019</em>.</p>
+</li>
+<li id="ref-19">
+<p>Anthropic. <a href="https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56">Rattle: compiler, AnTT and machine model</a>. <em>Software, revision 3237c1496bb7, 2026</em>.</p>
+</li>
+<li id="ref-20">
+<p>Xavier Leroy. <a href="https://doi.org/10.1145/1538788.1538814">Formal verification of a realistic compiler</a>. <em>Communications of the ACM 52(7), pp. 107–115, 2009</em>.</p>
+</li>
+<li id="ref-21">
+<p>Manish Ojha. <a href="https://github.com/Manish0Jha/forgetproof/tree/ca7a8bf8f6bb271f4e90822ff54865e2c2edb144">ForgetProof: Verified Policy Memory for AI Agents</a>. <em>Software and synthetic study, v0.2.0, revision ca7a8bf8f6bb, 2026. Access pending publication</em>.</p>
+</li>
+<li id="ref-22">
+<p>Qwen Team. <a href="https://arxiv.org/abs/2412.15115">Qwen2.5 Technical Report</a>. <em>arXiv:2412.15115, 2024</em>.</p>
+</li>
+<li id="ref-23">
+<p>OpenAI. <a href="https://arxiv.org/abs/2508.10925">gpt-oss-120b &amp; gpt-oss-20b Model Card</a>. <em>arXiv:2508.10925, 2025</em>.</p>
+</li>
+</ol>
+<h2 id="companion-materials">Companion materials</h2>
+<p><a href="https://github.com/Manish0Jha/forgetproof/blob/main/paper/main.tex">LaTeX manuscript</a> · <a href="../forgetproof.pdf">PDF</a> · <a href="proof-map.html">Proof map</a> · <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Lib.antt">Equivalence proof</a> · <a href="minimality.html">Ranking and counts</a> · <a href="validation.html">Validation protocol</a> · <a href="final-results.html">Full results</a> · <a href="benchmarks.html">Earlier workloads</a> · <a href="reproduction.html">Replication</a> · <a href="questions.html">Open questions</a></p>
 <h2 id="cite">Cite the working draft</h2>
 <pre><code id="bibtex">@misc{forgetproof2026,
-  author = {{Manish\_o}},
+  author = {Ojha, Manish},
   title = {{ForgetProof}: Preserving Purchase Decisions After Discarding Event History},
   year = {2026},
   month = dec,
@@ -204,7 +474,7 @@
 <a href="../forgetproof.bib" download>Download .bib</a></article>
 <div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/PAPER.md">Markdown on GitHub ↗</a><a href="lab.html">Next · Researcher’s guide →</a></div>
 </main>
-<aside class="contents"><b>On this page</b><a class="h2" href="#abstract">Abstract</a><a class="h2" href="#question-and-setting">Question and setting</a><a class="h2" href="#model-and-claim">Model and claim</a><a class="h3" href="#what-is-observable-before-exhaustion">What is observable before exhaustion?</a><a class="h2" href="#evaluation">Evaluation</a><a class="h2" href="#delegation-and-recovery">Delegation and recovery</a><a class="h2" href="#evidence-boundaries-and-next-experiments">Evidence boundaries and next experiments</a><a class="h3" href="#supplementary-disclosure-validation">Supplementary disclosure validation</a><a class="h2" href="#additional-matched-experiments">Additional matched experiments</a><a class="h2" href="#shared-state">Shared state</a><a class="h2" href="#relationship-to-prior-work">Relationship to prior work</a><a class="h2" href="#reproducibility-and-review">Reproducibility and review</a><a class="h2" href="#closing-study">Closing study</a><a class="h2" href="#cite">Cite the working draft</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+<aside class="contents"><b>On this page</b><a class="h2" href="#abstract">Abstract</a><a class="h2" href="#introduction">Introduction</a><a class="h3" href="#research-questions">Research questions</a><a class="h3" href="#contribution">Contribution</a><a class="h2" href="#relationship-to-prior-work">Relationship to prior work</a><a class="h3" href="#residual-authorization">Residual authorization</a><a class="h3" href="#distinguishability-and-prediction">Distinguishability and prediction</a><a class="h3" href="#monitors-snapshots-and-freshness">Monitors, snapshots and freshness</a><a class="h3" href="#memory-in-language-agents">Memory in language agents</a><a class="h2" href="#model-and-claim">Model and claim</a><a class="h2" href="#counting-decision-classes">Counting decision classes</a><a class="h3" href="#reachability">Reachability</a><a class="h2" href="#from-decision-equivalence-to-a-running-program">From decision equivalence to a running program</a><a class="h3" href="#exact-restart">Exact restart</a><a class="h3" href="#what-was-checked">What was checked</a><a class="h3" href="#native-boundary">Native boundary</a><a class="h2" href="#closing-study">Closing study</a><a class="h3" href="#paired-design">Paired design</a><a class="h3" href="#storage-and-scoring">Storage and scoring</a><a class="h3" href="#exactness-coverage-and-cost">Exactness, coverage and cost</a><a class="h3" href="#model-written-summaries">Model-written summaries</a><a class="h2" href="#additional-evidence-and-limitations">Additional evidence and limitations</a><a class="h3" href="#earlier-workloads">Earlier workloads</a><a class="h3" href="#other-observers">Other observers</a><a class="h3" href="#trust-and-counterexamples">Trust and counterexamples</a><a class="h2" href="#reproducibility-and-review">Reproducibility and review</a><a class="h3" href="#threats-to-validity">Threats to validity</a><a class="h3" href="#editorial-disclosure">Editorial disclosure</a><a class="h2" href="#conclusion">Conclusion</a><a class="h2" href="#references">References</a><a class="h2" href="#companion-materials">Companion materials</a><a class="h2" href="#cite">Cite the working draft</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
 </div>
 <footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
 </body></html>
