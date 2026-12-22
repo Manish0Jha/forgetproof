@@ -64,7 +64,7 @@
 <a href="pages.html">Website guide</a></aside>
 <main id="main">
 <div class="crumb"><a href="index.html">Docs</a> / Research &amp; evidence · 5 min read</div>
-<details class="outline"><summary>On this page</summary><a class="h2" href="#trace-specification">Trace specification</a><a class="h2" href="#what-the-compiler-checks">What the compiler checks</a><a class="h2" href="#how-to-read-the-codec-claims">How to read the codec claims</a><a class="h2" href="#native-field-and-record-contracts">Native field and record contracts</a><a class="h2" href="#final-validation-additions">Final validation additions</a></details>
+<details class="outline"><summary>On this page</summary><a class="h2" href="#trace-specification">Trace specification</a><a class="h2" href="#what-the-compiler-checks">What the compiler checks</a><a class="h2" href="#paper-claims-and-proof-declarations">Paper claims and proof declarations</a><a class="h2" href="#how-to-read-the-codec-claims">How to read the codec claims</a><a class="h2" href="#native-field-and-record-contracts">Native field and record contracts</a><a class="h2" href="#final-validation-additions">Final validation additions</a></details>
 <article><h1>Native proof map and observable contract</h1>
 <p>The reviewed observable is the ordered sequence of completed reads on fd 0, writes on fd 1 and exit status. An outstanding syscall can block. Inputs and outputs are byte strings with an LF at the end of every record. A successful caller collects and validates the entire output before updating a durable head. No receipt is returned on an error. Only synthetic decisions are simulated.</p>
 <h2 id="trace-specification">Trace specification</h2>
@@ -114,6 +114,39 @@
 </tr>
 </tbody>
 </table></div>
+<h2 id="paper-claims-and-proof-declarations">Paper claims and proof declarations</h2>
+<p>The F1 stream model uses a common cursor and legal event lists. See <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Lib.antt">the theory source</a> and <a href="paper.html">the paper</a>.</p>
+<div class="scroll-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Declaration</th>
+<th>Direction or scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Theorem 1, sufficiency</td>
+<td><code>finite_none</code></td>
+<td><code>Quiet</code> implies equal output streams for every continuation that fits</td>
+</tr>
+<tr>
+<td>Theorem 1, necessity</td>
+<td><code>necessary</code></td>
+<td><code>Agree</code> implies <code>Quiet</code> for bounded states through purchase and edit tests, also after grant</td>
+</tr>
+<tr>
+<td>Corollary 1</td>
+<td><code>minimal</code></td>
+<td>Exact summaries may collide only within a class</td>
+</tr>
+<tr>
+<td>Proposition 1</td>
+<td><a href="minimality.html">Class counts</a></td>
+<td>Separate derivation. The ranking tests are executable evidence only.</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="how-to-read-the-codec-claims">How to read the codec claims</h2>
 <p>The native contract is an operational grammar on ordered calls. <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Codec.antt">Codec</a>, <a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/research/theory/src/Canonical.antt">Canonical</a> and the D1 and G2 codecs are functional byte-list models. Their inverse and exact-image proofs cover bounded legal states. The models validate by re-encoding. The executable enforces canonical spelling incrementally. Each proof is checked at its own interface. No theorem claims equality of arbitrary Linux executions, host databases or the Python wrapper with a pure function. In particular an error may stop before a malformed suffix is read. The Linux model and compiler front end remain trusted. WSL2 is tested, not formally modeled.</p>
 <h2 id="native-field-and-record-contracts">Native field and record contracts</h2>
@@ -127,7 +160,7 @@
 </article>
 <div class="endlinks"><a href="https://github.com/Manish0Jha/forgetproof/blob/main/applications/forgetproof/PROOF_MAP.md">Markdown on GitHub ↗</a><a href="validation.html">Next · Study design →</a></div>
 </main>
-<aside class="contents"><b>On this page</b><a class="h2" href="#trace-specification">Trace specification</a><a class="h2" href="#what-the-compiler-checks">What the compiler checks</a><a class="h2" href="#how-to-read-the-codec-claims">How to read the codec claims</a><a class="h2" href="#native-field-and-record-contracts">Native field and record contracts</a><a class="h2" href="#final-validation-additions">Final validation additions</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
+<aside class="contents"><b>On this page</b><a class="h2" href="#trace-specification">Trace specification</a><a class="h2" href="#what-the-compiler-checks">What the compiler checks</a><a class="h2" href="#paper-claims-and-proof-declarations">Paper claims and proof declarations</a><a class="h2" href="#how-to-read-the-codec-claims">How to read the codec claims</a><a class="h2" href="#native-field-and-record-contracts">Native field and record contracts</a><a class="h2" href="#final-validation-additions">Final validation additions</a><button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
 </div>
 <footer><div class="wrap"><a href="../index.html">ForgetProof home</a><a href="index.html">Documentation</a><a href="https://github.com/Manish0Jha/forgetproof">GitHub ↗</a></div></footer>
 </body></html>

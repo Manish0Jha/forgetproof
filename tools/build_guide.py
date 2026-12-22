@@ -116,12 +116,12 @@ def template(slug, title, desc, content):
               "url": url, "description": desc, "inLanguage": "en", "isPartOf": BASE}
     citation = ""
     if slug == "paper":
-        citation = """<meta name="citation_title" content="ForgetProof: preserving purchase decisions after discarding event history">
+        citation = """<meta name="citation_title" content="ForgetProof: Exact Memory Bounds and Three-Event Distinguishability for Revocable Spending Policies">
 <meta name="citation_pdf_url" content="https://manish0jha.github.io/forgetproof/forgetproof.pdf">
 <meta name="citation_publication_date" content="2026/12">
 <meta name="citation_author" content="Manish Ojha">
 <meta name="citation_abstract_html_url" content="https://manish0jha.github.io/forgetproof/guide/paper.html#abstract">"""
-        schema.update({"@type": "ScholarlyArticle", "headline": "ForgetProof: preserving purchase decisions after discarding event history",
+        schema.update({"@type": "ScholarlyArticle", "headline": "ForgetProof: Exact Memory Bounds and Three-Event Distinguishability for Revocable Spending Policies",
                        "author": {"@type": "Person", "name": "Manish Ojha", "url": "https://github.com/Manish0Jha"}})
     if slug == "index":
         schema["@type"] = "CollectionPage"
@@ -190,12 +190,12 @@ def build():
                 before = re.sub(r"\[(\d+)\]", r'<a href="#ref-\1">[\1]</a>', before)
                 body = before.replace("</p>", "</p>" + helper, 1) + marker + refs
                 bib = escape((DOCS/"forgetproof.bib").read_text(encoding="utf-8"))
-                body += f"""<h2 id="cite">Cite the working draft</h2>
+                body += f"""<h2 id="cite">Cite the paper</h2>
 <pre><code id="bibtex">{bib}</code></pre>
 <button class="find-copy" type="button" hidden>Copy BibTeX</button>
 <span id="copy-status" role="status"></span>
 <a href="../forgetproof.bib" download>Download .bib</a>"""
-                toc += '<a class="h2" href="#cite">Cite the working draft</a>'
+                toc += '<a class="h2" href="#cite">Cite the paper</a>'
             source = f"{REPO}/blob/main/{path.relative_to(ROOT).as_posix()}"
             jump = f'<details class="outline"><summary>On this page</summary>{toc}</details>' if toc else ""
             next_slug = list(PAGES)[len(search) % len(PAGES)]
@@ -209,7 +209,7 @@ def build():
 </main>
 <aside class="contents">{"<b>On this page</b>" if toc else ""}{toc}<button class="print" hidden>Print / Save PDF</button><a href="#main">Back to top ↑</a></aside>
 </div>'''
-            seo_title = "Preserving purchase decisions after discarding event history" if slug == "paper" else title
+            seo_title = "Exact Memory Bounds and Three-Event Distinguishability for Revocable Spending Policies" if slug == "paper" else title
             outputs[slug + ".html"] = template(slug, seo_title, desc, content)
         cards.append("</div></section>")
     intro = "Read the research paper, run the walkthrough or trace a native decision from input bytes to a verified contract."

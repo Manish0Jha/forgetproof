@@ -24,6 +24,17 @@ The reviewed observable is the ordered sequence of completed reads on fd 0, writ
 | G2 | turnG uses [group_step](native/specs/Model.antt). [Group.sufficient](research/theory/src/Group.antt) is indexed by a fixed group key. [GroupCodec.restart](research/theory/src/GroupCodec.antt) requires a representable snapshot with the reached policy state. Cursor and authenticated provenance are host obligations. |
 | W1 | comparePair requires two F1 headers, equal cursor and EOF. Emit ties actual writes to the first positive gap with room for its events. The four alternatives are capacity, capacity after grant, effective spend after a cap edit and actual spend after grant and a cap edit. [separates](formal/specs/Lib.antt) and [edit_separates](research/theory/src/Lib.antt) cover the two purchase patterns, also after grant. The last branch requires all four implications in Quiet. finite_none then gives equal future decisions up to exhaustion. |
 
+## Paper claims and proof declarations
+
+The F1 stream model uses a common cursor and legal event lists. See [the theory source](research/theory/src/Lib.antt) and [the paper](research/PAPER.md).
+
+| Claim | Declaration | Direction or scope |
+| --- | --- | --- |
+| Theorem 1, sufficiency | `finite_none` | `Quiet` implies equal output streams for every continuation that fits |
+| Theorem 1, necessity | `necessary` | `Agree` implies `Quiet` for bounded states through purchase and edit tests, also after grant |
+| Corollary 1 | `minimal` | Exact summaries may collide only within a class |
+| Proposition 1 | [Class counts](research/MINIMALITY.md) | Separate derivation. The ranking tests are executable evidence only. |
+
 ## How to read the codec claims
 
 The native contract is an operational grammar on ordered calls. [Codec](research/theory/src/Codec.antt), [Canonical](research/theory/src/Canonical.antt) and the D1 and G2 codecs are functional byte-list models. Their inverse and exact-image proofs cover bounded legal states. The models validate by re-encoding. The executable enforces canonical spelling incrementally. Each proof is checked at its own interface. No theorem claims equality of arbitrary Linux executions, host databases or the Python wrapper with a pure function. In particular an error may stop before a malformed suffix is read. The Linux model and compiler front end remain trusted. WSL2 is tested, not formally modeled.

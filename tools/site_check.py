@@ -133,10 +133,10 @@ def exercise(page, native):
 def library(page, url, width, capture):
     page.keyboard.press("/")
     query = page.get_by_role("searchbox")
-    query.fill("preserving purchase decisions")
+    query.fill("Three-Event Distinguishability")
     expect(page.locator("dialog section a").first).to_contain_text("Research paper")
     query.press("Enter")
-    expect(page.locator("article h1")).to_contain_text("preserving purchase decisions")
+    expect(page.locator("article h1")).to_contain_text("Three-Event Distinguishability")
     if capture:
         page.screenshot(path=SHOTS/f"paper-{width}.png")
     expect(page.locator("#bibtex")).to_have_text((ROOT/"docs/forgetproof.bib").read_text())

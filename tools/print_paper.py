@@ -1,4 +1,4 @@
-"""Build the working paper from a clean, self-contained arXiv source archive."""
+"""Build the paper from a clean, self-contained arXiv source archive."""
 from pathlib import Path
 import hashlib
 import re

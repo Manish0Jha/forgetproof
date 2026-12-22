@@ -7,7 +7,7 @@
 \usepackage{xcolor,fancyhdr}
 \definecolor{pine}{HTML}{07554E}
 \usepackage[colorlinks=true,allcolors=pine,pdfauthor={Manish Ojha},
- pdftitle={ForgetProof: Preserving Purchase Decisions After Discarding Event History}]{hyperref}
+ pdftitle={ForgetProof: Exact Memory Bounds and Three-Event Distinguishability for Revocable Spending Policies}]{hyperref}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\textsc{ForgetProof}}
@@ -23,13 +23,13 @@
 \newtheorem{corollary}{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
-\title{\bfseries\color{pine}ForgetProof: Preserving Purchase Decisions\\After Discarding Event History}
-\author{Manish Ojha}
-\date{\small December 2026 \quad$\cdot$\quad Working draft \quad$\cdot$\quad Open Research Release v0.2.0}
+\title{\bfseries\color{pine}ForgetProof: Exact Memory Bounds and\\Three-Event Distinguishability for\\Revocable Spending Policies}
+\author{Manish Ojha\\\small Independent Researcher}
+\date{\small December 2026 \quad$\cdot$\quad Open Research Release v0.2.0}
 \begin{document}
 \maketitle
 \begin{abstract}
-A purchasing agent can know exactly how much money remains and still approve a forbidden payment. We ask when two account histories are interchangeable for every future purchase decision under revocable permission, editable absolute caps and cumulative spending. For a bounded event counter, we characterize decision equivalence at each remaining horizon. If two accounts are distinguishable, at most three events suffice to exhibit a difference. Machine-checked proofs establish the criterion. A separate counting argument gives tight worst-case fixed widths of 0, 64, 128 and 129 bits at horizons zero, one, two and at least three for the full bounded 64-bit state domain at a known cursor. Across 1,024 synthetic histories, a textual checkpoint matched all 8,192 replay decisions under a 32-byte ceiling. An exact variable-length encoding did so at 16 bytes. The difference between the worst-case bound and the observed sizes illustrates why policy sufficiency and representation cost must be evaluated separately.
+When can a purchasing agent discard its history without changing any future authorization decision? We study a deterministic policy with revocable permission, an editable absolute spending cap and cumulative charges. For any two valid states at the same event position, if any legal continuation distinguishes them, a sequence of at most three events does. Some pairs require all three. Machine-checked proofs establish the decision equivalence criterion at each remaining horizon. A separate counting argument gives tight worst-case fixed widths of 0, 64, 128 and 129 bits at horizons zero, one, two and at least three for the full bounded 64-bit account domain with a known cursor. On 1,024 synthetic histories a textual checkpoint matched all 8,192 replay decisions within 32 bytes. Variable-length integers fit all histories within 16 bytes, but only 45 after rescaling amounts toward the 64-bit limit. These storage measurements depend on the workload. The three-event bound depends on the policy.
 \end{abstract}
 
 \section{Introduction}
@@ -43,17 +43,34 @@ The relevant observation is the sequence of future purchase decisions. The host 
 Which account differences can a legal future expose? How many fixed bits does any exact deterministic store require? When do errors in restored fields change decisions on a controlled workload?
 
 \paragraph{Contribution.}
-We give a closed-form partition for this policy at every horizon, an ordered selector of concrete distinguishing inputs, and a proof of both directions of the partition criterion. We derive the class counts separately and compare exact, truncated and model-generated summaries under common byte ceilings. The result specializes established ideas about observable state. In particular, residual authorization under revocable delegation has already been studied by Choi et al.~\cite{residual}.
+Three events suffice to distinguish any separable pair at a common cursor, and some pairs require all three. Under revocable delegation, ResidualAuth~\cite{residual} distinguishes histories by future command validity. Here two accounts can agree on permission and remaining room yet respond differently to a new cap. We characterize that difference for every remaining horizon, construct a shortest separating test when one exists, and count the resulting classes separately.
 
 \section{Relationship to prior work}
 \paragraph{Residual authorization.}
-ResidualAuth~\cite{residual} compares histories by the validity of future grants, revocations and uses. Redundant delegation paths can produce different residual states even when current reachability agrees. Their Proposition 3 also transfers a language lower bound to a monitor that reports a rejection and continues. The authors derive storage bounds and separate the maintenance of authorization state from an agent's ability to use it. Our purchasing policy (F1) has one permission bit and no delegation graph. It emits decisions even for denied purchases, which consume a position and permit further requests. The source of ambiguity in F1 is the interaction between a replaceable cap and an irreversible running total. That structure yields a three-event upper bound on witness length and an exact partition at the last two cursor positions. Neither bound transfers automatically to a graph of delegations.
+ResidualAuth~\cite{residual} compares histories by the validity of future grants, revocations and uses. Redundant delegation paths can produce different residual states even when current reachability agrees. The authors derive storage bounds and separate the maintenance of authorization state from an agent's ability to use it. Our purchasing policy (F1) has one permission bit and no delegation graph. It emits decisions even for denied purchases, which consume a position and permit further requests. The source of ambiguity in F1 is the interaction between a replaceable cap and an irreversible running total. That structure yields a three-event upper bound on witness length and an exact partition at the last two cursor positions. Neither bound transfers automatically to a graph of delegations.
+
+The closest lower-bound argument is Proposition 3 of ResidualAuth~\cite{residual}. The shared argument rules out merging distinguishable states. To obtain an upper bound as well, we show that four threshold tests exhaust the observable differences and construct a representative for each class.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.18\linewidth}p{0.34\linewidth}p{0.39\linewidth}@{}}
+\toprule
+ & ResidualAuth, Proposition 3 & ForgetProof, Theorem 1 \\
+\midrule
+Observation & Success or failure of each command & Purchase decisions only \\
+Rejection & Live state unchanged & Cursor advances, spending unchanged \\
+Conclusion & Distinct continuation languages force distinct monitor states & Necessary and sufficient key at each horizon, with a tight three-event bound \\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \paragraph{Distinguishability and prediction.}
 Moore's experiments distinguish sequential machines through their outputs~\cite{moore}. Hopcroft's partition refinement minimizes finite automata~\cite{hopcroft}. With a common cursor, the remaining number of inputs is fixed. We exploit the order of integer thresholds to derive the partition without enumerating the 64-bit state space. Predictive representations describe states through future tests~\cite{psr}, and causal states group histories by conditional laws of future observations~\cite{shalizi}. State abstraction in decision processes depends on the quantity an abstraction must preserve~\cite{li}. Here the test is exact equality of deterministic outputs for every allowed intervention. A distribution over future actions is unnecessary.
 
 \paragraph{Monitors, snapshots and freshness.}
 Execution-history access control~\cite{abadi} and security automata~\cite{schneider} motivate a policy monitor outside the acting program. Finite-trace monitors reason about the possible continuations of an observed prefix~\cite{bauer}. Our observer compares a stream of decisions rather than a single verdict about a temporal formula. Event sourcing allows reconstruction from a retained log~\cite{fowler}. A decision-only checkpoint can sacrifice that ability. Zanzibar~\cite{zanzibar} addresses causal consistency across authorization changes in a distributed service. We assume a host that supplies the latest authentic state and serializes events for one scope. Correct decoding alone cannot establish freshness.
+
+Moore equivalence of order h compares acceptance for words up to length h~\cite[Section 4]{berstel}. We compare decision streams and show that the partition stabilizes by depth three for this particular transition system. Operational spending controls can aggregate charges over time intervals with delays~\cite{stripe}. Our cap edits act immediately on a single cumulative total. Window expiration and delayed charges would require a new analysis.
 
 \paragraph{Memory in language agents.}
 MemGPT manages access to information across memory tiers~\cite{memgpt}. LongMemEval includes knowledge updates in conversational memory evaluation~\cite{longmem}, and Fan et al.~\cite{fan} examine tracking of changing state. Shen et al.~\cite{shen} study whether revoked facts remain available at retrieval. Cerruti et al.~\cite{cerruti} examine how stored records can create apparent authority. These are distinct failure points. Our experiment supplies the prefix directly, restores one account and passes it to a fixed executor. It tests the summary, without testing retrieval or asking a model to choose an action. Tool attacks such as those evaluated in AgentDojo~\cite{agentdojo} require separate tests. Discarding an event prefix also leaves trained weights unchanged, outside the objective of machine unlearning~\cite{unlearning}.
@@ -157,7 +174,21 @@ The F1 checkpoint stores the actual cursor, cap, spending and permission. For ex
 For a legal prefix $H$ and continuation $U$ with $|H|+|U|\leq M$, folding over $HU$ equals folding over $U$ from the state after $H$. A successful addition never exceeds the current cap, so field bounds hold inductively. The modeled decimal codec round-trips the bounded fields. Composing these facts gives equality of the final account and suffix outputs after restart, a stronger guarantee than the decision-only equivalence used for counting.
 
 \paragraph{What was checked.}
-In the AnTT development, \texttt{Quiet} requires zero gaps at the applicable horizons. The results \texttt{finite\_none} and \texttt{necessary} give the two directions of Theorem~\ref{thm:main}, and \texttt{minimal} gives the collision implication. The stream model includes deterministic update codes, which agree on common inputs. Only purchases produce decision lines. Restart uses \texttt{reachable\_restart} and \texttt{serialized\_restart}. Two proof kernels checked the mathematical development. Proposition~\ref{prop:count} and the Python ranking implementation were evaluated separately. Independent transition refinement agreed for bounds 0 through 32 and horizons 0 through 4. The 64-bit implementation passed 40,008 rank round trips including boundary cases.
+In the AnTT development, \texttt{Quiet} requires zero gaps at the applicable horizons. The results \texttt{finite\_none} and \texttt{necessary} give the two directions of Theorem~\ref{thm:main}, and \texttt{minimal} gives the collision implication. The stream model includes deterministic update codes, which agree on common inputs. Only purchases produce decision lines. Restart uses \texttt{reachable\_restart} and \texttt{serialized\_restart}. Two proof kernels checked the mathematical development. Proposition~\ref{prop:count} and the Python ranking implementation were evaluated separately. Independent transition refinement agreed for bounds 0 through 32 and horizons 0 through 4. The Python ranking implementation at the 64-bit bound passed 40,008 rank round trips including boundary cases.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Claim & Evidence & Scope\\
+\midrule
+Theorem 1, sufficiency & finite\_none & Equal decisions within the horizon\\
+Theorem 1, necessity & necessary & Agreement implies the key conditions\\
+Corollary 1 & minimal & Safe collisions of exact summaries\\
+Proposition 1 & Counting argument & Widths derived separately\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \paragraph{Native boundary.}
 The W1 operation consumes two equal-cursor F1 records and returns the first feasible distinguishing probe in the order of the proof, or \texttt{NONE}. Rattle~\cite{rattle} checks a contract on the modeled exchange trace. The proof-enabled entry confines calls to single-byte input and output. On normal return a session must satisfy the parsing, transition, announcement and termination relation. Syntax and ordering failures return status 2 and transport failures status 1. An approval printed before a later failure must be discarded with the entire batch.
@@ -227,6 +258,14 @@ GPT-OSS-20B & 79/80 & 102 & 64 & 166/632 & 26.27\% [22.63, 29.91]\\
 Every valid model summary differed from its target state. Qwen nevertheless agreed on all eight decisions for four histories. GPT-OSS produced four distinct raw strings and one malformed answer, so eight decisions are absent from its denominator in Table~\ref{tab:models}. All errors at this budget arose in the diagnostic probes. Restricting the denominator to probes gives $131/320$ and $166/316$. Adding the controls halves the rates. Prompt format, quantization, decoding constraints and the probes preclude a general model ranking. Zero bootstrap variation for exact methods describes only this sample.
 
 \section{Additional evidence and limitations}
+
+\subsection{Independent suffixes and large amounts}
+
+We ran a separate post hoc experiment~\cite{stress} on the original 1,024 prefixes. Each suffix uses its own seed (90000 through 91023 in prefix order), without inspecting the prefix or reference decisions. Before each of eight purchases of 1 to 50 cents, we draw uniformly from grant, revoke, two slots for a cap edit and one for no edit. New caps range from 0 to 200 cents. We repeat the same draws with every monetary input in prefix and suffix multiplied by the integer part of the maximum unsigned 64-bit value divided by 200. This preserves the comparisons while stressing encoding size. These are paired transformations of the same histories.
+
+At 16 bytes, text coverage fell from 888 to zero and varint coverage from 1,024 to 45. At 32 bytes, text coverage fell from 1,024 to 45 while varints and fixed binary covered all histories at both scales. Without a ceiling all three exact encodings restored identical fields and matched all 8,192 decisions per scale. Invoice replay approved 965 requests. Storing only the cursor, remaining room and permission produced 1,492 false approvals and four false denials per scale. A later cap edit can expose the missing spending total. These frequencies describe the generator alone.
+
+Both existing native modes and a separate Python line interpreter agreed with the recorded aggregates. Four targeted sessions ending at the maximum cursor cover equal room with unequal spending, a cap below prior spending, revocation and regrant, and purchases at the integer limit. For the revoked pair in the introduction, the witness query returned no separator with zero, one or two events left and a three-event separator with three left. These checks extend the deterministic evaluation only.
 \paragraph{Earlier workloads.}
 A separate study used 128 prefixes of 128 events and 32 subsequent events per prefix. F1 used 2,153 bytes against 120,313 input bytes and produced zero disagreements. Forcing permission on yielded 36 false approvals and seven false denials. Keeping room and permission produced 295 false approvals. Retaining eight events produced 363 false approvals and 27 false denials. A further 32-seed design used two correlated cuts per seed and 2,567 requests. An ordinary exact-fields implementation tied F1 on all 64 cuts. Empirical agreement alone cannot establish the scope of the proofs. In an earlier 16-history Qwen study, structured and constrained-sentence summaries each missed four of 64 decisions. We keep these workloads separate from the closing study.
 
@@ -237,12 +276,12 @@ A disclosure policy gates counts on both consent and delegation. A separate repl
 An old but authentic checkpoint can predate a withdrawal. A separately protected current head can reject a stale application copy, yet a common administrator can roll both stores back. A lost response can follow a committed update. Authorizing a transaction does not atomically apply an external effect. A new audit question also changes the required memory. Grant followed by revoke and two revocations end in the same account but answer \emph{Was permission ever granted?} differently. A decision-only representative must never be passed off as historical evidence.
 
 \section{Reproducibility and review}
-The evaluated code is pinned to commit \texttt{ca7a8bf8f6bb} in the release artifact~\cite{artifact}. The full suite ran on Ubuntu 24.04 under WSL2 on one x86-64 workstation. The isolated checkout reused a compiler after source, stage and digest comparisons and rebuilt the application. Independent hardware reproduction and external proof review remain open.
+The original study code is pinned to commit \texttt{ca7a8bf8f6bb} in the release artifact~\cite{artifact}. The separate stress test uses revision \texttt{774d80ca1e51}. The full suite ran on Ubuntu 24.04 under WSL2 on one x86-64 workstation. The isolated checkout reused a compiler after source, stage and digest comparisons and rebuilt the application. Independent hardware reproduction and external proof review remain open.
 
-Run \texttt{python3 quickstart.py} and \texttt{python3 tools/validate.py --public} from the root. The second recomputes deterministic arms and checks recorded model arithmetic. It does not run inference or verify machine code. The build guide describes both native modes and the proof map links claims to contracts. The research directory contains the generator, protocol, aggregate results, prompt and weight digests, and ranking tests. The full suite rescored private synthetic journals. The paired protocol and aggregate counters are in \texttt{VALIDATION.md} and \texttt{validation\_results.json} under \texttt{applications/forgetproof/research}. Independent regeneration requires compatible local weights and a new run. No weights or raw journals accompany the source.
+Run \texttt{python3 quickstart.py} and \verb|python3 tools/validate.py --public| from the root. The second reruns the stress test with the Python interpreter, recomputes deterministic arms and checks recorded model arithmetic. It does not run inference or verify machine code. The build guide describes both native modes and the proof map links claims to contracts. The research directory contains the generator, protocol, aggregate results, prompt and weight digests, and ranking tests. The full suite rescored private synthetic journals. The paired protocol and aggregate counters are in \texttt{VALIDATION.md} and \texttt{validation\_results.json} under \texttt{applications/forgetproof/research}. Independent regeneration requires compatible local weights and a new run. No weights or raw journals accompany the source.
 
 \paragraph{Threats to validity.}
-The two modes share a specification and toolchain. A separate invoice-list implementation reduces implementation dependence but can share a mistaken reading of the policy. Our sample omits many reachable large amounts. The fixed generator and prompts do not establish robustness to a different history distribution. An independent replication should vary the amount scale, sample cap decreases separately and test suffixes chosen without the reference outcomes.
+The two modes share a specification and toolchain. A separate invoice-list implementation reduces implementation dependence but can share a mistaken reading of the policy. Scaling changes byte lengths but preserves the ordering of monetary comparisons. It does not sample arbitrary large amounts. The fixed generator and prompts do not establish robustness to a different history distribution. An independent replication could vary the distribution of cap decreases and the mix of edits and purchases.
 
 \paragraph{Editorial disclosure.}
 OpenAI Codex assisted with literature search, manuscript preparation and validation tooling. The language models evaluated in the experiments are identified separately above.
@@ -293,11 +332,16 @@ The shortest useful summary depends on what the next request can reveal. With on
 
 \bibitem{leroy} Xavier Leroy. \href{https://doi.org/10.1145/1538788.1538814}{Formal verification of a realistic compiler}. \emph{Communications of the ACM 52(7), pp. 107--115, 2009}.
 
-\bibitem{artifact} Manish Ojha. \href{https://github.com/Manish0Jha/forgetproof/tree/ca7a8bf8f6bb271f4e90822ff54865e2c2edb144}{ForgetProof: Verified Policy Memory for AI Agents}. \emph{Software and synthetic study, v0.2.0, revision ca7a8bf8f6bb, 2026. Access pending publication}.
+\bibitem{artifact} Manish Ojha. \href{https://github.com/Manish0Jha/forgetproof/tree/ca7a8bf8f6bb271f4e90822ff54865e2c2edb144}{ForgetProof: Verified Policy Memory for AI Agents}. \emph{Software and synthetic study, v0.2.0, revision ca7a8bf8f6bb, 2026}.
 
 \bibitem{qwen} Qwen Team. \href{https://arxiv.org/abs/2412.15115}{Qwen2.5 Technical Report}. \emph{arXiv:2412.15115, 2024}.
 
 \bibitem{gpt} OpenAI. \href{https://arxiv.org/abs/2508.10925}{gpt-oss-120b \& gpt-oss-20b Model Card}. \emph{arXiv:2508.10925, 2025}.
+\bibitem{berstel} Jean Berstel, Luc Boasson, Olivier Carton and Isabelle Fagnot. \href{https://arxiv.org/abs/1010.5318}{Minimization of Automata}. \emph{arXiv:1010.5318, Section 4, 2010}.
+
+\bibitem{stripe} Stripe. \href{https://docs.stripe.com/issuing/controls/spending-controls}{Spending controls}. \emph{Issuing documentation, accessed December 2026}.
+
+\bibitem{stress} Manish Ojha. \href{https://github.com/Manish0Jha/forgetproof/tree/774d80ca1e5177737795e649e9a0e35d9cda7cc3/applications/forgetproof/research}{Independent suffixes and scaled spending tests}. \emph{ForgetProof, revision 774d80ca1e51, 2026}.
 \end{thebibliography}
 \endgroup
 \end{document}

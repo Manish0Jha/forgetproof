@@ -6,7 +6,7 @@
 <title>ForgetProof · Verified policy memory for AI agents after restart</title>
 <link rel="canonical" href="https://manish0jha.github.io/forgetproof/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"ForgetProof","url":"https://manish0jha.github.io/forgetproof/","inLanguage":"en","description":"Independent research on preserving AI agent policy decisions across restarts.","hasPart":[{"@type":"ScholarlyArticle","author":{"@type":"Person","name":"Manish Ojha"},"name":"ForgetProof: preserving purchase decisions after discarding event history","url":"https://manish0jha.github.io/forgetproof/guide/paper.html"},{"@type":"CollectionPage","name":"ForgetProof documentation","url":"https://manish0jha.github.io/forgetproof/guide/index.html"}]}
+{"@context":"https://schema.org","@type":"WebSite","name":"ForgetProof","url":"https://manish0jha.github.io/forgetproof/","inLanguage":"en","description":"Independent research on preserving AI agent policy decisions across restarts.","hasPart":[{"@type":"ScholarlyArticle","author":{"@type":"Person","name":"Manish Ojha"},"name":"ForgetProof: Exact Memory Bounds and Three-Event Distinguishability for Revocable Spending Policies","url":"https://manish0jha.github.io/forgetproof/guide/paper.html"},{"@type":"CollectionPage","name":"ForgetProof documentation","url":"https://manish0jha.github.io/forgetproof/guide/index.html"}]}
 </script>
 <meta name="description" content="How can an AI agent forget transaction history without forgetting revoked permissions? Read the paper, try a restart and inspect verified policy contracts.">
 <meta name="theme-color" content="#f7f7f0">
@@ -147,6 +147,7 @@
 <div class="bar"><b>GPT-OSS-20B</b><span>166 / 632</span><strong>26.27%</strong><i style="--pct:87.57%"></i></div>
 <div class="axis"><span>0%</span><span>15%</span><span>30%</span></div>
 </div></div>
+<p class="note"><b>What happens with larger amounts?</b> We repeated the same 1,024 histories with amounts scaled toward the 64-bit limit. Only 45 variable-length checkpoints still fit in 16 bytes. All 1,024 fit in 32 bytes. <a href="guide/paper.html#independent-suffixes-and-large-amounts">See the independent purchase tests →</a></p>
 <p class="note"><b>A simpler encoding tied.</b> Variable-length integers preserved all 8,192 decisions at 16 bytes and averaged 5.09 bytes on these small amounts. The research question is which distinctions a correct summary must preserve. These measurements exclude credentials, receipts and recovery storage. They describe specific prompts and synthetic histories.</p>
 </div></section>
 <section id="architecture" class="wrap section">
@@ -194,14 +195,14 @@ python3 quickstart.py</code></pre><button id="copy" type="button" hidden>Copy</b
 <div class="actions"><a class="link" href="guide/build.html">Native build guide →</a><a class="link" href="guide/agents.html">Guide for coding agents →</a><a class="link" href="guide/workflow.html">Ordered approvals →</a></div>
 </div></section>
 <section class="wrap section"><span class="label">Research library</span><h2>From the claim to the code.</h2>
-<div class="routes library-links"><a href="guide/paper.html"><h3>Full paper →</h3><p>Read the working draft, its methods, related work and closing study.</p></a><a href="guide/index.html"><h3>Documentation →</h3><p>Search all guides locally. Follow the installation, protocol and reproduction instructions.</p></a></div></section>
+<div class="routes library-links"><a href="guide/paper.html"><h3>Full paper →</h3><p>Read the paper, its methods, related work and closing study.</p></a><a href="guide/index.html"><h3>Documentation →</h3><p>Search all guides locally. Follow the installation, protocol and reproduction instructions.</p></a></div></section>
 <section class="band"><div class="wrap section">
 <span class="label">About the author</span><h2>Who built ForgetProof?</h2>
-<div class="columns"><div><p><b>Manish Ojha</b> developed ForgetProof as an independent research project. It brings together two questions from automata theory and event sourcing. Which histories can a future decision tell apart? When can a checkpoint replace replay?</p><p>The working paper uses Rattle and AnTT to study those questions for a bounded purchasing policy. External peer review remains open.</p>
+<div class="columns"><div><p><b>Manish Ojha</b> developed ForgetProof as an independent research project. It brings together two questions from automata theory and event sourcing. Which histories can a future decision tell apart? When can a checkpoint replace replay?</p><p>The paper uses Rattle and AnTT to study those questions for a bounded purchasing policy. External peer review remains open.</p>
 <a class="link" href="guide/paper.html#relationship-to-prior-work">Research background →</a></div>
 <div><h3>Try to break the claim</h3><p>Find two supposedly equivalent accounts and a legal sequence that separates them, or repeat the study on different hardware. Share the smallest synthetic example and the revision you tested.</p>
 <a class="link" href="guide/contributing.html">Run your own experiments →</a></div></div>
-<div class="actions"><a class="button" download href="forgetproof.pdf">Download paper · PDF</a><a class="link" download href="reproduce.txt">Reproduction guide · TXT</a><a class="link" href="guide/paper.html#cite">Cite the draft →</a></div>
+<div class="actions"><a class="button" download href="forgetproof.pdf">Download paper · PDF</a><a class="link" download href="reproduce.txt">Reproduction guide · TXT</a><a class="link" href="guide/paper.html#cite">Cite the paper →</a></div>
 </div></section>
 </main>
 <footer><div class="wrap"><a class="brand" href="#main"><img src="./mark.svg" width="30" height="30" alt="">ForgetProof</a><span>Independent research · Synthetic examples only</span><a href="https://github.com/Manish0Jha/forgetproof/blob/main/LICENSE">Apache 2.0 ↗</a></div></footer>

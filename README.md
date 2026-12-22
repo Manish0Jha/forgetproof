@@ -90,6 +90,6 @@ Independent research built with Rattle and AnTT. No affiliation with or endorsem
 
 See [checks for independent work](CONTRIBUTING.md), [security guidance](SECURITY.md), [dependencies](DEPENDENCIES.md) and the [release checklist](RELEASE_READINESS.md). Cite [the software](CITATION.cff) with the commit, compiler mode and experiment you evaluated.
 
-**Manish Ojha** · [Download the working paper](docs/forgetproof.pdf) · [LaTeX source](paper/main.tex) · [BibTeX](docs/forgetproof.bib) · [Reproduction guide](docs/reproduce.txt) · [Standalone validation record](RELEASE_READINESS.md#standalone-validation-record)
+**Manish Ojha** · [Download the paper](docs/forgetproof.pdf) · [LaTeX source](paper/main.tex) · [BibTeX](docs/forgetproof.bib) · [Reproduction guide](docs/reproduce.txt) · [Standalone validation record](RELEASE_READINESS.md#standalone-validation-record)
 
 Try a different machine or find two histories that challenge a stated equivalence. Include the observer, smallest synthetic input and exact revision in your own reproduction notes.
