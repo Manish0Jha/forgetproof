@@ -43,7 +43,7 @@ The relevant observation is the sequence of future purchase decisions. The host 
 Which account differences can a legal future expose? How many fixed bits does any exact deterministic store require? When do errors in restored fields change decisions on a controlled workload?
 
 \paragraph{Contribution.}
-Three events suffice to distinguish any separable pair at a common cursor, and some pairs require all three. Under revocable delegation, ResidualAuth~\cite{residual} distinguishes histories by future command validity. Here two accounts can agree on permission and remaining room yet respond differently to a new cap. We characterize that difference for every remaining horizon, construct a shortest separating test when one exists, and count the resulting classes separately.
+Three events suffice to distinguish any separable pair at a common cursor, and some pairs require all three. Under revocable delegation, ResidualAuth~\cite{residual} distinguishes histories by future command validity. Here two accounts can agree on permission and remaining room yet respond differently to a new cap. We characterize that difference for every remaining horizon, construct a shortest separating test when one exists, and count the resulting classes separately. Describing exact state through classes of histories that no future can distinguish is their framing and a classical one. Our result is a closed form for one budgeted policy.
 
 \section{Relationship to prior work}
 \paragraph{Residual authorization.}
@@ -255,7 +255,7 @@ GPT-OSS-20B & 79/80 & 102 & 64 & 166/632 & 26.27\% [22.63, 29.91]\\
 \end{tabular}
 \end{table}
 
-Every valid model summary differed from its target state. Qwen nevertheless agreed on all eight decisions for four histories. GPT-OSS produced four distinct raw strings and one malformed answer, so eight decisions are absent from its denominator in Table~\ref{tab:models}. All errors at this budget arose in the diagnostic probes. Restricting the denominator to probes gives $131/320$ and $166/316$. Adding the controls halves the rates. Prompt format, quantization, decoding constraints and the probes preclude a general model ranking. Zero bootstrap variation for exact methods describes only this sample.
+Every valid model summary differed from its target state. Qwen nevertheless agreed on all eight decisions for four histories. GPT-OSS produced only four distinct raw strings in 80 attempts and one malformed answer. Its row therefore behaves like a near-constant output, not a summary of each prefix, and eight decisions are absent from its denominator in Table~\ref{tab:models}. All errors at this budget arose in the diagnostic probes. Restricting the denominator to probes gives $131/320$ and $166/316$. Adding the controls halves the rates. Prompt format, quantization, decoding constraints and the probes preclude a general model ranking. Zero bootstrap variation for exact methods describes only this sample.
 
 \section{Additional evidence and limitations}
 
@@ -294,7 +294,7 @@ The shortest useful summary depends on what the next request can reveal. With on
 \begin{thebibliography}{99}
 \bibitem{residual} Moonwon Choi, Seokho Jeong, Sian Choi and Seunggeun Lee. \href{https://arxiv.org/abs/2609.08062}{ResidualAuth: What Authorization State Must Language Agents Preserve under Revocable Delegation?} \emph{arXiv:2609.08062, 2026}.
 
-\bibitem{moore} Edward F. Moore. \href{https://doi.org/10.1515/9781400882618-006}{Gedanken-experiments on sequential machines}. \emph{Automata Studies, Princeton University Press, pp. 129--154, 1956}.
+\bibitem{moore} Edward F. Moore. \href{https://doi.org/10.1515/9781400882618-006}{Gedanken-experiments on sequential machines}. \emph{Automata Studies, Princeton University Press, pp. 129--153, 1956}.
 
 \bibitem{hopcroft} John E. Hopcroft. \href{https://doi.org/10.1016/B978-0-12-417750-5.50022-1}{An n log n algorithm for minimizing states in a finite automaton}. \emph{Theory of Machines and Computations, pp. 189--196, 1971}.
 
