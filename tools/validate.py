@@ -70,7 +70,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--public", required=True, action="store_true", help="run deterministic checks")
     parser.parse_args()
-    for args in (["quickstart.py"], ["-m", "applications.forgetproof.research.quotient"]):
+    for args in (["quickstart.py"], ["-m", "applications.forgetproof.research.quotient"],
+                 ["-m", "applications.forgetproof.research.sensitivity"]):
         subprocess.run([sys.executable, "-B", *args], cwd=ROOT, check=True)
     links()
     check_results(json.loads((validation.APP/"research/validation_results.json").read_bytes()))

@@ -1,10 +1,10 @@
-# ForgetProof: preserving purchase decisions after discarding event history
+# ForgetProof: Exact Memory Bounds and Three-Event Distinguishability for Revocable Spending Policies
 
-Manish Ojha · Working draft · December 2026 · Open Research Release v0.2.0
+Manish Ojha · Independent Researcher · December 2026 · Open Research Release v0.2.0
 
 ## Abstract
 
-A purchasing agent can know exactly how much money remains and still approve a forbidden payment. We ask when two account histories are interchangeable for every future purchase decision under revocable permission, editable absolute caps and cumulative spending. For a bounded event counter, we characterize decision equivalence at each remaining horizon. If two accounts are distinguishable, at most three events suffice to exhibit a difference. Machine-checked proofs establish the criterion. A separate counting argument gives tight worst-case fixed widths of 0, 64, 128 and 129 bits at horizons zero, one, two and at least three for the full bounded 64-bit state domain at a known cursor. Across 1,024 synthetic histories, a textual checkpoint matched all 8,192 replay decisions under a 32-byte ceiling. An exact variable-length encoding did so at 16 bytes. The difference between the worst-case bound and the observed sizes illustrates why policy sufficiency and representation cost must be evaluated separately.
+When can a purchasing agent discard its history without changing any future authorization decision? We study a deterministic policy with revocable permission, an editable absolute spending cap and cumulative charges. For any two valid states at the same event position, if any legal continuation distinguishes them, a sequence of at most three events does. Some pairs require all three. Machine-checked proofs establish the decision equivalence criterion at each remaining horizon. A separate counting argument gives tight worst-case fixed widths of 0, 64, 128 and 129 bits at horizons zero, one, two and at least three for the full bounded 64-bit account domain with a known cursor. On 1,024 synthetic histories a textual checkpoint matched all 8,192 replay decisions within 32 bytes. Variable-length integers fit all histories within 16 bytes, but only 45 after rescaling amounts toward the 64-bit limit. These storage measurements depend on the workload. The three-event bound depends on the policy.
 
 ## Introduction
 
@@ -20,13 +20,21 @@ Which account differences can a legal future expose? How many fixed bits does an
 
 ### Contribution
 
-We give a closed-form partition for this policy at every horizon, an ordered selector of concrete distinguishing inputs, and a proof of both directions of the partition criterion. We derive the class counts separately and compare exact, truncated and model-generated summaries under common byte ceilings. The result specializes established ideas about observable state. In particular, residual authorization under revocable delegation has already been studied by Choi et al. [1].
+Three events suffice to distinguish any separable pair at a common cursor, and some pairs require all three. Under revocable delegation, ResidualAuth [1] distinguishes histories by future command validity. Here two accounts can agree on permission and remaining room yet respond differently to a new cap. We characterize that difference for every remaining horizon, construct a shortest separating test when one exists, and count the resulting classes separately.
 
 ## Relationship to prior work
 
 ### Residual authorization
 
-ResidualAuth [1] compares histories by the validity of future grants, revocations and uses. Redundant delegation paths can produce different residual states even when current reachability agrees. Their Proposition 3 also transfers a language lower bound to a monitor that reports a rejection and continues. The authors derive storage bounds and separate the maintenance of authorization state from an agent’s ability to use it. Our purchasing policy (F1) has one permission bit and no delegation graph. It emits decisions even for denied purchases, which consume a position and permit further requests. The source of ambiguity in F1 is the interaction between a replaceable cap and an irreversible running total. That structure yields a three-event upper bound on witness length and an exact partition at the last two cursor positions. Neither bound transfers automatically to a graph of delegations.
+ResidualAuth [1] compares histories by the validity of future grants, revocations and uses. Redundant delegation paths can produce different residual states even when current reachability agrees. The authors derive storage bounds and separate the maintenance of authorization state from an agent’s ability to use it. Our purchasing policy (F1) has one permission bit and no delegation graph. It emits decisions even for denied purchases, which consume a position and permit further requests. The source of ambiguity in F1 is the interaction between a replaceable cap and an irreversible running total. That structure yields a three-event upper bound on witness length and an exact partition at the last two cursor positions. Neither bound transfers automatically to a graph of delegations.
+
+The closest lower-bound argument is Proposition 3 of ResidualAuth [1]. The shared argument rules out merging distinguishable states. To obtain an upper bound as well, we show that four threshold tests exhaust the observable differences and construct a representative for each class.
+
+| Aspect | ResidualAuth, Proposition 3 | ForgetProof, Theorem 1 |
+| --- | --- | --- |
+| Observation | Success or failure of each command | Purchase decisions only |
+| Rejection | Live state unchanged | Cursor advances, spending unchanged |
+| Conclusion | Distinct continuation languages force distinct monitor states | Necessary and sufficient key at each horizon, with a tight three-event bound |
 
 ### Distinguishability and prediction
 
@@ -35,6 +43,8 @@ Moore’s experiments distinguish sequential machines through their outputs [2].
 ### Monitors, snapshots and freshness
 
 Execution-history access control [7] and security automata [8] motivate a policy monitor outside the acting program. Finite-trace monitors reason about the possible continuations of an observed prefix [9]. Our observer compares a stream of decisions rather than a single verdict about a temporal formula. Event sourcing allows reconstruction from a retained log [10]. A decision-only checkpoint can sacrifice that ability. Zanzibar [11] addresses causal consistency across authorization changes in a distributed service. We assume a host that supplies the latest authentic state and serializes events for one scope. Correct decoding alone cannot establish freshness.
+
+Moore equivalence of order h compares acceptance for words up to length h [24] (Section 4). We compare decision streams and show that the partition stabilizes by depth three for this particular transition system. Operational spending controls can aggregate charges over time intervals with delays [25]. Our cap edits act immediately on a single cumulative total. Window expiration and delayed charges would require a new analysis.
 
 ### Memory in language agents
 
@@ -121,7 +131,14 @@ For a legal prefix `H` and continuation `U` with `|H|+|U| ≤ M`, folding over `
 
 ### What was checked
 
-In the AnTT development, `Quiet` requires zero gaps at the applicable horizons. The results `finite_none` and `necessary` give the two directions of Theorem 1, and `minimal` gives the collision implication. The stream model includes deterministic update codes, which agree on common inputs. Only purchases produce decision lines. Restart uses `reachable_restart` and `serialized_restart`. Two proof kernels checked the mathematical development. Proposition 1 and the Python ranking implementation were evaluated separately. Independent transition refinement agreed for bounds 0 through 32 and horizons 0 through 4. The 64-bit implementation passed 40,008 rank round trips including boundary cases.
+In the AnTT development, `Quiet` requires zero gaps at the applicable horizons. The results `finite_none` and `necessary` give the two directions of Theorem 1, and `minimal` gives the collision implication. The stream model includes deterministic update codes, which agree on common inputs. Only purchases produce decision lines. Restart uses `reachable_restart` and `serialized_restart`. Two proof kernels checked the mathematical development. Proposition 1 and the Python ranking implementation were evaluated separately. Independent transition refinement agreed for bounds 0 through 32 and horizons 0 through 4. The Python ranking implementation at the 64-bit bound passed 40,008 rank round trips including boundary cases.
+
+| Claim | Evidence | Scope |
+| --- | --- | --- |
+| Theorem 1, sufficiency | finite_none | Equal decisions within the horizon |
+| Theorem 1, necessity | necessary | Agreement implies the key conditions |
+| Corollary 1 | minimal | Safe collisions of exact summaries |
+| Proposition 1 | Counting argument | Widths derived separately |
 
 ### Native boundary
 
@@ -184,6 +201,14 @@ Every valid model summary differed from its target state. Qwen nevertheless agre
 
 ## Additional evidence and limitations
 
+### Independent suffixes and large amounts
+
+We ran a separate post hoc experiment [26] on the original 1,024 prefixes. Each suffix uses its own seed (90000 through 91023 in prefix order), without inspecting the prefix or reference decisions. Before each of eight purchases of 1 to 50 cents, we draw uniformly from grant, revoke, two slots for a cap edit and one for no edit. New caps range from 0 to 200 cents. We repeat the same draws with every monetary input in prefix and suffix multiplied by the integer part of the maximum unsigned 64-bit value divided by 200. This preserves the comparisons while stressing encoding size. These are paired transformations of the same histories.
+
+At 16 bytes, text coverage fell from 888 to zero and varint coverage from 1,024 to 45. At 32 bytes, text coverage fell from 1,024 to 45 while varints and fixed binary covered all histories at both scales. Without a ceiling all three exact encodings restored identical fields and matched all 8,192 decisions per scale. Invoice replay approved 965 requests. Storing only the cursor, remaining room and permission produced 1,492 false approvals and four false denials per scale. A later cap edit can expose the missing spending total. These frequencies describe the generator alone.
+
+Both existing native modes and a separate Python line interpreter agreed with the recorded aggregates. Four targeted sessions ending at the maximum cursor cover equal room with unequal spending, a cap below prior spending, revocation and regrant, and purchases at the integer limit. For the revoked pair in the introduction, the witness query returned no separator with zero, one or two events left and a three-event separator with three left. These checks extend the deterministic evaluation only.
+
 ### Earlier workloads
 
 A separate study used 128 prefixes of 128 events and 32 subsequent events per prefix. F1 used 2,153 bytes against 120,313 input bytes and produced zero disagreements. Forcing permission on yielded 36 false approvals and seven false denials. Keeping room and permission produced 295 false approvals. Retaining eight events produced 363 false approvals and 27 false denials. A further 32-seed design used two correlated cuts per seed and 2,567 requests. An ordinary exact-fields implementation tied F1 on all 64 cuts. Empirical agreement alone cannot establish the scope of the proofs. In an earlier 16-history Qwen study, structured and constrained-sentence summaries each missed four of 64 decisions. We keep these workloads separate from the closing study.
@@ -198,13 +223,13 @@ An old but authentic checkpoint can predate a withdrawal. A separately protected
 
 ## Reproducibility and review
 
-The evaluated code is pinned to commit `ca7a8bf8f6bb` in the release artifact [21]. The full suite ran on Ubuntu 24.04 under WSL2 on one x86-64 workstation. The isolated checkout reused a compiler after source, stage and digest comparisons and rebuilt the application. Independent hardware reproduction and external proof review remain open.
+The original study code is pinned to commit `ca7a8bf8f6bb` in the release artifact [21]. The separate stress test uses revision `774d80ca1e51`. The full suite ran on Ubuntu 24.04 under WSL2 on one x86-64 workstation. The isolated checkout reused a compiler after source, stage and digest comparisons and rebuilt the application. Independent hardware reproduction and external proof review remain open.
 
-Run `python3 quickstart.py` and `python3 tools/validate.py –public` from the root. The second recomputes deterministic arms and checks recorded model arithmetic. It does not run inference or verify machine code. The build guide describes both native modes and the proof map links claims to contracts. The research directory contains the generator, protocol, aggregate results, prompt and weight digests, and ranking tests. The full suite rescored private synthetic journals. The paired protocol and aggregate counters are in `VALIDATION.md` and `validation_results.json` under `applications/forgetproof/research`. Independent regeneration requires compatible local weights and a new run. No weights or raw journals accompany the source.
+Run `python3 quickstart.py` and `python3 tools/validate.py --public` from the root. The second reruns the stress test with the Python interpreter, recomputes deterministic arms and checks recorded model arithmetic. It does not run inference or verify machine code. The build guide describes both native modes and the proof map links claims to contracts. The research directory contains the generator, protocol, aggregate results, prompt and weight digests, and ranking tests. The full suite rescored private synthetic journals. The paired protocol and aggregate counters are in `VALIDATION.md` and `validation_results.json` under `applications/forgetproof/research`. Independent regeneration requires compatible local weights and a new run. No weights or raw journals accompany the source.
 
 ### Threats to validity
 
-The two modes share a specification and toolchain. A separate invoice-list implementation reduces implementation dependence but can share a mistaken reading of the policy. Our sample omits many reachable large amounts. The fixed generator and prompts do not establish robustness to a different history distribution. An independent replication should vary the amount scale, sample cap decreases separately and test suffixes chosen without the reference outcomes.
+The two modes share a specification and toolchain. A separate invoice-list implementation reduces implementation dependence but can share a mistaken reading of the policy. Scaling changes byte lengths but preserves the ordering of monetary comparisons. It does not sample arbitrary large amounts. The fixed generator and prompts do not establish robustness to a different history distribution. An independent replication could vary the distribution of cap decreases and the mix of edits and purchases.
 
 ### Editorial disclosure
 
@@ -256,11 +281,17 @@ The shortest useful summary depends on what the next request can reveal. With on
 
 20. Xavier Leroy. [Formal verification of a realistic compiler](https://doi.org/10.1145/1538788.1538814). *Communications of the ACM 52(7), pp. 107–115, 2009*.
 
-21. Manish Ojha. [ForgetProof: Verified Policy Memory for AI Agents](https://github.com/Manish0Jha/forgetproof/tree/ca7a8bf8f6bb271f4e90822ff54865e2c2edb144). *Software and synthetic study, v0.2.0, revision ca7a8bf8f6bb, 2026. Access pending publication*.
+21. Manish Ojha. [ForgetProof: Verified Policy Memory for AI Agents](https://github.com/Manish0Jha/forgetproof/tree/ca7a8bf8f6bb271f4e90822ff54865e2c2edb144). *Software and synthetic study, v0.2.0, revision ca7a8bf8f6bb, 2026*.
 
 22. Qwen Team. [Qwen2.5 Technical Report](https://arxiv.org/abs/2412.15115). *arXiv:2412.15115, 2024*.
 
 23. OpenAI. [gpt-oss-120b & gpt-oss-20b Model Card](https://arxiv.org/abs/2508.10925). *arXiv:2508.10925, 2025*.
+
+24. Jean Berstel, Luc Boasson, Olivier Carton and Isabelle Fagnot. [Minimization of Automata](https://arxiv.org/abs/1010.5318). *arXiv:1010.5318, Section 4, 2010*.
+
+25. Stripe. [Spending controls](https://docs.stripe.com/issuing/controls/spending-controls). *Issuing documentation, accessed December 2026*.
+
+26. Manish Ojha. [Independent suffixes and scaled spending tests](https://github.com/Manish0Jha/forgetproof/tree/774d80ca1e5177737795e649e9a0e35d9cda7cc3/applications/forgetproof/research). *ForgetProof, revision 774d80ca1e51, 2026*.
 
 ## Companion materials
 

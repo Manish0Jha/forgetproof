@@ -22,6 +22,12 @@ commit and compiler mode before comparing results.
    checks 1,024 synthetic histories and 8,192 decisions. Model counters
    are recorded. These commands do not verify machine code.
 
+   python3 -B -m applications.forgetproof.research.sensitivity
+
+   This separate check reuses the same prefixes with independent purchase
+   requests. Varint coverage at 16 bytes falls from 1,024 to 45 after
+   rescaling. Compare the two scales as paired observations.
+
 3. Challenge the example
 
    Open docs/index.html locally. Save, restart and request $1.

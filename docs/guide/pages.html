@@ -101,9 +101,11 @@ LD_LIBRARY_PATH=&quot;$b/runtime/usr/lib/x86_64-linux-gnu&quot; PLAYWRIGHT_BROWS
 </code></pre>
 <p>Review the generated diff, then run the browser regression. Add new guides to the chapter list in the generator. Keep private notes outside the published source folders. The canonical URLs, structured data, social preview and <a href="../sitemap.xml">sitemap</a> target the future GitHub Pages project path. Update them if hosting changes. Local preview does not submit URLs for indexing.</p>
 <h2 id="reader-downloads-and-publication-checks">Reader downloads and publication checks</h2>
-<p>The paper page offers the <a href="../forgetproof.pdf">draft PDF</a>, <a href="../forgetproof.bib">BibTeX</a> and <a href="../reproduce.txt">reproduction guide</a>. The <a href="https://github.com/Manish0Jha/forgetproof/blob/main/paper/main.tex">LaTeX manuscript</a> is the typeset edition. Its numbered bibliography is embedded. Keep the <a href="paper.html">Markdown reading edition</a> in sync with the argument, citations and tables. Regenerate the HTML as above.</p>
+<p>The paper page offers the <a href="../forgetproof.pdf">paper PDF</a>, <a href="../forgetproof.bib">BibTeX</a> and <a href="../reproduce.txt">reproduction guide</a>. The <a href="https://github.com/Manish0Jha/forgetproof/blob/main/paper/main.tex">LaTeX manuscript</a> is the typeset edition. Its numbered bibliography is embedded. Keep the <a href="paper.html">Markdown reading edition</a> in sync with the argument, citations and tables. Regenerate the HTML as above.</p>
 <p>With pdfLaTeX on PATH (tested with TeX Live 2023, Latin Modern and the recommended LaTeX packages), run the first command below. It compiles the source in a temporary directory with shell escape disabled and writes the PDF and a source-only archive at .build/forgetproof-arxiv.zip. The single file main.tex also compiles directly with repeated pdfLaTeX passes. Inspect the result and check the browser editions before committing. Building does not submit the paper.</p>
 <pre><code class="language-bash">python3 tools/print_paper.py
+# Optional publication audit with PyMuPDF installed
+python3 tools/check_paper.py
 export LD_LIBRARY_PATH=&quot;$b/runtime/usr/lib/x86_64-linux-gnu&quot;
 export PLAYWRIGHT_BROWSERS_PATH=&quot;$b/binaries&quot;
 &quot;$b/bin/python&quot; tools/site_check.py --native

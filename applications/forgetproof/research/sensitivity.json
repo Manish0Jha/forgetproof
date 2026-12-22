@@ -1,0 +1,33 @@
+{
+  "boundary_checks": 8,
+  "large": {
+    "approvals": 965,
+    "balance_fit_16": 1024,
+    "balance_fit_32": 1024,
+    "false_allow": 1492,
+    "false_deny": 4,
+    "fixed_fit_16": 0,
+    "fixed_fit_32": 1024,
+    "histories": 1024,
+    "native_fit_16": 0,
+    "native_fit_32": 45,
+    "requests": 8192,
+    "varint_fit_16": 45,
+    "varint_fit_32": 1024
+  },
+  "small": {
+    "approvals": 965,
+    "balance_fit_16": 1024,
+    "balance_fit_32": 1024,
+    "false_allow": 1492,
+    "false_deny": 4,
+    "fixed_fit_16": 0,
+    "fixed_fit_32": 1024,
+    "histories": 1024,
+    "native_fit_16": 888,
+    "native_fit_32": 1024,
+    "requests": 8192,
+    "varint_fit_16": 1024,
+    "varint_fit_32": 1024
+  }
+}
